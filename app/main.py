@@ -5,14 +5,37 @@ Run from the project root with the project virtual environment:
     pyvenv\\Scripts\\python.exe -m uvicorn app.main:app --reload
 """
 
+import logging
+from contextlib import asynccontextmanager
+
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import chat, conversations, health
 from app.config.settings import get_settings
+from app.database.connection import check_database_connection
 
 settings = get_settings()
+logger = logging.getLogger("app")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Report database connectivity at startup without blocking the API: the
+    # health endpoint and the chat contract stay usable if the DB is down.
+    try:
+        info = check_database_connection()
+        logger.info(
+            "Database connected: server=%s database=%s driver=%s",
+            info["server"],
+            info["database"],
+            info["driver"],
+        )
+    except Exception as exc:  # noqa: BLE001 - startup must not crash
+        logger.warning("Database connection failed at startup: %s", exc)
+
+    yield
 
 
 def create_app() -> FastAPI:
@@ -23,6 +46,7 @@ def create_app() -> FastAPI:
             "Conversational agentic RAG backend for natural-language questions "
             "against a SQL Server database."
         ),
+        lifespan=lifespan,
     )
 
     # The frontend is a separate application; allow it to call the API.
