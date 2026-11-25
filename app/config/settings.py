@@ -40,8 +40,12 @@ class Settings(BaseSettings):
     ollama_model: str = ""
     embedding_model: str = ""
 
-    # ---- LLM provider routing: ollama | openrouter | gemini | openai ----
+    # ---- LLM provider routing: ollama | gemini | openrouter | openai ----
+    # One provider serves every agent; nothing is mixed.
     llm_provider: str = "ollama"
+    llm_timeout_seconds: int = 120
+    llm_max_retries: int = 2
+    ollama_think: bool = False
 
     # ---- OpenRouter ----
     openrouter_api_key: SecretStr = SecretStr("")
@@ -52,6 +56,12 @@ class Settings(BaseSettings):
     # ---- Gemini ----
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = ""
+    gemini_base_url: str = "https://generativelanguage.googleapis.com"
+
+    # ---- OpenAI ----
+    openai_api_key: SecretStr = SecretStr("")
+    openai_model: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"
 
     # ---- ChromaDB ----
     chroma_persist_directory: str = "./chroma_db"
