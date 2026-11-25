@@ -1,0 +1,2787 @@
+// Auto-generated from the live SQL Server schema.
+// Source database: DB_ICDS_CrimeKundli
+// Log and AFIS/AFPIS tables are excluded.
+// The database declares no foreign keys; relationships are maintained
+// in the schema catalog (analyst-declared and name-inferred).
+// Tables: 221
+
+Table AccussedDisposal {
+  AccussedDisposalCode smallint [pk, not null]
+  AccussedDisposalName nvarchar(50) [not null]
+  Note: 'rows: 11'
+}
+
+Table AcquittalReason {
+  AcquittalReasonCode smallint [pk, not null]
+  AcquittalReasonName nvarchar(50) [not null]
+  Note: 'rows: 8'
+}
+
+Table ActDetails {
+  Act_ID int [pk, not null]
+  Act_Code nvarchar(4)
+  Act_Details nvarchar(max) [not null]
+  Status nvarchar(1) [not null]
+  ShortForm nvarchar(max)
+  Note: 'rows: 458'
+}
+
+Table ActDetails_NCRB {
+  Act_ID int [pk, not null]
+  Act_Details nvarchar(max) [not null]
+  Note: 'rows: 1738'
+}
+
+Table AddressType {
+  AddressTypeCode smallint [pk, not null]
+  AddressTypeName nvarchar(15) [not null]
+  Note: 'rows: 8'
+}
+
+Table AIFaceEmbedding {
+  Pid int [pk, not null]
+  ModelPack nvarchar(50) [pk, not null]
+  FaceIndex int [pk, not null]
+  Embedding varbinary(2048) [not null]
+  DetScore float
+  SourceTable nvarchar(64) [not null]
+  SourceColumn nvarchar(16) [not null]
+  CreatedAt datetime2 [not null]
+  UpdatedAt datetime2 [not null]
+  Note: 'rows: 15491'
+}
+
+Table AppealBy {
+  AppealByCode smallint [pk, not null]
+  AppealByName nvarchar(50) [not null]
+  Note: 'rows: 4'
+}
+
+Table ApplicationLocation {
+  LocationCode smallint [pk, not null]
+  LocationName nvarchar(50) [not null]
+  IsActive varchar(1) [not null]
+  Note: 'rows: 6'
+}
+
+Table ApplicationVersion {
+  VersioID smallint [pk, not null]
+  VersionName nvarchar(50) [not null]
+  CDateTime datetime [not null]
+  IsActive varchar(1) [not null]
+  Note: 'rows: 1'
+}
+
+Table Association {
+  AssociationCode int [pk, not null]
+  AssociationName nvarchar(40) [not null]
+  Note: 'rows: 3'
+}
+
+Table BCCategory {
+  BCCategoryCode smallint [pk, not null]
+  BCCategoryName nvarchar(20) [not null]
+  Note: 'rows: 3'
+}
+
+Table BCStatus {
+  BCStatusCode smallint [pk, not null]
+  BCStatusName nvarchar(30) [not null]
+  Note: 'rows: 4'
+}
+
+Table Beard {
+  BeardCode smallint [pk, not null]
+  BeardName nvarchar(30) [not null]
+  Note: 'rows: 14'
+}
+
+Table BodyPart {
+  BodyPartCode smallint [pk, not null]
+  BodyPartName nvarchar(35) [not null]
+  Note: 'rows: 36'
+}
+
+Table Built {
+  BuiltCode smallint [pk, not null]
+  BuiltName nvarchar(30) [not null]
+  Note: 'rows: 12'
+}
+
+Table CadbRecordStatus {
+  StatusCode smallint [pk, not null]
+  StatusName nvarchar(50) [not null]
+  Note: 'rows: 4'
+}
+
+Table Case {
+  CaseCode smallint [pk, not null]
+  CaseName nvarchar(50) [not null]
+  Note: 'rows: 8'
+}
+
+Table CaseDisposal {
+  CaseDisposalCode smallint [pk, not null]
+  CaseDisposalName nvarchar(50) [not null]
+  Note: 'rows: 11'
+}
+
+Table CaseNoType {
+  CaseNoTypeCode smallint [pk, not null]
+  CaseNoTypeName nvarchar(30) [not null]
+  Note: 'rows: 3'
+}
+
+Table CaseType {
+  CaseTypeCode smallint [pk, not null]
+  CaseTypeName nvarchar(50) [not null]
+  Note: 'rows: 8'
+}
+
+Table Caste {
+  CasteCode smallint [pk, not null]
+  CasteName nvarchar(80) [not null]
+  CasteCode_Dossier smallint [not null]
+  CasteCode_Cctns smallint [not null]
+  Note: 'rows: 724'
+}
+
+Table Caste_CCTNS {
+  CasteCode smallint [pk, not null]
+  CasteName nvarchar(80) [not null]
+  Note: 'rows: 449'
+}
+
+Table Caste_Dossier {
+  CasteCode smallint [pk, not null]
+  CasteName nvarchar(50) [not null]
+  Note: 'rows: 303'
+}
+
+Table CasteTribe {
+  CasteCode smallint [pk, not null]
+  CasteName nvarchar(100) [not null]
+  CCNTS_CasteCode smallint [not null]
+  CCNTS_CasteName nvarchar(100) [not null]
+  Note: 'rows: 27'
+}
+
+Table CharacterAssumed {
+  CharacterAssumedCode smallint [pk, not null]
+  CharacterAssumedName nvarchar(30) [not null]
+  Note: 'rows: 64'
+}
+
+Table Chin {
+  ChinCode smallint [pk, not null]
+  ChinName nvarchar(30) [not null]
+  Note: 'rows: 9'
+}
+
+Table Color {
+  ColorCode smallint [pk, not null]
+  ColorName nvarchar(30) [not null]
+  Note: 'rows: 7'
+}
+
+Table Complexion {
+  ComplexionCode smallint [pk, not null]
+  ComplexionName nvarchar(30) [not null]
+  Note: 'rows: 7'
+}
+
+Table Conveyance {
+  ConveyanceCode smallint [pk, not null]
+  ConveyanceName nvarchar(30) [not null]
+  Note: 'rows: 45'
+}
+
+Table Court {
+  Court_Code smallint [pk, not null]
+  Court_Name nvarchar(120) [not null]
+  Note: 'rows: 337'
+}
+
+Table crime_sessions {
+  session_id nvarchar(450) [pk, not null]
+  payload nvarchar(max) [not null]
+  updated_at datetime2 [not null]
+  Note: 'rows: 0'
+}
+
+Table CrimeMajor {
+  MajorCode smallint [pk, not null]
+  MajorDetail nvarchar(100) [not null]
+  DossierRequired varchar(1) [not null]
+  Note: 'rows: 136'
+}
+
+Table CrimeMethod {
+  MajorCode smallint [pk, not null]
+  MethodCode smallint [pk, not null]
+  MethodDetail nvarchar(100) [not null]
+  Note: 'rows: 1006'
+}
+
+Table CrimeMinor {
+  MajorCode smallint [pk, not null]
+  MinorCode smallint [pk, not null]
+  MinorDetail nvarchar(100) [not null]
+  Note: 'rows: 782'
+}
+
+Table CrimeMotive {
+  MotiveCode smallint [pk, not null]
+  MotiveDetail nvarchar(100) [not null]
+  Note: 'rows: 95'
+}
+
+Table CrimeSpecialFeature {
+  SFeatureCode smallint [pk, not null]
+  SFeatureDetail nvarchar(100) [not null]
+  Note: 'rows: 178'
+}
+
+Table CriminalType {
+  CriminalTypeCode smallint [pk, not null]
+  CriminalTypeName nvarchar(20) [not null]
+  Note: 'rows: 5'
+}
+
+Table CRIS_Query {
+  ID nvarchar(30)
+  Device_Code int
+  FullName nvarchar(50)
+  Address nvarchar(250)
+  FIndex smallint
+  type smallint
+  finger varbinary(max)
+  face varbinary(max)
+  Status varchar(1) [not null]
+  TIN nvarchar(35)
+  TimeTaken nvarchar(20)
+  Score varchar(5)
+  UserName nvarchar(50)
+  CDateTime datetime [not null]
+  Note: 'rows: 4'
+}
+
+Table dedup {
+  DPID bigint [not null]
+  Note: 'rows: 3772'
+}
+
+Table DeDup_Type {
+  DeDup_Code smallint [pk, not null]
+  DeDup_Name nvarchar(50) [not null]
+  Note: 'rows: 0'
+}
+
+Table Deformity {
+  DeformityCode smallint [pk, not null]
+  DeformityName nvarchar(40) [not null]
+  Note: 'rows: 44'
+}
+
+Table DisposalNature {
+  DisposalNatureCode smallint [pk, not null]
+  DisposalNatureName nvarchar(50) [not null]
+  Note: 'rows: 4'
+}
+
+Table District {
+  State_Code smallint [pk, not null]
+  District_Code smallint [pk, not null]
+  District_Name nvarchar(100) [not null]
+  Note: 'rows: 1032'
+}
+
+Table District_Data_Scrb {
+  CRNo nvarchar(255)
+  FIR_No_CDS nvarchar(255)
+  FIR_Year_CDS nvarchar(255)
+  District_Name_CDS nvarchar(255)
+  PS_Name_CDS nvarchar(255)
+  FullName_CDS nvarchar(255)
+  Parentage_CDS nvarchar(255)
+  "Application Name" nvarchar(255)
+  Status nvarchar(255)
+  Note: 'rows: 0'
+}
+
+Table District_PS_AFIS {
+  ids numeric(18) [not null]
+  DP_Code nvarchar(50)
+  password nvarchar(50)
+  PS_Name nvarchar(50)
+  ps_address nvarchar(50)
+  District_Name nvarchar(50)
+  State_Code nvarchar(10)
+  "CDate Time" datetime
+  Note: 'rows: 1064'
+}
+
+Table DossierApproveRejectRemark {
+  Remark_Code smallint [pk, not null]
+  Remark_Name nvarchar(30) [not null]
+  Remark_Status varchar(1) [not null]
+  SequenceTag smallint [not null]
+  Note: 'rows: 6'
+}
+
+Table Dress {
+  DressCode smallint [pk, not null]
+  DressName nvarchar(50) [not null]
+  Note: 'rows: 0'
+}
+
+Table Education {
+  EducationCode smallint [pk, not null]
+  EducationName nvarchar(40) [not null]
+  Note: 'rows: 16'
+}
+
+Table EntryExit {
+  EntryCode smallint [pk, not null]
+  EntryName nvarchar(60) [not null]
+  Note: 'rows: 8'
+}
+
+Table Eye {
+  EyeCode smallint [pk, not null]
+  EyeName nvarchar(30) [not null]
+  Note: 'rows: 24'
+}
+
+Table Face {
+  FaceCode smallint [pk, not null]
+  FaceName nvarchar(30) [not null]
+  Note: 'rows: 26'
+}
+
+Table FingerReason {
+  FReason_ID int [pk, not null]
+  FReason_Name nvarchar(20) [not null]
+  Note: 'rows: 3'
+}
+
+Table ForeHead {
+  ForeHeadCode smallint [pk, not null]
+  ForeHeadName nvarchar(50) [not null]
+  Note: 'rows: 2'
+}
+
+Table GangName_Wrong {
+  GangName nvarchar(max)
+  Note: 'rows: 148'
+}
+
+Table Gender {
+  GenderCode smallint [pk, not null]
+  GenderName nvarchar(20) [not null]
+  Note: 'rows: 4'
+}
+
+Table Habit {
+  HabitCode smallint [pk, not null]
+  HabitName nvarchar(50) [not null]
+  Note: 'rows: 5'
+}
+
+Table Hair {
+  HairCode smallint [pk, not null]
+  HairName nvarchar(30) [not null]
+  Note: 'rows: 13'
+}
+
+Table InputType {
+  InputType_Code smallint [pk, not null]
+  InputType_Name nvarchar(50)
+  InputOnlyFile varchar(1)
+  Note: 'rows: 3'
+}
+
+Table Jail {
+  Jail_Code smallint [pk, not null]
+  Jail_Name nvarchar(50)
+  Note: 'rows: 2'
+}
+
+Table Language {
+  LanguageCode smallint [pk, not null]
+  LanguageName nvarchar(30) [not null]
+  Note: 'rows: 56'
+}
+
+Table LanguageDialect {
+  LanguageDialectCode smallint [pk, not null]
+  LanguageDialectName nvarchar(30) [not null]
+  Note: 'rows: 55'
+}
+
+Table LatentType {
+  LatentTypeCode smallint [pk, not null]
+  LatentTypeName nvarchar(30) [not null]
+  Note: 'rows: 3'
+}
+
+Table MaritalStatus {
+  MaritalCode smallint [pk, not null]
+  MaritalName nvarchar(15) [not null]
+  Note: 'rows: 5'
+}
+
+Table MatcherType {
+  MatcherTypeCode smallint [pk, not null]
+  MatcherTypeName nvarchar(20) [not null]
+  TemplateTableName nvarchar(30) [not null]
+  Note: 'rows: 12'
+}
+
+Table Moustaches {
+  MoustachesCode smallint [pk, not null]
+  MoustachesName nvarchar(30) [not null]
+  Note: 'rows: 14'
+}
+
+Table Mouth {
+  MouthCode smallint [pk, not null]
+  MouthName nvarchar(30) [not null]
+  Note: 'rows: 5'
+}
+
+Table Nationality {
+  Nation_ID smallint [pk, not null]
+  Nation_Name nvarchar(50) [not null]
+  Note: 'rows: 199'
+}
+
+Table Nose {
+  NoseCode smallint [pk, not null]
+  NoseName nvarchar(40) [not null]
+  Note: 'rows: 9'
+}
+
+Table Occupation {
+  OccupationCode smallint [pk, not null]
+  OccupationName nvarchar(30) [not null]
+  Note: 'rows: 194'
+}
+
+Table OccurrenceMajor {
+  MajorCode smallint [pk, not null]
+  MajorDetail nvarchar(30) [not null]
+  Note: 'rows: 17'
+}
+
+Table OccurrenceMinor {
+  MajorCode smallint [pk, not null]
+  MinorCode smallint [pk, not null]
+  MinorDetail nvarchar(50) [not null]
+  Note: 'rows: 415'
+}
+
+Table Offence {
+  Offence_Code int [pk, not null]
+  Code nvarchar(20)
+  Offence_Name nvarchar(50) [pk, not null]
+  Note: 'rows: 67'
+}
+
+Table OffenceWiseSearch {
+  Section_Code int [pk, not null]
+  Section_Name nvarchar(50)
+  Section_Detail_BNS nvarchar(max)
+  Section_Detail_Other nvarchar(max)
+  Section_Srch nvarchar(max)
+  Section_Exclude nvarchar(max)
+  Note: 'rows: 58'
+}
+
+Table OffenceWiseSearch_2026 {
+  Section_Code int [pk, not null]
+  Section_Name nvarchar(50)
+  Section_Detail_BNS nvarchar(max)
+  "Section_Detail_IPC-ACT" nvarchar(max)
+  Section_Match_BNS nvarchar(max)
+  "Section_Match_IPC-ACT" nvarchar(max)
+  Section_Srch_All nvarchar(max)
+  Section_Srch_Exclude nvarchar(max)
+  Section_Like nvarchar(max)
+  IsActive varchar(1)
+  CrimeHead_Priority int
+  Note: 'rows: 61'
+}
+
+Table Pahar {
+  PaharCode smallint [pk, not null]
+  PaharDetail nvarchar(100) [not null]
+  PaharDetail_Hindi nvarchar(100)
+  Note: 'rows: 15'
+}
+
+Table Posting {
+  PostingCode smallint [pk, not null]
+  PostingName nvarchar(80) [not null]
+  Note: 'rows: 5'
+}
+
+Table PropertyMajor {
+  MajorCode int [pk, not null]
+  MajorDetail nvarchar(100) [not null]
+  Note: 'rows: 35'
+}
+
+Table PropertyMinor {
+  MajorCode int [pk, not null]
+  MinorCode int [pk, not null]
+  MinorDetail nvarchar(100) [not null]
+  Note: 'rows: 1289'
+}
+
+Table PS {
+  State_Code smallint [pk, not null]
+  District_Code smallint [pk, not null]
+  PS_Code smallint [pk, not null]
+  PS_Name nvarchar(100) [not null]
+  IsActive varchar(1) [not null]
+  Note: 'rows: 21509'
+}
+
+Table PS_ConvictMapping {
+  AFIS_PS_Name nvarchar(100) [pk, not null]
+  CK_PS_Name nvarchar(100) [not null]
+  Note: 'rows: 461'
+}
+
+Table PS_Edit {
+  PS_Name nvarchar(100) [pk, not null]
+  Note: 'rows: 23'
+}
+
+Table Punishment {
+  PunishmentCode smallint [pk, not null]
+  PunishmentName nvarchar(50) [not null]
+  Note: 'rows: 29'
+}
+
+Table Query {
+  CR_NO bigint [not null]
+  PIN date [not null]
+  Status date [not null]
+  Remark date
+  Remark_Merge date
+  CDateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table Rank {
+  Rank_Code smallint [pk, not null]
+  Rank_Tag nvarchar(30)
+  Rank_Name nvarchar(100) [not null]
+  Rank_Status varchar(1) [not null]
+  Note: 'rows: 22'
+}
+
+Table RecordType {
+  RecordTypeCode smallint [pk, not null]
+  RecordType nvarchar(2) [not null]
+  RecordTypeName nvarchar(20) [not null]
+  IsTenPrint varchar(1) [not null]
+  IsLatent varchar(1) [not null]
+  OrderCode smallint [not null]
+  Note: 'rows: 10'
+}
+
+Table RecordType_NCRB {
+  NCRB_RecordTypeCode smallint [pk, not null]
+  NCRB_RecordTypeName nvarchar(20) [not null]
+  CK_RecordType nvarchar(2) [not null]
+  IsActive varchar(1) [not null]
+  Note: 'rows: 7'
+}
+
+Table Relation {
+  RelationCode smallint [pk, not null]
+  RelationName nvarchar(40) [not null]
+  RelationSeqNo smallint
+  Note: 'rows: 56'
+}
+
+Table Religion {
+  ReligionCode smallint [pk, not null]
+  ReligionName nvarchar(20) [not null]
+  Note: 'rows: 8'
+}
+
+Table RQT {
+  State_Code smallint [pk, not null]
+  District_Code smallint [pk, not null]
+  PS_Code smallint [pk, not null]
+  PS_Name nvarchar(100) [not null]
+  IP_Address nvarchar(20)
+  Note: 'rows: 0'
+}
+
+Table SectionDetails {
+  Section_ID int [pk, not null]
+  ACT_ID int [not null]
+  Section nvarchar(20) [not null]
+  Section_Details nvarchar(max)
+  Section_Code nvarchar(25)
+  Note: 'rows: 16436'
+}
+
+Table SpecialNote {
+  SpecialNoteCode smallint [pk, not null]
+  SpecialNoteName nvarchar(20) [not null]
+  Note: 'rows: 5'
+}
+
+Table SpecialUnits {
+  SU_Code smallint [pk, not null]
+  SU_Name nvarchar(100) [not null]
+  SU_Status varchar(1) [not null]
+  Note: 'rows: 14'
+}
+
+Table Speech {
+  SpeechCode smallint [pk, not null]
+  SpeechName nvarchar(30)
+  Note: 'rows: 11'
+}
+
+Table State {
+  State_Code smallint [pk, not null]
+  State_Name nvarchar(100)
+  Icon varbinary(max)
+  Note: 'rows: 38'
+}
+
+Table StatusAccused {
+  StatusCode smallint [pk, not null]
+  StatusName nvarchar(60) [not null]
+  Note: 'rows: 40'
+}
+
+Table StatusCase {
+  StatusCode smallint [pk, not null]
+  StatusName nvarchar(30) [not null]
+  Note: 'rows: 11'
+}
+
+Table tblAbsconderDetail {
+  PID bigint [pk, not null]
+  Letter_Received nvarchar(100)
+  Letter_No nvarchar(30)
+  Letter_Date datetime
+  Absconding_Date datetime
+  Ab_State smallint
+  Ab_District smallint
+  Ab_PS smallint
+  CaseType_A nvarchar(7)
+  fir_no_A nvarchar(60)
+  arr_state_code_A smallint
+  arr_district_code_A smallint
+  arr_ps_code_A smallint
+  arr_ioname_A nvarchar(50)
+  arr_iorank_A smallint
+  arr_iobelt_a nvarchar(15)
+  pcn_no_A nvarchar(20)
+  fir_date_A datetime
+  date_of_arrest_A datetime
+  Note: 'rows: 0'
+}
+
+Table tblAddNodeToDeDupMatcher {
+  PID bigint [pk, not null]
+  BiometricType smallint [pk, not null]
+  Status varchar(1) [not null]
+  Remark nvarchar(150)
+  Note: 'rows: 15348'
+}
+
+Table tblCADB_AccussedDisposal {
+  PID bigint [not null]
+  ArrestPID int [not null]
+  CourtCaseNo nvarchar(20)
+  RCN nvarchar(20)
+  NCN nvarchar(20)
+  PunishmentCodes nvarchar(150)
+  DisposalType smallint
+  PunishYears smallint
+  PunishMonths smallint
+  PunishDays smallint
+  FineAmount nvarchar(15)
+  BondYears smallint
+  BondMonths smallint
+  BondDays smallint
+  BondAmount nvarchar(15)
+  ActCodes nvarchar(max)
+  ActNames nvarchar(max)
+  UnderSections nvarchar(max)
+  IsCompensation nvarchar(1)
+  CompTo smallint
+  CompBy nvarchar(50)
+  CompOrderNo nvarchar(20)
+  CompAmount nvarchar(15)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblCADB_Associate {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  PrisonID nvarchar(50)
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  AssociateCode smallint
+  Address nvarchar(255)
+  MobileNo nvarchar(15)
+  IMEINo nvarchar(50)
+  ContactDetails nvarchar(35)
+  Aadhar nvarchar(30)
+  VoterID nvarchar(30)
+  DrivingLicence nvarchar(30)
+  Passport nvarchar(30)
+  InsurencePolicy nvarchar(30)
+  PAN nvarchar(30)
+  OtherIDProof nvarchar(50)
+  BankName nvarchar(50)
+  BankAccount nvarchar(30)
+  EMail nvarchar(80)
+  Facebook nvarchar(80)
+  SocialMediaID nvarchar(50)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 24384'
+}
+
+Table tblCADB_CloseRelative {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  RelationCode smallint
+  Address nvarchar(255)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 21485'
+}
+
+Table tblCADB_CourtDisposal {
+  PID bigint [pk, not null]
+  SNo int [pk, not null]
+  ConvictedName nvarchar(100)
+  CourtCaseNo nvarchar(20)
+  CourtType smallint
+  CourtDistrict nvarchar(100)
+  CourtName nvarchar(50)
+  ChargeSheetNo nvarchar(20)
+  ChargeSheetDate date
+  FramingDate date
+  JudgeName nvarchar(50)
+  JudgeDesignation nvarchar(100)
+  JudgementDate date
+  JudgementYear varchar(4)
+  JailDistrict nvarchar(100)
+  JailName nvarchar(100)
+  JailAdmNo nvarchar(50)
+  DisposalNature smallint
+  CaseType smallint
+  AcquittalReason smallint
+  AppealPreferred nvarchar(1)
+  AppealBy smallint
+  AppealPeriod nvarchar(50)
+  CaseDisposalType smallint
+  ProsecutorName nvarchar(50)
+  RelevantDocument nvarchar(1)
+  RelevantDocumentPath nvarchar(150)
+  RelevantDocumentFile varbinary(max)
+  RelevantDocumentDesc smallint
+  CourtForm nvarchar(1)
+  CourtFormPath nvarchar(150)
+  CourtFormFile varbinary(max)
+  CourtFormDesc smallint
+  Stricture nvarchar(250)
+  Remark nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 6'
+}
+
+Table tblCADB_CourtDisposal_Old {
+  PID bigint [pk, not null]
+  SNo int [pk, not null]
+  CourtCaseNo nvarchar(20)
+  CourtType smallint
+  CourtName nvarchar(50)
+  ChargeSheetNo nvarchar(20)
+  ChargeSheetDate date
+  FramingDate date
+  JudgeName nvarchar(50)
+  JudgeDesignation nvarchar(100)
+  JudgementDate date
+  JudgementYear varchar(4)
+  DisposalNature smallint
+  CaseType smallint
+  AcquittalReason smallint
+  AppealPreferred nvarchar(1)
+  AppealBy smallint
+  AppealPeriod nvarchar(50)
+  CaseDisposalType smallint
+  ProsecutorName nvarchar(50)
+  RelevantDocument nvarchar(1)
+  RelevantDocumentPath nvarchar(150)
+  RelevantDocumentFile varbinary(max)
+  RelevantDocumentDesc smallint
+  CourtForm nvarchar(1)
+  CourtFormPath nvarchar(150)
+  CourtFormFile varbinary(max)
+  CourtFormDesc smallint
+  Stricture nvarchar(250)
+  Remark nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 6'
+}
+
+Table tblCADB_CriminalHistory {
+  PID bigint [pk, not null]
+  InterogationDate date
+  OfficerName nvarchar(200)
+  OfficerRankCode smallint
+  OfficerPISNo nvarchar(50)
+  OfficerStateCode smallint
+  OfficerDistrictCode smallint
+  OfficerPSCode smallint
+  OfficerPSName nvarchar(150)
+  Document nvarchar(max)
+  DocumentFile varbinary(max)
+  GangName nvarchar(100)
+  GangDetails nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 13363'
+}
+
+Table tblCADB_DossierRecordStatus {
+  PID bigint [pk, not null]
+  Personal nvarchar(1) [not null]
+  Physical nvarchar(1) [not null]
+  PriviousCaseInvolvement nvarchar(1) [not null]
+  ModusOperandi nvarchar(1) [not null]
+  CriminalHistory nvarchar(1) [not null]
+  Family nvarchar(1) [not null]
+  CloseRelative nvarchar(1) [not null]
+  Friend nvarchar(1) [not null]
+  Associate nvarchar(1) [not null]
+  LawyerDetails nvarchar(1) [not null]
+  TracingAccused nvarchar(1) [not null]
+  StolenProperty nvarchar(1) [not null]
+  Sureties nvarchar(1) [not null]
+  ExternmentDetail nvarchar(1) [not null]
+  WrittenOral nvarchar(1) [not null]
+  Surveillance nvarchar(1) [not null]
+  PreventiveAction nvarchar(1) [not null]
+  PresentLivelihood nvarchar(1) [not null]
+  Document nvarchar(1) [not null]
+  CourtDisposal nvarchar(1)
+  AccussedDisposal nvarchar(1)
+  Mugshot nvarchar(1)
+  Note: 'rows: 13364'
+}
+
+Table tblCADB_ExternmentDetail {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  Section nvarchar(150)
+  FromDate date
+  ToDate date
+  Remark nvarchar(250)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 29'
+}
+
+Table tblCADB_Family {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  RelationCode smallint
+  Address nvarchar(255)
+  MobileNo nvarchar(15)
+  IMEINo nvarchar(50)
+  ContactDetails nvarchar(35)
+  Aadhar nvarchar(30)
+  VoterID nvarchar(30)
+  DrivingLicence nvarchar(30)
+  Passport nvarchar(30)
+  InsurencePolicy nvarchar(30)
+  PAN nvarchar(30)
+  OtherIDProof nvarchar(50)
+  BankName nvarchar(50)
+  BankAccount nvarchar(30)
+  EMail nvarchar(80)
+  Facebook nvarchar(80)
+  SocialMediaID nvarchar(50)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 52095'
+}
+
+Table tblCADB_Friend {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  VisitorID nvarchar(max)
+  Address nvarchar(255)
+  MobileNo nvarchar(15)
+  IMEINo nvarchar(50)
+  ContactDetails nvarchar(35)
+  Aadhar nvarchar(30)
+  VoterID nvarchar(30)
+  DrivingLicence nvarchar(30)
+  Passport nvarchar(30)
+  InsurencePolicy nvarchar(30)
+  PAN nvarchar(30)
+  OtherIDProof nvarchar(50)
+  BankName nvarchar(50)
+  BankAccount nvarchar(30)
+  EMail nvarchar(80)
+  Facebook nvarchar(80)
+  SocialMediaID nvarchar(50)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 19553'
+}
+
+Table tblCADB_LatentDetail {
+  PID bigint [pk, not null]
+  LatentTypeCode smallint [not null]
+  CaseNoType smallint
+  CaseNo nvarchar(100)
+  FPB_FileNo varchar(150)
+  CaseDate datetime
+  SOC_RefNo nvarchar(100)
+  SOC nvarchar(max)
+  UnderSection nvarchar(250)
+  Name_Of_Article nvarchar(50)
+  Type_Of_Surface nvarchar(50)
+  CP_Marking nvarchar(50)
+  ColorType nvarchar(50)
+  Developed_By nvarchar(150)
+  InspectionDate datetime
+  Nomenclature varchar(100)
+  ExpretName varchar(150)
+  Specialnote nvarchar(max)
+  StateCode int
+  DistrictCode int
+  PSCode int
+  StateName varchar(50)
+  DistrictName varchar(100)
+  PSName varchar(100)
+  Afpis_PIN nvarchar(18)
+  Remark nvarchar(max)
+  Note: 'rows: 24'
+}
+
+Table tblCADB_LatentDetail_Old {
+  PID bigint [pk, not null]
+  Other_StateName varchar(50)
+  Other_DistrictName varchar(100)
+  Other_PSName varchar(100)
+  CaseNo nvarchar(100)
+  FPB_FileNo varchar(150)
+  Developed_By nvarchar(150)
+  SOC_RefNo varchar(100)
+  SOC nvarchar(500)
+  Name_Of_Article nvarchar(50)
+  Type_Of_Surface nvarchar(50)
+  LatentType nvarchar(50)
+  CP_Marking nvarchar(50)
+  ColorType nvarchar(50)
+  InspectionDate datetime
+  ExpretName varchar(100)
+  Specialnote varchar(500)
+  Nomenclature varchar(200)
+  Remark nvarchar(max)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 23'
+}
+
+Table tblCADB_LawyerDetails {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  MobileNo nvarchar(15)
+  ContactDetails nvarchar(35)
+  EMail nvarchar(80)
+  FromDate date
+  ToDate date
+  Address nvarchar(255)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 23'
+}
+
+Table tblCADB_ModusOperandi {
+  PID bigint [pk, not null]
+  CrimeMajorCodes nvarchar(100)
+  CrimeMinorCodes nvarchar(100)
+  CrimeMethodCodes nvarchar(100)
+  CrimeSpecialFeatureCodes nvarchar(max)
+  CrimeMotiveCodes nvarchar(max)
+  ActualEntryCode smallint
+  ActualRetreatCode smallint
+  TimeOfCrimeCode smallint
+  TypeOfImplement nvarchar(max)
+  PropertyMajorCode smallint
+  PropertyMinorCode smallint
+  PlaceMajorCode smallint
+  PlaceMinorCode smallint
+  UtteranceCode smallint
+  MOSkillsCode smallint
+  TaleMarks nvarchar(255)
+  Weakness nvarchar(255)
+  DialectUsedCodes nvarchar(255)
+  ConveyanceCodes nvarchar(255)
+  SmokingInfo nvarchar(255)
+  AdvocateInfo nvarchar(255)
+  WeakPoint nvarchar(255)
+  OverInterogation nvarchar(255)
+  VisitedAddress nvarchar(255)
+  Habit nvarchar(255)
+  AreaOfOperation nvarchar(255)
+  Remark nvarchar(255)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 13353'
+}
+
+Table tblCADB_MugshotTattooDeformity {
+  PID bigint [pk, not null]
+  Mugshot0 varbinary(max)
+  Mugshot1 varbinary(max)
+  Mugshot2 varbinary(max)
+  Tattoo0 varbinary(max)
+  Tattoo1 varbinary(max)
+  Tattoo2 varbinary(max)
+  Deformity0 varbinary(max)
+  Deformity1 varbinary(max)
+  Deformity2 varbinary(max)
+  BTattoo0 smallint
+  BTattoo1 smallint
+  BTattoo2 smallint
+  BTattoo0_Other nvarchar(50)
+  BTattoo1_Other nvarchar(50)
+  BTattoo2_Other nvarchar(50)
+  BDeformity0 smallint
+  BDeformity1 smallint
+  BDeformity2 smallint
+  BDeformity0_Other nvarchar(50)
+  BDeformity1_Other nvarchar(50)
+  BDeformity2_Other nvarchar(50)
+  Remark varchar(250)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 13363'
+}
+
+Table tblCADB_PCI {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  CaseNoType smallint
+  FIR_No nvarchar(100)
+  FIR_Date date
+  FIR_Year smallint
+  FIR_State smallint
+  FIR_District smallint
+  FIR_PS smallint
+  PCN nvarchar(20)
+  CrimeFromTime nvarchar(5)
+  CrimeToTime nvarchar(5)
+  TimeOfCrimeCode_Pahar smallint
+  ArrestDate date
+  ArrestTime nvarchar(5)
+  OccurrenceMajorCode smallint
+  OccurrenceMinorCode smallint
+  StatusCaseCode smallint
+  StatusAccusedCode smallint
+  StatusDate date
+  CrimeSpecialFeatureCodes nvarchar(max)
+  CrimeMotiveCodes nvarchar(max)
+  Remark nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Other_PS nvarchar(max)
+  Note: 'rows: 58590'
+}
+
+Table tblCADB_PCI_ActSection {
+  PID bigint [pk, not null]
+  PCI_SNo smallint [pk, not null]
+  SNo smallint [pk, not null]
+  SectionID int [not null]
+  ActName nvarchar(100)
+  UnderSection nvarchar(255)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 65855'
+}
+
+Table tblCADB_PCI_CourtDocument {
+  PID bigint [pk, not null]
+  PCI_SNo smallint [pk, not null]
+  Doc_SNo smallint [pk, not null]
+  Doc_Name nvarchar(50) [not null]
+  Doc_Remark nvarchar(250)
+  Doc_Byte varbinary(max)
+  Doc_DateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblCADB_PCI_MajorMinorHead {
+  PID bigint [pk, not null]
+  PCI_SNo smallint [pk, not null]
+  SNo smallint [pk, not null]
+  MajorCode smallint [not null]
+  MinorCode smallint
+  MethodCode smallint
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 27913'
+}
+
+Table tblCADB_Personal {
+  PID bigint [pk, not null]
+  FirstName nvarchar(50)
+  MiddleName nvarchar(50)
+  LastName nvarchar(50)
+  FullName nvarchar(150)
+  Alias1 nvarchar(50)
+  Alias2 nvarchar(50)
+  ParentageTypeCode smallint
+  Parentage nvarchar(50)
+  ParentageAlias1 nvarchar(50)
+  ParentageAlias2 nvarchar(50)
+  BirthDate date
+  Age smallint
+  BirthYear nvarchar(4)
+  NationalityCode smallint
+  ReligionCode smallint
+  CasteCode smallint
+  EducationCode smallint
+  OccupationCode smallint
+  MaritalStatusCode smallint
+  Aadhar nvarchar(30)
+  VoterID nvarchar(30)
+  DrivingLicence nvarchar(30)
+  Passport nvarchar(40)
+  InsurencePolicy nvarchar(30)
+  PAN nvarchar(30)
+  OtherIDProof nvarchar(50)
+  BankName nvarchar(50)
+  BankAccount nvarchar(30)
+  PrisonerNo nvarchar(30)
+  MobileNo nvarchar(15)
+  IMEINo nvarchar(50)
+  ContactDetails nvarchar(50)
+  EMail nvarchar(80)
+  Facebook nvarchar(80)
+  SocialMediaID nvarchar(50)
+  PresentAddressType smallint
+  PresentAddress nvarchar(255)
+  PresentVillage nvarchar(200)
+  PresentCountryCode smallint
+  PresentStateCode smallint
+  PresentDistrictCode smallint
+  PresentPSCode smallint
+  PresentPINcode nvarchar(6)
+  Same_PresentPermanent varchar(1) [not null]
+  PermanentAddressType smallint
+  PermanentAddress nvarchar(255)
+  PermanentVillage nvarchar(200)
+  PermanentCountryCode smallint
+  PermanentStateCode smallint
+  PermanentDistrictCode smallint
+  PermanentPSCode smallint
+  PermanentPINCode nvarchar(6)
+  IsBC varchar(1) [not null]
+  BC_StateCode smallint
+  BC_DistrictCode smallint
+  BC_PSCode smallint
+  BC_DeclaredDate date
+  BC_CategoryCode smallint
+  HistorySheetNo nvarchar(10)
+  BC_StatusCode smallint
+  OtherPIN nvarchar(35)
+  CriminalTypeCode smallint
+  IsIdentified varchar(1) [not null]
+  DossierDate date
+  DossierNo nvarchar(25)
+  DossierStateCode smallint
+  DossierDistrictCode smallint
+  DossierPSCode smallint
+  TakenName nvarchar(200)
+  TakenRankCode bigint
+  TakenPIS nvarchar(20)
+  TakenStateCode smallint
+  TakenDistrictCode smallint
+  TakenPSCode smallint
+  HenryCode nvarchar(20)
+  Barcode nvarchar(30)
+  PersonalFileNo varchar(20)
+  Remark varchar(250)
+  Code_FullName nvarchar(max)
+  Code_Alias nvarchar(max)
+  Code_Parentage nvarchar(max)
+  Code_ParentageAlias nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  TakenPostingCode smallint
+  BC_Comment nvarchar(100)
+  Note: 'rows: 13362'
+}
+
+Table tblCADB_PersonTracingAccused {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  RelationCode smallint
+  Address nvarchar(250)
+  WhereTraced nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblCADB_Physical {
+  PID bigint [pk, not null]
+  GenderCode smallint
+  HeightInCM smallint
+  ComplexionCode smallint
+  BuiltCode smallint
+  EyeTypeCodes nvarchar(100)
+  MouthTypeCodes nvarchar(100)
+  FaceTypeCodes nvarchar(100)
+  ChinTypeCodes nvarchar(100)
+  SpeechCodes nvarchar(100)
+  LangSpokenCodes nvarchar(250)
+  HabitTypeCodes nvarchar(100)
+  MushStyleCodes nvarchar(100)
+  MushColorCodes nvarchar(100)
+  BearedStyleCodes nvarchar(100)
+  BearedColorCodes nvarchar(100)
+  HairTypeCodes nvarchar(100)
+  NoseTypeCodes nvarchar(100)
+  TeethTypeCodes nvarchar(100)
+  ForeHeadTypeCodes nvarchar(100)
+  DeformityCodes nvarchar(250)
+  BurnMarksCodes nvarchar(250)
+  LeucodermaCodes nvarchar(250)
+  MoleCodes nvarchar(250)
+  ScarCodes nvarchar(250)
+  TattooCodes nvarchar(250)
+  Remark nvarchar(250)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 13364'
+}
+
+Table tblCADB_PresentLivelihood {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  CkeckingDate datetime
+  WorkPlace nvarchar(50)
+  IncomeSource nvarchar(250)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 537'
+}
+
+Table tblCADB_PreventiveAction {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  ActionDate datetime
+  ActionTaken nvarchar(250)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 972'
+}
+
+Table tblCADB_StolenPropertyReceiver {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  RelationCode smallint
+  Address nvarchar(255)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 5863'
+}
+
+Table tblCADB_SupportingDocument {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  DocumentType nvarchar(15)
+  DocumentName nvarchar(50)
+  PageCount smallint
+  FilePath nvarchar(100)
+  Remark varchar(250)
+  FileByte varbinary(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblCADB_Surities {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  FullName nvarchar(50)
+  Parentage nvarchar(50)
+  RelationCode smallint
+  Address nvarchar(255)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 14396'
+}
+
+Table tblCADB_Surveillance {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  InvolvementCode smallint [pk, not null]
+  Involvement nvarchar(max) [not null]
+  BriefDate datetime
+  Brief nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 388'
+}
+
+Table tblCADB_UDB {
+  PID bigint [pk, not null]
+  Dead_Record_Date datetime [not null]
+  Dead_Declaraion_Date datetime
+  Death_Place nvarchar(150)
+  Death_Detail nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime [not null]
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime [not null]
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblCADB_WrittenOral {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  InvolvementCode smallint [pk, not null]
+  Involvement nvarchar(max) [not null]
+  Name nvarchar(50)
+  Parentage nvarchar(50)
+  Address nvarchar(255)
+  BriefDate datetime
+  Brief nvarchar(max)
+  CreatedBy smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  UpdateRemark nvarchar(250)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdateIP nvarchar(15)
+  UpdatedColumns varbinary(max)
+  Note: 'rows: 796'
+}
+
+Table tblDe_Duplicate {
+  PID bigint [pk, not null]
+  M_PID bigint [pk, not null]
+  M_PIN nvarchar(45) [not null]
+  M_Type nvarchar(1) [not null]
+  Note: 'rows: 558'
+}
+
+Table tblDemographic {
+  PID bigint [pk, not null]
+  FirstName nvarchar(50)
+  MiddleName nvarchar(50)
+  LastName nvarchar(50)
+  Alias nvarchar(50)
+  FatherName nvarchar(50)
+  FatherAlias nvarchar(50)
+  Gender smallint
+  Age smallint
+  DOB date
+  YOB smallint
+  Habits nvarchar(25)
+  Pre_Address nvarchar(max)
+  Pre_Village_City nvarchar(max)
+  Pre_State smallint
+  Pre_Distt smallint
+  Pre_PS smallint
+  Pre_Pincode nvarchar(10)
+  Per_Address nvarchar(max)
+  Per_Village_City nvarchar(max)
+  Per_State smallint
+  Per_Distt smallint
+  Per_PS smallint
+  Per_Pincode nvarchar(10)
+  Nationality smallint
+  ContactNo nvarchar(30)
+  EMailID nvarchar(50)
+  FacebookID nvarchar(25)
+  Category nvarchar(2)
+  Religion smallint
+  Caste smallint
+  Occupation smallint
+  Education smallint
+  DriningLicence nvarchar(30)
+  InsurancePolicy nvarchar(30)
+  PassportNo nvarchar(10)
+  AadharNo nvarchar(16)
+  VoterID nvarchar(15)
+  PAN nvarchar(15)
+  BankAccountNo nvarchar(25)
+  PrisonID nvarchar(50)
+  PersonalFileNo nvarchar(20)
+  Remarks nvarchar(max)
+  SpecialFeature nvarchar(max)
+  BC_Declared varchar(1)
+  BC_Status smallint
+  HistorySheetNo varchar(20)
+  DossierNo varchar(30)
+  DossierState smallint
+  DossierDistrict smallint
+  DossierPS smallint
+  DossierDate date
+  Criminal_Type nvarchar(20)
+  TakenBy nvarchar(50)
+  Taken_State smallint
+  Taken_Distt smallint
+  Taken_PS smallint
+  Taken_Rank smallint
+  Taken_Belt nvarchar(10)
+  Identified nvarchar(1)
+  HenryCode nvarchar(20)
+  Barcode nvarchar(30)
+  Code_FullName nvarchar(80)
+  Code_Alias nvarchar(40)
+  Code_FatherName nvarchar(40)
+  Code_FatherAlias nvarchar(40)
+  Note: 'rows: 0'
+}
+
+Table tblDeporteeDetail {
+  PID bigint [pk, not null]
+  Cancel_Deport_Date datetime
+  DE_From_Country smallint
+  DE_To_Country smallint
+  DE_Order nvarchar(max)
+  Note: 'rows: 0'
+}
+
+Table tblFeature_Face {
+  PID bigint [pk, not null]
+  FFace0 varbinary(max)
+  FFace1 varbinary(max)
+  FFace2 varbinary(max)
+  FFace3 varbinary(max)
+  FFace4 varbinary(max)
+  FFace5 varbinary(max)
+  FFace6 varbinary(max)
+  FFace7 varbinary(max)
+  FFace8 varbinary(max)
+  FFace9 varbinary(max)
+  FFace10 varbinary(max)
+  FFace11 varbinary(max)
+  FFace12 varbinary(max)
+  FFace13 varbinary(max)
+  FFace14 varbinary(max)
+  FFace15 varbinary(max)
+  FFace16 varbinary(max)
+  FFace17 varbinary(max)
+  FFace18 varbinary(max)
+  FFace19 varbinary(max)
+  FFace20 varbinary(max)
+  FFace21 varbinary(max)
+  FFace22 varbinary(max)
+  FFace23 varbinary(max)
+  FFace24 varbinary(max)
+  Note: 'rows: 12535'
+}
+
+Table tblFeature_FootFinger {
+  PID bigint [pk, not null]
+  FFinger0 varbinary(max)
+  FFinger1 varbinary(max)
+  FFinger2 varbinary(max)
+  FFinger3 varbinary(max)
+  FFinger4 varbinary(max)
+  FFinger5 varbinary(max)
+  FFinger6 varbinary(max)
+  FFinger7 varbinary(max)
+  FFinger8 varbinary(max)
+  FFinger9 varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblFeature_FootPalm {
+  PID bigint [pk, not null]
+  FPalm0 varbinary(max)
+  FPalm1 varbinary(max)
+  FPalm2 varbinary(max)
+  FPalm3 varbinary(max)
+  FPalm4 varbinary(max)
+  FPalm5 varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblFeature_IRIS {
+  PID bigint [pk, not null]
+  FEyeBoth varbinary(max)
+  FEyeRight varbinary(max)
+  FEyeLeft varbinary(max)
+  Note: 'rows: 3285'
+}
+
+Table tblFeature_Latent {
+  PID bigint [pk, not null]
+  FLatent0 varbinary(max)
+  FLatent1 varbinary(max)
+  FLatent2 varbinary(max)
+  FLatent3 varbinary(max)
+  FLatent4 varbinary(max)
+  FLatent5 varbinary(max)
+  FLatent6 varbinary(max)
+  FLatent7 varbinary(max)
+  FLatent8 varbinary(max)
+  FLatent9 varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblFeature_LatentFinger {
+  PID bigint [pk, not null]
+  FLatentFinger0 varbinary(max)
+  FLatentFinger1 varbinary(max)
+  FLatentFinger2 varbinary(max)
+  FLatentFinger3 varbinary(max)
+  FLatentFinger4 varbinary(max)
+  FLatentFinger5 varbinary(max)
+  FLatentFinger6 varbinary(max)
+  FLatentFinger7 varbinary(max)
+  FLatentFinger8 varbinary(max)
+  FLatentFinger9 varbinary(max)
+  Note: 'rows: 20'
+}
+
+Table tblFeature_LatentPalm {
+  PID bigint [pk, not null]
+  FLatentPalm0 varbinary(max)
+  FLatentPalm1 varbinary(max)
+  FLatentPalm2 varbinary(max)
+  FLatentPalm3 varbinary(max)
+  Note: 'rows: 4'
+}
+
+Table tblFeature_Palm {
+  PID bigint [pk, not null]
+  FPalm0 varbinary(max)
+  FPalm1 varbinary(max)
+  FPalm2 varbinary(max)
+  FPalm3 varbinary(max)
+  Note: 'rows: 7799'
+}
+
+Table tblFeature_Plain {
+  PID bigint [pk, not null]
+  FPlain0 varbinary(max)
+  FPlain1 varbinary(max)
+  FPlain2 varbinary(max)
+  FPlain3 varbinary(max)
+  FPlain4 varbinary(max)
+  FPlain5 varbinary(max)
+  FPlain6 varbinary(max)
+  FPlain7 varbinary(max)
+  FPlain8 varbinary(max)
+  FPlain9 varbinary(max)
+  Note: 'rows: 8929'
+}
+
+Table tblFeature_Rolled {
+  PID bigint [pk, not null]
+  FRolled0 varbinary(max)
+  FRolled1 varbinary(max)
+  FRolled2 varbinary(max)
+  FRolled3 varbinary(max)
+  FRolled4 varbinary(max)
+  FRolled5 varbinary(max)
+  FRolled6 varbinary(max)
+  FRolled7 varbinary(max)
+  FRolled8 varbinary(max)
+  FRolled9 varbinary(max)
+  Note: 'rows: 13364'
+}
+
+Table tblFeature_Voice {
+  PID bigint [pk, not null]
+  FVoice0 varbinary(max)
+  FVoice1 varbinary(max)
+  FVoice2 varbinary(max)
+  FVoice3 varbinary(max)
+  FVoice4 varbinary(max)
+  FVoice5 varbinary(max)
+  FVoice6 varbinary(max)
+  FVoice7 varbinary(max)
+  FVoice8 varbinary(max)
+  FVoice9 varbinary(max)
+  Note: 'rows: 86'
+}
+
+Table tblfileupload {
+  SNo int [pk, not null]
+  file nvarchar(max)
+  Note: 'rows: 0'
+}
+
+Table tblICDS_MatcherStatus {
+  PID bigint [pk, increment, not null]
+  RolledStatus nvarchar(1) [not null]
+  RolledDateTime datetime
+  PlainStatus nvarchar(1) [not null]
+  PlainDateTime datetime
+  PalmStatus nvarchar(1) [not null]
+  PalmDateTime datetime
+  LatentStatus nvarchar(1) [not null]
+  LatentDateTime datetime
+  FaceStatus nvarchar(1) [not null]
+  FaceDateTime datetime
+  IRISStatus nvarchar(1) [not null]
+  IRISDateTime datetime
+  VoiceStatus nvarchar(1) [not null]
+  VoiceDateTime datetime
+  Note: 'rows: 0'
+}
+
+Table tblICDSRecord {
+  PID bigint [increment, not null]
+  PIN nvarchar(20) [pk, not null]
+  TIN nvarchar(40) [pk, not null]
+  OtherPIN nvarchar(40)
+  File_Name nvarchar(50)
+  File_PIN nvarchar(40)
+  SearchPriority int [not null]
+  Status nvarchar(1) [not null]
+  TransferStatus nvarchar(1) [not null]
+  TransferDatetime datetime
+  User_Code smallint
+  CDateTime datetime [not null]
+  IPAddress nvarchar(15)
+  Note: 'rows: 0'
+}
+
+Table tblIncompleteRecords {
+  TID int [increment, not null]
+  TIN nvarchar(35) [pk, not null]
+  FullName nvarchar(50) [not null]
+  FatherName nvarchar(50)
+  RecordType nvarchar(2) [not null]
+  File_Name nvarchar(50)
+  File_PIN nvarchar(50)
+  FPImages varbinary(max) [not null]
+  Slaps varbinary(max)
+  Mugshot varbinary(max)
+  NTemplate varbinary(max)
+  Reason varbinary(max)
+  WebFinger varbinary(max)
+  Demographic varbinary(max)
+  Arrest varbinary(max)
+  Conviction varbinary(max)
+  Absconder varbinary(max)
+  Deportee varbinary(max)
+  Proclaimed varbinary(max)
+  UDB varbinary(max)
+  Sections varbinary(max)
+  User_Code smallint [not null]
+  CdateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblInterAfis {
+  PID bigint [not null]
+  PIN nvarchar(20) [pk, not null]
+  TCN nvarchar(20)
+  Status varchar(1) [not null]
+  Remark nvarchar(255)
+  CDateTime datetime [not null]
+  Note: 'rows: 2381'
+}
+
+Table tblLatentDetail {
+  PID bigint [pk, not null]
+  FIR_No nvarchar(60) [not null]
+  FIR_Date datetime
+  State smallint
+  District smallint
+  PS smallint
+  Developed_By nvarchar(30)
+  SOC nvarchar(500)
+  Remarks nvarchar(max)
+  Name_Of_Article nvarchar(50)
+  Type_Of_Surface nvarchar(50)
+  latent_type nvarchar(50)
+  cp_marking nvarchar(50)
+  color_type nvarchar(50)
+  Note: 'rows: 0'
+}
+
+Table tblMakerChecker {
+  PID bigint [pk, not null]
+  MakerID int
+  CheckerID int
+  RemarkCode int
+  RemarkStatement nvarchar(max)
+  Status nvarchar(1) [not null]
+  CheckDateTime datetime
+  Note: 'rows: 13387'
+}
+
+Table tblMatched_CIN_ByExpert {
+  PID bigint [pk, not null]
+  CIN nvarchar(25)
+  CreateBy smallint
+  CreateIP nvarchar(15)
+  CDateTime datetime
+  Note: 'rows: 47'
+}
+
+Table tblMatchingQueue {
+  PID bigint [pk, not null]
+  Rolled varchar(1) [not null]
+  Plain varchar(1) [not null]
+  Palm varchar(1) [not null]
+  Toe varchar(1) [not null]
+  Foot varchar(1) [not null]
+  Face varchar(1) [not null]
+  Iris varchar(1) [not null]
+  Voice varchar(1) [not null]
+  Latent_Rolled varchar(1) [not null]
+  Latent_Plain varchar(1) [not null]
+  Latent_Palm varchar(1) [not null]
+  CDateTime datetime [not null]
+  PriorityDatetime datetime
+  Note: 'rows: 1775'
+}
+
+Table tblMaxResult {
+  TenPrint_TenPrint smallint [not null]
+  TenPrint_LatentFinger smallint [not null]
+  TenPrint_LatentPalm smallint [not null]
+  LatentFinger_TenPrint smallint [not null]
+  LatentFinger_LatentFinger smallint [not null]
+  LatentPalm_TenPrint smallint [not null]
+  LatentPalm_LatentPalm smallint [not null]
+  ToePrint_ToePrint smallint [not null]
+  FootPrint_FootPrint smallint [not null]
+  Face smallint [not null]
+  Iris smallint [not null]
+  Voice smallint [not null]
+  CDateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblName_LatentFinger {
+  PID bigint [pk, not null]
+  NLatentFinger0 nvarchar(10)
+  NLatentFinger1 nvarchar(10)
+  NLatentFinger2 nvarchar(10)
+  NLatentFinger3 nvarchar(10)
+  NLatentFinger4 nvarchar(10)
+  NLatentFinger5 nvarchar(10)
+  NLatentFinger6 nvarchar(10)
+  NLatentFinger7 nvarchar(10)
+  NLatentFinger8 nvarchar(10)
+  NLatentFinger9 nvarchar(10)
+  Note: 'rows: 20'
+}
+
+Table tblName_LatentPalm {
+  PID bigint [pk, not null]
+  NLatentPalm0 nvarchar(10)
+  NLatentPalm1 nvarchar(10)
+  NLatentPalm2 nvarchar(10)
+  NLatentPalm3 nvarchar(10)
+  Note: 'rows: 4'
+}
+
+Table tblNCRB_NIST {
+  PID bigint [pk, not null]
+  NISTFile varbinary(max) [not null]
+  CDateTime smalldatetime [not null]
+  NIST_Status nvarchar(1) [not null]
+  NCRB_Status nvarchar(1) [not null]
+  TDateTime datetime
+  Note: 'rows: 0'
+}
+
+Table tblPINRecord {
+  PID bigint [increment, not null]
+  PIN nvarchar(45) [pk, not null]
+  TIN nvarchar(45) [not null]
+  CIN nvarchar(25)
+  RecordType nvarchar(2)
+  IsOtherStateSlip varchar(1) [not null]
+  OtherStateCode smallint
+  OtherDistrictCode smallint
+  OtherPSCode smallint
+  Status nvarchar(1) [not null]
+  WWStatus nvarchar(1) [not null]
+  PPFNo bigint
+  BatchTIN nvarchar(35)
+  File_Name nvarchar(50)
+  File_PIN nvarchar(50)
+  DossierStatus nvarchar(1) [not null]
+  Reject_Remark nvarchar(255)
+  DeDupStatus varchar(1) [not null]
+  DossierRequired varchar(1) [not null]
+  User_Code smallint
+  CDateTime datetime
+  CreateIP nvarchar(15)
+  TransferStatus nvarchar(1) [not null]
+  TransferDatetime datetime
+  Matcher_No int
+  DossierNo bigint
+  Afpis_PIN nvarchar(18)
+  Afpis_User_Code smallint
+  StateCode_FromTIN int
+  DistrictCode_FromTIN int
+  PsCode_FromTIN int
+  PriorityDatetime datetime
+  New_StateCode smallint
+  New_DistrictCode smallint
+  New_PsCode smallint
+  PID_IsEven bigint
+  Note: 'rows: 13395'
+}
+
+Table tblPINRecord_Location {
+  PID bigint [pk, not null]
+  ApplicationLocation smallint [not null]
+  Note: 'rows: 7'
+}
+
+Table tblPINRecord_UpdatePID {
+  PID_Old bigint [not null]
+  PID_New bigint [not null]
+  Note: 'rows: 13379'
+}
+
+Table tblPrints_Face {
+  PID bigint [pk, not null]
+  Face0 varbinary(max)
+  Face1 varbinary(max)
+  Face2 varbinary(max)
+  Face3 varbinary(max)
+  Face4 varbinary(max)
+  Face5 varbinary(max)
+  Face6 varbinary(max)
+  Face7 varbinary(max)
+  Face8 varbinary(max)
+  Face9 varbinary(max)
+  Face10 varbinary(max)
+  Face11 varbinary(max)
+  Face12 varbinary(max)
+  Face13 varbinary(max)
+  Face14 varbinary(max)
+  Face15 varbinary(max)
+  Face16 varbinary(max)
+  Face17 varbinary(max)
+  Face18 varbinary(max)
+  Face19 varbinary(max)
+  Face20 varbinary(max)
+  Face21 varbinary(max)
+  Face22 varbinary(max)
+  Face23 varbinary(max)
+  Face24 varbinary(max)
+  Note: 'rows: 12532'
+}
+
+Table tblPrints_FootFinger {
+  PID bigint [pk, not null]
+  Finger0 varbinary(max)
+  Finger1 varbinary(max)
+  Finger2 varbinary(max)
+  Finger3 varbinary(max)
+  Finger4 varbinary(max)
+  Finger5 varbinary(max)
+  Finger6 varbinary(max)
+  Finger7 varbinary(max)
+  Finger8 varbinary(max)
+  Finger9 varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblPrints_FootPalm {
+  PID bigint [pk, not null]
+  Palm0 varbinary(max)
+  Palm1 varbinary(max)
+  Palm2 varbinary(max)
+  Palm3 varbinary(max)
+  Palm4 varbinary(max)
+  Palm5 varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblPrints_FrontFace {
+  PID bigint [pk, not null]
+  FrontFace varbinary(max) [not null]
+  Note: 'rows: 13354'
+}
+
+Table tblPrints_IRIS {
+  PID bigint [pk, not null]
+  EyeBoth varbinary(max)
+  EyeRight varbinary(max)
+  EyeLeft varbinary(max)
+  Note: 'rows: 3285'
+}
+
+Table tblPrints_LatentFinger {
+  PID bigint [pk, not null]
+  LatentFinger0 varbinary(max)
+  LatentFinger1 varbinary(max)
+  LatentFinger2 varbinary(max)
+  LatentFinger3 varbinary(max)
+  LatentFinger4 varbinary(max)
+  LatentFinger5 varbinary(max)
+  LatentFinger6 varbinary(max)
+  LatentFinger7 varbinary(max)
+  LatentFinger8 varbinary(max)
+  LatentFinger9 varbinary(max)
+  Note: 'rows: 20'
+}
+
+Table tblPrints_LatentPalm {
+  PID bigint [pk, not null]
+  LatentPalm0 varbinary(max)
+  LatentPalm1 varbinary(max)
+  LatentPalm2 varbinary(max)
+  LatentPalm3 varbinary(max)
+  Note: 'rows: 4'
+}
+
+Table tblPrints_Palm {
+  PID bigint [pk, not null]
+  Palm0 varbinary(max)
+  Palm1 varbinary(max)
+  Palm2 varbinary(max)
+  Palm3 varbinary(max)
+  Note: 'rows: 7796'
+}
+
+Table tblPrints_Photo {
+  PID bigint [pk, not null]
+  Photo0 varbinary(max)
+  Photo1 varbinary(max)
+  Photo2 varbinary(max)
+  Tattoo0 varbinary(max)
+  Tattoo1 varbinary(max)
+  Tattoo2 varbinary(max)
+  Deformiry varbinary(max)
+  Note: 'rows: 0'
+}
+
+Table tblPrints_Plain {
+  PID bigint [pk, not null]
+  Plain0 varbinary(max)
+  Plain1 varbinary(max)
+  Plain2 varbinary(max)
+  Plain3 varbinary(max)
+  Plain4 varbinary(max)
+  Plain5 varbinary(max)
+  Plain6 varbinary(max)
+  Plain7 varbinary(max)
+  Plain8 varbinary(max)
+  Plain9 varbinary(max)
+  Note: 'rows: 8925'
+}
+
+Table tblPrints_Rolled {
+  PID bigint [pk, not null]
+  Rolled0 varbinary(max)
+  Rolled1 varbinary(max)
+  Rolled2 varbinary(max)
+  Rolled3 varbinary(max)
+  Rolled4 varbinary(max)
+  Rolled5 varbinary(max)
+  Rolled6 varbinary(max)
+  Rolled7 varbinary(max)
+  Rolled8 varbinary(max)
+  Rolled9 varbinary(max)
+  Note: 'rows: 13361'
+}
+
+Table tblPrints_Slap {
+  PID bigint [pk, not null]
+  Slap0 varbinary(max)
+  Slap1 varbinary(max)
+  Slap2 varbinary(max)
+  Note: 'rows: 8928'
+}
+
+Table tblPrints_Update {
+  PID bigint [not null]
+  User_Code smallint
+  CDateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblPrints_Voice {
+  PID bigint [pk, not null]
+  Voice0 varbinary(max)
+  Voice1 varbinary(max)
+  Voice2 varbinary(max)
+  Voice3 varbinary(max)
+  Voice4 varbinary(max)
+  Voice5 varbinary(max)
+  Voice6 varbinary(max)
+  Voice7 varbinary(max)
+  Voice8 varbinary(max)
+  Voice9 varbinary(max)
+  Note: 'rows: 86'
+}
+
+Table tblPrints_VoiceByte {
+  PID bigint [pk, not null]
+  SNo smallint [pk, not null]
+  Voice varbinary(max) [not null]
+  FVoice varbinary(max) [not null]
+  Note: 'rows: 0'
+}
+
+Table tblPrints_WrittingDocument {
+  PID bigint [pk, not null]
+  Document0 varbinary(max)
+  Signature0 varbinary(max)
+  Document1 varbinary(max)
+  Signature1 varbinary(max)
+  Document2 varbinary(max)
+  Signature2 varbinary(max)
+  Document3 varbinary(max)
+  Signature3 varbinary(max)
+  Document4 varbinary(max)
+  Signature4 varbinary(max)
+  Document5 varbinary(max)
+  Signature5 varbinary(max)
+  Document6 varbinary(max)
+  Signature6 varbinary(max)
+  Document7 varbinary(max)
+  Signature7 varbinary(max)
+  Document8 varbinary(max)
+  Signature8 varbinary(max)
+  Document9 varbinary(max)
+  Signature9 varbinary(max)
+  Note: 'rows: 1'
+}
+
+Table tblProclaimedDetail {
+  PID bigint [pk, not null]
+  Ext_Issue_By nvarchar(100)
+  Ext_No nvarchar(30)
+  Ext_Date datetime [not null]
+  Ext_Year smallint
+  Ext_Month smallint
+  Ext_Day smallint
+  Ext_Area nvarchar(max)
+  Note: 'rows: 0'
+}
+
+Table tblReason_Finger {
+  PID bigint [pk, not null]
+  Reason0 smallint
+  Reason1 smallint
+  Reason2 smallint
+  Reason3 smallint
+  Reason4 smallint
+  Reason5 smallint
+  Reason6 smallint
+  Reason7 smallint
+  Reason8 smallint
+  Reason9 smallint
+  Note: 'rows: 0'
+}
+
+Table tblReason_FootFinger {
+  PID bigint [pk, not null]
+  Reason0 smallint
+  Reason1 smallint
+  Reason2 smallint
+  Reason3 smallint
+  Reason4 smallint
+  Reason5 smallint
+  Reason6 smallint
+  Reason7 smallint
+  Reason8 smallint
+  Reason9 smallint
+  Note: 'rows: 0'
+}
+
+Table tblReason_FootPalm {
+  PID bigint [pk, not null]
+  Reason0 smallint
+  Reason1 smallint
+  Reason2 smallint
+  Reason3 smallint
+  Reason4 smallint
+  Reason5 smallint
+  Note: 'rows: 0'
+}
+
+Table tblReason_IRIS {
+  PID bigint [pk, not null]
+  ReasonEyeRight smallint
+  ReasonEyeLeft smallint
+  Note: 'rows: 3284'
+}
+
+Table tblReason_Palm {
+  PID bigint [pk, not null]
+  Reason0 smallint
+  Reason1 smallint
+  Reason2 smallint
+  Reason3 smallint
+  Note: 'rows: 4021'
+}
+
+Table tblReason_Plain {
+  PID bigint [pk, not null]
+  Reason0 smallint
+  Reason1 smallint
+  Reason2 smallint
+  Reason3 smallint
+  Reason4 smallint
+  Reason5 smallint
+  Reason6 smallint
+  Reason7 smallint
+  Reason8 smallint
+  Reason9 smallint
+  Note: 'rows: 4221'
+}
+
+Table tblReason_Rolled {
+  PID bigint [pk, not null]
+  Reason0 smallint
+  Reason1 smallint
+  Reason2 smallint
+  Reason3 smallint
+  Reason4 smallint
+  Reason5 smallint
+  Reason6 smallint
+  Reason7 smallint
+  Reason8 smallint
+  Reason9 smallint
+  Note: 'rows: 4399'
+}
+
+Table tblReceivedNIST {
+  VPIN nvarchar(50) [not null]
+  VPCN nvarchar(50) [not null]
+  VenderName nvarchar(150)
+  NISTFile varbinary(max)
+  CDateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblRQT_Details {
+  State_Code smallint [pk, not null]
+  Distt_Code smallint [pk, not null]
+  PS_code smallint [pk, not null]
+  IBIOS_Key nvarchar(50)
+  Finger_Client nvarchar(50)
+  Finger_Matcher nvarchar(50)
+  Face_Client nvarchar(50)
+  Face_Matcher nvarchar(50)
+  Iris_Client nvarchar(50)
+  Iris_Matcher nvarchar(50)
+  Palm_Client nvarchar(50)
+  Palm_Matcher nvarchar(50)
+  Voice_Client nvarchar(50)
+  Voice_Matcher nvarchar(50)
+  IP_Address nvarchar(20)
+  MACID nvarchar(50)
+  Serial_No nvarchar(50)
+  CDateTime smalldatetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblSaved_Report {
+  ID int [pk, increment, not null]
+  SPID int [not null]
+  MPID int
+  Report varbinary(max) [not null]
+  UserID int [not null]
+  CDateTime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblSaved_Report_Result {
+  ID int [pk, increment, not null]
+  PID int [not null]
+  Report varbinary(max) [not null]
+  UserID int [not null]
+  CDateTime datetime [not null]
+  Note: 'rows: 1831'
+}
+
+Table tblTemplate_AddToDeDuplicate {
+  PID bigint [pk, not null]
+  Plain_Status varchar(1) [not null]
+  Rollled_Status varchar(1) [not null]
+  Face_Status varchar(1) [not null]
+  Iris_Status varchar(1) [not null]
+  ApprovedDatetime datetime [not null]
+  Note: 'rows: 0'
+}
+
+Table tblTemplate_Face {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 12534'
+}
+
+Table tblTemplate_FootFinger {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 0'
+}
+
+Table tblTemplate_FootPalm {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 0'
+}
+
+Table tblTemplate_IRIS {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 3283'
+}
+
+Table tblTemplate_LatentFinger {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 20'
+}
+
+Table tblTemplate_LatentPalm {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 4'
+}
+
+Table tblTemplate_Palm {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 7796'
+}
+
+Table tblTemplate_Plain {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 8926'
+}
+
+Table tblTemplate_Rolled {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(20)
+  Note: 'rows: 13362'
+}
+
+Table tblTemplate_Voice {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 86'
+}
+
+Table tblTemplateFull {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status nvarchar(1)
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(20)
+  Note: 'rows: 13366'
+}
+
+Table tblTemplateFull_Bkp {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status nvarchar(1)
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(20)
+  Note: 'rows: 13323'
+}
+
+Table tblTemplateFull_Foot {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 0'
+}
+
+Table tblTemplateFull_IrisVoice {
+  PID bigint [pk, not null]
+  Template varbinary(max) [not null]
+  Status varchar(1) [not null]
+  Match_Time nvarchar(15)
+  Match_Datetime datetime
+  hash_name varbinary(32)
+  Note: 'rows: 3281'
+}
+
+Table tblTracedPINDetails {
+  UID int [not null]
+  PID bigint [pk, not null]
+  Status nvarchar(1)
+  cdatetime datetime
+  Note: 'rows: 185'
+}
+
+Table tblUndeadbodyDetail {
+  PID bigint [pk, not null]
+  Dead_Record_Date datetime [not null]
+  Dead_Declaraion_Date datetime
+  Death_Place nvarchar(max)
+  FIR_No_UN nvarchar(10)
+  State_Code_UN smallint
+  District_Code_UN smallint
+  PS_Code_UN smallint
+  Note: 'rows: 0'
+}
+
+Table tblUpdateCIN_MatchByExpert {
+  PID bigint [not null]
+  PIN nvarchar(45) [not null]
+  CIN_Old nvarchar(25) [not null]
+  CIN_New nvarchar(25)
+  Expert_ID smallint [not null]
+  CDateTime datetime [not null]
+  Note: 'rows: 511'
+}
+
+Table tblUserDetails {
+  UserCode bigint [not null]
+  UserID nvarchar(30) [pk, not null]
+  UserPassword nvarchar(100) [not null]
+  FullName nvarchar(80)
+  PIS varchar(10)
+  BeltNo varchar(10)
+  PresentPosting smallint
+  Gender_Code smallint
+  SU_Code smallint
+  Rank_Code smallint
+  EMail nvarchar(50)
+  Mobile varchar(10)
+  Contact nvarchar(25)
+  State_Code smallint
+  District_Code smallint
+  PS_Code smallint
+  UserType smallint
+  Photo varbinary(max)
+  Aporve_FullName nvarchar(100)
+  Aporve_PIS varchar(10)
+  Aporve_BeltNo varchar(10)
+  Aporve_Rank_Code smallint
+  Aporve_EMail nvarchar(50)
+  Aporve_Mobile varchar(10)
+  Aporve_Contact nvarchar(25)
+  IsActive varchar(1) [not null]
+  IsExpire varchar(1) [not null]
+  Expire_DateTime datetime
+  Remark nvarchar(150)
+  AFPIS_User_Code numeric(18)
+  Dossier_USER_ID varchar(50)
+  CreatedBy smallint
+  CDateTime datetime [not null]
+  CreatedIP nvarchar(15)
+  UpdatedBy smallint
+  UDateTime datetime
+  UpdatedIP nvarchar(15)
+  IsOldUser varchar(1) [not null]
+  Note: 'rows: 2'
+}
+
+Table tblUserLogin_2FA {
+  UserCode bigint [pk, not null]
+  Finger varchar(1) [not null]
+  Face varchar(1) [not null]
+  Iris varchar(1) [not null]
+  Note: 'rows: 0'
+}
+
+Table tblUserLogin_Role {
+  UserCode bigint [pk, not null]
+  Enroll_TenPrint varchar(1) [not null]
+  Enroll_LatentFinger varchar(1) [not null]
+  Enroll_LatentPalm varchar(1) [not null]
+  Enroll_User varchar(1) [not null]
+  Verify_TenPrint varchar(1) [not null]
+  Verify_LatentFinger varchar(1) [not null]
+  Verify_LatentPalm varchar(1) [not null]
+  Update_Demo_TenPrint varchar(1) [not null]
+  Update_Demo_LatentFinger varchar(1) [not null]
+  Update_Demo_LatentPalm varchar(1) [not null]
+  Update_Demo_PendingTP varchar(1) [not null]
+  Update_User varchar(1) [not null]
+  Reporting varchar(1) [not null]
+  Setting varchar(1) [not null]
+  UpdatedBy smallint
+  UDateTime datetime
+  Note: 'rows: 2'
+}
+
+Table tblVerifier {
+  S_PID int [not null]
+  S_Finger smallint
+  M_PID int
+  M_Finger smallint
+  Matching_Details varbinary(max)
+  Score smallint
+  Status varchar(1)
+  Verify_Code smallint
+  Verify_Cdatetime datetime
+  RQTTransfer_Status nvarchar(1)
+  DisttTransfer_Status nvarchar(1)
+  SCRBTransfer_Status nvarchar(1)
+  MDateTime datetime
+  IsActive varchar(1)
+  Note: 'rows: 376432'
+}
+
+Table tblVerifier_Old {
+  S_PID int [not null]
+  S_Finger smallint
+  M_PID int
+  M_Finger smallint
+  Matching_Details varbinary(max)
+  Score smallint
+  Status varchar(1)
+  Verify_Code smallint
+  Verify_Cdatetime datetime
+  RQTTransfer_Status nvarchar(1)
+  DisttTransfer_Status nvarchar(1)
+  SCRBTransfer_Status nvarchar(1)
+  MDateTime datetime
+  IsActive varchar(1)
+  Note: 'rows: 889'
+}
+
+Table tblVerifierFace {
+  S_PID int [not null]
+  S_Face smallint
+  M_PID int
+  M_Face smallint
+  Score smallint
+  Status nvarchar(1)
+  Verify_Code smallint
+  Verify_Cdatetime datetime
+  Note: 'rows: 7028'
+}
+
+Table tblVerifierIRIS {
+  S_PID int [not null]
+  S_IRIS smallint
+  M_PID int
+  M_IRIS smallint
+  Score smallint
+  Status nvarchar(1)
+  Verify_Code smallint
+  Verify_Cdatetime datetime
+  Note: 'rows: 4268'
+}
+
+Table tblVerifierVoice {
+  S_PID int [not null]
+  S_Voice smallint
+  M_PID int
+  M_Voice smallint
+  Score smallint
+  Status nvarchar(1)
+  Verify_Code smallint
+  Verify_Cdatetime datetime
+  Note: 'rows: 1'
+}
+
+Table tblVResult_District {
+  S_TIN nvarchar(35) [not null]
+  M_TIN nvarchar(35) [not null]
+  Status varchar(1) [not null]
+  Note: 'rows: 0'
+}
+
+Table tblVResult_RQT {
+  S_TIN nvarchar(35) [not null]
+  M_TIN nvarchar(35) [not null]
+  Status varchar(1) [not null]
+  Note: 'rows: 0'
+}
+
+Table tblVResult_SCRB {
+  S_TIN nvarchar(35) [not null]
+  M_TIN nvarchar(35) [not null]
+  Status varchar(1) [not null]
+  Note: 'rows: 0'
+}
+
+Table tblWarp_Template {
+  PID bigint [pk, not null]
+  Template0 varbinary(max)
+  Template1 varbinary(max)
+  Template2 varbinary(max)
+  Template3 varbinary(max)
+  Template4 varbinary(max)
+  Template5 varbinary(max)
+  Template6 varbinary(max)
+  Template7 varbinary(max)
+  Template8 varbinary(max)
+  Template9 varbinary(max)
+  Template10 varbinary(max)
+  Template11 varbinary(max)
+  Template12 varbinary(max)
+  Template13 varbinary(max)
+  Template14 varbinary(max)
+  Template15 varbinary(max)
+  Template16 varbinary(max)
+  Template17 varbinary(max)
+  Template18 varbinary(max)
+  Template19 varbinary(max)
+  MStatus varchar(1)
+  Result varchar(1)
+  Note: 'rows: 0'
+}
+
+Table tblWeb_Finger {
+  PID bigint [pk, not null]
+  Web0 smallint
+  Web1 smallint
+  Web2 smallint
+  Web3 smallint
+  Web4 smallint
+  Web5 smallint
+  Web6 smallint
+  Web7 smallint
+  Web8 smallint
+  Web9 smallint
+  Note: 'rows: 4021'
+}
+
+Table tblXpertEye_Enrollment {
+  PID bigint [not null]
+  PIN nvarchar(45) [pk, not null]
+  PIN_FRS nvarchar(45) [not null]
+  Status nvarchar(1) [not null]
+  Remarks nvarchar(max) [not null]
+  CDateTime datetime [not null]
+  Note: 'rows: 8890'
+}
+
+Table Teeth {
+  TeethCode smallint [pk, not null]
+  TeethName nvarchar(30)
+  Note: 'rows: 12'
+}
+
+Table UserType {
+  UserTypeCode smallint [pk, not null]
+  UserTypeName nvarchar(30) [not null]
+  UserTypeSequence smallint [not null]
+  Note: 'rows: 9'
+}
+
+Table Utterance {
+  UtteranceCode smallint [pk, not null]
+  UtteranceDetail nvarchar(100) [not null]
+  Note: 'rows: 34'
+}

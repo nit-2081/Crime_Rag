@@ -31,6 +31,9 @@ htmlcov/
 
 # ---- Generated data (ChromaDB, checkpoints, exports) ----
 data/
+# Keep the chroma_db/ folder visible but ignore its generated contents.
+chroma_db/*
+!chroma_db/.gitkeep
 *.sqlite
 *.sqlite3
 *.db

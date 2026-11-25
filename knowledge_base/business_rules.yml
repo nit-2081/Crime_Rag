@@ -1,0 +1,25 @@
+business_rules:
+- PID is the central person identifier. tblCADB_Personal has one row per person (PID is the primary key).
+  All other tblCADB_* tables relate back to a person through PID.
+- 'The relationship from tblCADB_Personal to the other tblCADB_* tables is one-to-many: a person may have
+  many associates, relatives, family members, friends, prior crimes, preventive actions and sureties.'
+- When counting people, count distinct PID values; do not count rows in one-to-many child tables, which
+  would overcount.
+- 'The database declares no foreign keys. Join relationships are maintained in the knowledge layer: analyst-declared
+  (from the dataset profile) are high confidence; name-inferred relationships are lower confidence.'
+- Most coded columns store a numeric or short code that must be joined to its master/lookup table to obtain
+  a human-readable name (for example GenderCode -> Gender.GenderCode -> gender name).
+- Some modus-operandi and physical columns store multiple codes in a single field separated by '$' (for
+  example CrimeMajorCodes = '30$54'). These are multi-valued and may need splitting before joining to
+  a master table.
+- District is identified by State_Code + District_Code together, and PS (police station) by State_Code
+  + District_Code + PS_Code. Joins to District and PS are composite.
+- Do not carry a filter from a previous question into a new one unless the user restates it.
+domain_terms:
+  PCI: Prior Crime Information - a prior case or FIR linked to a person.
+  PID: Person identifier - the primary key of tblCADB_Personal.
+  MO: Modus operandi - a person's characteristic method of committing crime.
+  FIR: First Information Report - the initial recorded report of an offence.
+  PS: Police Station.
+  dossier: A compiled record of a known criminal.
+  surety: A person who guarantees an accused's appearance (bail).

@@ -54,7 +54,7 @@ class Settings(BaseSettings):
     gemini_model: str = ""
 
     # ---- ChromaDB ----
-    chroma_persist_directory: str = "./data/chroma"
+    chroma_persist_directory: str = "./chroma_db"
 
     # ---- Conversation persistence ----
     checkpoint_database_url: str = ""

@@ -1,0 +1,3114 @@
+tables:
+  tblCADB_Personal:
+    description: Core person record for a criminal/accused individual. One row per person, keyed by PID.
+      Holds identity, parentage, nationality, religion, caste, education, occupation, and present/permanent/dossier
+      address details.
+    aliases:
+    - person
+    - criminal
+    - accused
+    - individual
+    is_core: true
+    is_lookup: false
+    row_count: 13362
+    columns:
+      PID:
+        description: Person identifier. Primary key of the person record; referenced as a foreign key
+          by all other tblCADB_* tables.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      FirstName:
+        description: Person's first name.
+        type: nvarchar(50)
+        example: NARESH  CHAND
+        null_pct: 0.0
+      MiddleName:
+        description: Person's middle name. Often empty.
+        type: nvarchar(50)
+        example: SIYA
+        null_pct: 84.27
+      LastName:
+        description: Person's last/surname. Often empty.
+        type: nvarchar(50)
+        example: MISHRA
+        null_pct: 61.97
+      FullName:
+        description: Person's complete name.
+        type: nvarchar(150)
+        example: NARESH  CHAND
+        null_pct: 0.0
+      Alias1:
+        description: First known alias / nickname.
+        type: nvarchar(50)
+        example: BABU
+        null_pct: 60.21
+      Alias2:
+        description: Second known alias / nickname.
+        type: nvarchar(50)
+        example: MANAS
+        null_pct: 90.61
+      ParentageTypeCode:
+        description: Relationship of the parentage name to the person (e.g. father). Joins to Relation.RelationCode.
+        type: smallint
+        example: '1'
+        null_pct: 0.01
+        master_table: Relation
+        master_column: RelationCode
+      Parentage:
+        description: Parent/guardian name (usually father's name).
+        type: nvarchar(50)
+        example: KALICHARAN
+        null_pct: 0.01
+      ParentageAlias1:
+        description: First alias of the parentage.
+        type: nvarchar(50)
+        example: GOSAI CHOUDHARY
+        null_pct: 94.45
+      ParentageAlias2:
+        description: Second alias of the parentage.
+        type: nvarchar(50)
+        example: RAFIQ
+        null_pct: 99.35
+      BirthDate:
+        description: Date of birth. Mostly empty; Age/BirthYear are more reliable.
+        type: date
+        example: '1977-07-10 00:00:00'
+        null_pct: 94.58
+      Age:
+        description: Age of the person in years.
+        type: smallint
+        example: '49'
+        null_pct: 0.69
+      BirthYear:
+        description: Year of birth as text.
+        type: nvarchar(4)
+        example: '1977'
+        null_pct: 0.69
+      NationalityCode:
+        description: Nationality. Joins to Nationality.Nation_ID.
+        type: smallint
+        example: '80'
+        null_pct: 0.01
+        master_table: Nationality
+        master_column: Nation_ID
+      ReligionCode:
+        description: Religion. Joins to Religion.ReligionCode.
+        type: smallint
+        example: '3'
+        null_pct: 1.68
+        master_table: Religion
+        master_column: ReligionCode
+      CasteCode:
+        description: Caste/tribe. Joins to CasteTribe.CasteCode.
+        type: smallint
+        example: '525'
+        null_pct: 18.78
+        master_table: Caste
+        master_column: CasteCode
+      EducationCode:
+        description: Education level. Joins to Education.EducationCode.
+        type: smallint
+        example: '8'
+        null_pct: 12.52
+        master_table: Education
+        master_column: EducationCode
+      OccupationCode:
+        description: Occupation. Joins to Occupation.OccupationCode.
+        type: smallint
+        example: '59'
+        null_pct: 8.34
+        master_table: Occupation
+        master_column: OccupationCode
+      MaritalStatusCode:
+        description: Marital status. Joins to MaritalStatus.MaritalCode.
+        type: smallint
+        example: '1'
+        null_pct: 72.27
+        master_table: MaritalStatus
+        master_column: MaritalCode
+      Aadhar:
+        description: Aadhaar national ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: '887360685813'
+        null_pct: 87.4
+      VoterID:
+        description: Voter ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: '10175190'
+        null_pct: 99.59
+      DrivingLicence:
+        description: Driving licence number. Sparsely populated.
+        type: nvarchar(30)
+        example: DL-11-19980235964
+        null_pct: 99.59
+      Passport:
+        description: Passport number. Sparsely populated.
+        type: nvarchar(40)
+        example: NO PASSPORT ISSUED
+        null_pct: 95.78
+      InsurencePolicy:
+        description: Insurance policy number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.53
+      PAN:
+        description: PAN (tax) number. Sparsely populated.
+        type: nvarchar(30)
+        example: BBTPR4939Q
+        null_pct: 99.6
+      OtherIDProof:
+        description: Any other ID proof. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      BankName:
+        description: Bank name. Almost always empty.
+        type: nvarchar(50)
+        example: NOT APPLICABLE
+        null_pct: 26.49
+      BankAccount:
+        description: Bank account number. Sparsely populated.
+        type: nvarchar(30)
+        example: '81780570299'
+        null_pct: 99.61
+      PrisonerNo:
+        description: Prisoner number, if incarcerated.
+        type: nvarchar(30)
+        example: '13214'
+        null_pct: 99.98
+      MobileNo:
+        description: Mobile phone number. Very sparsely populated.
+        type: nvarchar(15)
+        example: '9667344038'
+        null_pct: 77.6
+      IMEINo:
+        description: Mobile device IMEI number. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      ContactDetails:
+        description: Additional contact detail. Almost always empty.
+        type: nvarchar(50)
+        example: '9643380092'
+        null_pct: 66.43
+      EMail:
+        description: Email address. Sparsely populated.
+        type: nvarchar(80)
+        example: NOT MENTION BY IO
+        null_pct: 92.07
+      Facebook:
+        description: Facebook handle/profile. Sparsely populated.
+        type: nvarchar(80)
+        example: '`NIL'
+        null_pct: 91.69
+      SocialMediaID:
+        description: Other social media identifier. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      PresentAddressType:
+        description: Type of present address. Joins to AddressType.AddressTypeCode.
+        type: smallint
+        example: '3'
+        null_pct: 0.0
+        master_table: AddressType
+        master_column: AddressTypeCode
+      PresentAddress:
+        description: Current residential address.
+        type: nvarchar(255)
+        example: J - 235 ,   SHAKURPUR   J J  COLONY ,  SARASWATI  VIHAR
+        null_pct: 0.01
+      PresentVillage:
+        description: Present village/locality.
+        type: nvarchar(200)
+        example: DELHI
+        null_pct: 94.84
+      PresentCountryCode:
+        description: Present country. Joins to Nationality.Nation_ID.
+        type: smallint
+        example: '80'
+        null_pct: 0.1
+        master_table: Nationality
+        master_column: Nation_ID
+      PresentStateCode:
+        description: Present state. Joins to State.State_Code.
+        type: smallint
+        example: '8'
+        null_pct: 0.22
+        master_table: State
+        master_column: State_Code
+      PresentDistrictCode:
+        description: Present district. Joins to District (State_Code + District_Code).
+        type: smallint
+        example: '172'
+        null_pct: 1.98
+        master_table: District
+        master_column: District_Code
+      PresentPSCode:
+        description: Present police station. Joins to PS (State_Code + District_Code + PS_Code).
+        type: smallint
+        example: '47'
+        null_pct: 10.62
+        master_table: PS
+        master_column: PS_Code
+      PresentPINcode:
+        description: Present address PIN code.
+        type: nvarchar(6)
+        example: '110034'
+        null_pct: 97.42
+      Same_PresentPermanent:
+        description: '''Y'' if the permanent address is the same as the present address.'
+        type: varchar(1)
+        example: Y
+        null_pct: 0.0
+      PermanentAddressType:
+        description: Type of permanent address. Joins to AddressType.AddressTypeCode.
+        type: smallint
+        example: '1'
+        null_pct: 24.86
+        master_table: AddressType
+        master_column: AddressTypeCode
+      PermanentAddress:
+        description: Permanent residential address.
+        type: nvarchar(255)
+        example: VILL- JANAKPUR ANSAL
+        null_pct: 24.38
+      PermanentVillage:
+        description: Permanent village/locality.
+        type: nvarchar(200)
+        example: DOLLAKHA, NEPAL
+        null_pct: 98.08
+      PermanentCountryCode:
+        description: Permanent country. Joins to Nationality.Nation_ID.
+        type: smallint
+        example: '125'
+        null_pct: 23.93
+        master_table: Nationality
+        master_column: Nation_ID
+      PermanentStateCode:
+        description: Permanent state. Joins to State.State_Code.
+        type: smallint
+        example: '8'
+        null_pct: 24.35
+        master_table: State
+        master_column: State_Code
+      PermanentDistrictCode:
+        description: Permanent district. Joins to District.
+        type: smallint
+        example: '172'
+        null_pct: 27.37
+        master_table: District
+        master_column: District_Code
+      PermanentPSCode:
+        description: Permanent police station. Joins to PS.
+        type: smallint
+        example: '44'
+        null_pct: 37.57
+        master_table: PS
+        master_column: PS_Code
+      PermanentPINCode:
+        description: Permanent address PIN code.
+        type: nvarchar(6)
+        example: '110060'
+        null_pct: 99.36
+      IsBC:
+        description: '''Y'' if the person is a declared Bad Character (BC).'
+        type: varchar(1)
+        example: N
+        null_pct: 0.0
+      BC_StateCode:
+        description: State where declared a Bad Character. Joins to State.
+        type: smallint
+        example: '8'
+        null_pct: 99.95
+        master_table: State
+        master_column: State_Code
+      BC_DistrictCode:
+        description: District of BC declaration. Joins to District.
+        type: smallint
+        example: '959'
+        null_pct: 99.98
+        master_table: District
+        master_column: District_Code
+      BC_PSCode:
+        description: Police station of BC declaration. Joins to PS.
+        type: smallint
+        example: '3'
+        null_pct: 99.98
+        master_table: PS
+        master_column: PS_Code
+      BC_DeclaredDate:
+        description: Date declared a Bad Character.
+        type: date
+        example: '2026-02-25 00:00:00'
+        null_pct: 99.79
+      BC_CategoryCode:
+        description: Bad Character category. Joins to BCCategory.BCCategoryCode.
+        type: smallint
+        example: '1'
+        null_pct: 85.71
+        master_table: BCCategory
+        master_column: BCCategoryCode
+      HistorySheetNo:
+        description: History sheet number for the bad character.
+        type: nvarchar(10)
+        example: 514-A
+        null_pct: 90.73
+      BC_StatusCode:
+        description: Bad Character status. Joins to BCStatus.BCStatusCode.
+        type: smallint
+        example: '2'
+        null_pct: 93.93
+        master_table: BCStatus
+        master_column: BCStatusCode
+      OtherPIN:
+        description: Other personal identification number.
+        type: nvarchar(35)
+        example: 0817203TP00003061
+        null_pct: 29.88
+      CriminalTypeCode:
+        description: Type/classification of criminal. Joins to CriminalType.CriminalTypeCode.
+        type: smallint
+        example: '2'
+        null_pct: 56.62
+        master_table: CriminalType
+        master_column: CriminalTypeCode
+      IsIdentified:
+        description: '''Y'' if the person has been identified.'
+        type: varchar(1)
+        example: N
+        null_pct: 0.0
+      DossierDate:
+        description: Date the dossier was opened.
+        type: date
+        example: '2026-02-25 00:00:00'
+        null_pct: 29.52
+      DossierNo:
+        description: Dossier number.
+        type: nvarchar(25)
+        example: '975275'
+        null_pct: 85.78
+      DossierStateCode:
+        description: State owning the dossier. Joins to State.
+        type: smallint
+        example: '8'
+        null_pct: 87.91
+        master_table: State
+        master_column: State_Code
+      DossierDistrictCode:
+        description: District owning the dossier. Joins to District.
+        type: smallint
+        example: '172'
+        null_pct: 87.98
+        master_table: District
+        master_column: District_Code
+      DossierPSCode:
+        description: Police station owning the dossier. Joins to PS.
+        type: smallint
+        example: '7'
+        null_pct: 90.4
+        master_table: PS
+        master_column: PS_Code
+      TakenName:
+        description: Name of the officer who took/compiled the dossier.
+        type: nvarchar(200)
+        example: RAM KISHAN
+        null_pct: 22.21
+      TakenRankCode:
+        description: Rank of that officer. Joins to Rank.Rank_Code.
+        type: bigint
+        example: '20'
+        null_pct: 69.91
+        master_table: Rank
+        master_column: Rank_Code
+      TakenPIS:
+        description: PIS (service) number of that officer.
+        type: nvarchar(20)
+        example: '28103850'
+        null_pct: 69.92
+      TakenStateCode:
+        description: State of that officer. Joins to State.
+        type: smallint
+        example: '8'
+        null_pct: 69.92
+        master_table: State
+        master_column: State_Code
+      TakenDistrictCode:
+        description: District of that officer. Joins to District.
+        type: smallint
+        example: '169'
+        null_pct: 42.93
+        master_table: District
+        master_column: District_Code
+      TakenPSCode:
+        description: Police station of that officer. Joins to PS.
+        type: smallint
+        example: '2'
+        null_pct: 88.44
+        master_table: PS
+        master_column: PS_Code
+      HenryCode:
+        description: Henry fingerprint classification code.
+        type: nvarchar(20)
+        example: '3'
+        null_pct: 99.85
+      Barcode:
+        description: Record barcode. Almost always empty.
+        type: nvarchar(30)
+        example: 'NULL'
+        null_pct: 100.0
+      PersonalFileNo:
+        description: Personal file number.
+        type: varchar(20)
+        example: '217020'
+        null_pct: 86.81
+      Remark:
+        description: Free-text remark/notes.
+        type: varchar(250)
+        example: NIL
+        null_pct: 73.13
+      Code_FullName:
+        description: Phonetic/Soundex code(s) for the full name, used for fuzzy name search.
+        type: nvarchar(max)
+        example: N620,C530
+        null_pct: 8.0
+      Code_Alias:
+        description: Phonetic code(s) for the aliases.
+        type: nvarchar(max)
+        example: B100
+        null_pct: 54.7
+      Code_Parentage:
+        description: Phonetic code(s) for the parentage name.
+        type: nvarchar(max)
+        example: K426
+        null_pct: 0.01
+      Code_ParentageAlias:
+        description: Phonetic code(s) for the parentage aliases.
+        type: nvarchar(max)
+        example: G200,C360
+        null_pct: 94.44
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '1402'
+        null_pct: 21.55
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: Jun  7 2026  3:34PM
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.39.220.102
+        null_pct: 11.44
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: Updated By Expert
+        null_pct: 73.04
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1449'
+        null_pct: 46.16
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: Jun  7 2026  5:25PM
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 10.45.115.151
+        null_pct: 44.18
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: Ā
+        null_pct: 99.95
+      TakenPostingCode:
+        description: Posting type of the officer who took the dossier. Joins to Posting.PostingCode.
+        type: smallint
+        example: '3'
+        null_pct: 70.02
+        master_table: Posting
+      BC_Comment:
+        description: Free-text comment about the Bad Character declaration.
+        type: nvarchar(100)
+        example: 'NULL'
+        null_pct: 100.0
+  tblCADB_Associate:
+    description: Known criminal associates of a person. Multiple rows per person (PID + SNo).
+    aliases:
+    - associate
+    - associates
+    - gang
+    is_core: true
+    is_lookup: false
+    row_count: 24384
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '23'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      PrisonID:
+        description: Prison ID of the associate, if any.
+        type: nvarchar(50)
+        example: '1'
+        null_pct: 99.89
+      FullName:
+        description: Full name as recorded.
+        type: nvarchar(50)
+        example: PRADEEP
+        null_pct: 1.19
+      Parentage:
+        description: Parent/guardian name (typically father's name).
+        type: nvarchar(50)
+        example: FRIEND
+        null_pct: 9.12
+      AssociateCode:
+        description: Type of association. Joins to Association.AssociationCode.
+        type: smallint
+        example: '1'
+        null_pct: 20.21
+        master_table: Association
+        master_column: AssociationCode
+      Address:
+        description: Free-text address as recorded.
+        type: nvarchar(255)
+        example: VIJAY VIHAR PH-II DELHI
+        null_pct: 3.42
+      MobileNo:
+        description: Mobile phone number. Very sparsely populated.
+        type: nvarchar(15)
+        example: '8882873450'
+        null_pct: 91.48
+      IMEINo:
+        description: Mobile device IMEI number. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      ContactDetails:
+        description: Additional contact detail. Almost always empty.
+        type: nvarchar(35)
+        example: '8510088371'
+        null_pct: 99.92
+      Aadhar:
+        description: Aadhaar national ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: '711257704799'
+        null_pct: 99.64
+      VoterID:
+        description: Voter ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.7
+      DrivingLicence:
+        description: Driving licence number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.7
+      Passport:
+        description: Passport number. Sparsely populated.
+        type: nvarchar(30)
+        example: N/A
+        null_pct: 99.66
+      InsurencePolicy:
+        description: Insurance policy number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.71
+      PAN:
+        description: PAN (tax) number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.7
+      OtherIDProof:
+        description: Any other ID proof. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      BankName:
+        description: Bank name. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      BankAccount:
+        description: Bank account number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.7
+      EMail:
+        description: Email address. Sparsely populated.
+        type: nvarchar(80)
+        example: 'NO'
+        null_pct: 99.69
+      Facebook:
+        description: Facebook handle/profile. Sparsely populated.
+        type: nvarchar(80)
+        example: 'NO'
+        null_pct: 99.7
+      SocialMediaID:
+        description: Other social media identifier. Almost always empty.
+        type: nvarchar(50)
+        example: 'NULL'
+        null_pct: 100.0
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '223'
+        null_pct: 20.11
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2025-07-21 16:41:58.100000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.40.204.170
+        null_pct: 10.34
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: NA
+        null_pct: 99.93
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '691'
+        null_pct: 91.74
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2025-07-21 16:41:58.100000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 200.200.200.254
+        null_pct: 91.3
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.99
+  tblCADB_CloseRelative:
+    description: Close relatives of a person. Multiple rows per person (PID + SNo).
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 21485
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '30'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      FullName:
+        description: Full name as recorded.
+        type: nvarchar(50)
+        example: ASLAM
+        null_pct: 0.41
+      Parentage:
+        description: Parent/guardian name (typically father's name).
+        type: nvarchar(50)
+        example: MAHANDI
+        null_pct: 8.26
+      RelationCode:
+        description: Relationship of the relative to the person. Joins to Relation.RelationCode.
+        type: smallint
+        example: '40'
+        null_pct: 12.51
+        master_table: Relation
+        master_column: RelationCode
+      Address:
+        description: Free-text address as recorded.
+        type: nvarchar(255)
+        example: VILLAGE DANA PUR DISTT PATNA BIHAR
+        null_pct: 2.12
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '1385'
+        null_pct: 21.45
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2025-07-16 12:53:16.530000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.40.108.46
+        null_pct: 11.39
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: NEW ADD
+        null_pct: 99.91
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1385'
+        null_pct: 93.46
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2025-07-16 12:53:16.530000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 10.40.108.52
+        null_pct: 93.36
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.98
+  tblCADB_CriminalHistory:
+    description: Interrogation and criminal history records for a person, including interrogating officer
+      details.
+    aliases:
+    - criminal history
+    - interrogation
+    is_core: true
+    is_lookup: false
+    row_count: 13363
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      InterogationDate:
+        description: Date of the interrogation.
+        type: date
+        example: '2026-06-07 00:00:00'
+        null_pct: 2.42
+      OfficerName:
+        description: Name of the interrogating officer.
+        type: nvarchar(200)
+        example: AMIT  KUMAR
+        null_pct: 0.37
+      OfficerRankCode:
+        description: Rank of the officer. Joins to Rank.Rank_Code.
+        type: smallint
+        example: '18'
+        null_pct: 5.81
+        master_table: Rank
+        master_column: Rank_Code
+      OfficerPISNo:
+        description: PIS (service) number of the officer.
+        type: nvarchar(50)
+        example: '16100056'
+        null_pct: 3.95
+      OfficerStateCode:
+        description: State of the officer. Joins to State.
+        type: smallint
+        example: '8'
+        null_pct: 0.0
+        master_table: State
+        master_column: State_Code
+      OfficerDistrictCode:
+        description: District of the officer. Joins to District.
+        type: smallint
+        example: '169'
+        null_pct: 24.82
+        master_table: District
+        master_column: District_Code
+      OfficerPSCode:
+        description: Police station of the officer. Joins to PS.
+        type: smallint
+        example: '2'
+        null_pct: 24.84
+        master_table: PS
+        master_column: PS_Code
+      OfficerPSName:
+        description: Police station name (free text).
+        type: nvarchar(150)
+        example: BINDAPUR
+        null_pct: 74.93
+      Document:
+        description: Interrogation report / case document text.
+        type: nvarchar(max)
+        example: ACCUSED NAMELY SAGAR MISHRA S/O LT. RAM KUMAR MISHRA R/O VEG
+        null_pct: 24.59
+      DocumentFile:
+        description: Binary document attachment. Almost always empty.
+        type: varbinary(max)
+        example: 'NULL'
+        null_pct: 100.0
+      GangName:
+        description: Name of the gang, if any.
+        type: nvarchar(100)
+        example: NIL
+        null_pct: 66.42
+      GangDetails:
+        description: Details about the gang.
+        type: nvarchar(max)
+        example: NIL
+        null_pct: 65.94
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '1402'
+        null_pct: 22.7
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2026-06-07 15:34:17'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.39.220.102
+        null_pct: 11.2
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: Updated By Expert
+        null_pct: 76.03
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1449'
+        null_pct: 37.23
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2026-06-07 17:25:48.023000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 10.45.115.151
+        null_pct: 34.68
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.94
+  tblCADB_DossierRecordStatus:
+    description: Completion status flags for the sections of a person's dossier (personal, physical, etc.).
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 13364
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      Personal:
+        description: Completion flag for the Personal section (N=not done, P=partial, C=complete).
+        type: nvarchar(1)
+        example: C
+        null_pct: 0.0
+      Physical:
+        description: Completion flag for the Physical section.
+        type: nvarchar(1)
+        example: C
+        null_pct: 0.0
+      PriviousCaseInvolvement:
+        description: Completion flag for the Prior Case section.
+        type: nvarchar(1)
+        example: C
+        null_pct: 0.0
+      ModusOperandi:
+        description: Completion flag for the Modus Operandi section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      CriminalHistory:
+        description: Completion flag for the Criminal History section.
+        type: nvarchar(1)
+        example: C
+        null_pct: 0.0
+      Family:
+        description: Completion flag for the Family section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      CloseRelative:
+        description: Completion flag for the Close Relative section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      Friend:
+        description: Completion flag for the Friend section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      Associate:
+        description: Completion flag for the Associate section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      LawyerDetails:
+        description: Completion flag for the Lawyer Details section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      TracingAccused:
+        description: Completion flag for the Tracing Accused section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      StolenProperty:
+        description: Completion flag for the Stolen Property section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      Sureties:
+        description: Completion flag for the Sureties section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      ExternmentDetail:
+        description: Completion flag for the Externment section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      WrittenOral:
+        description: Completion flag for the Written/Oral section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      Surveillance:
+        description: Completion flag for the Surveillance section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      PreventiveAction:
+        description: Completion flag for the Preventive Action section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      PresentLivelihood:
+        description: Completion flag for the Present Livelihood section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      Document:
+        description: Completion flag for the Document section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 0.0
+      CourtDisposal:
+        description: Completion flag for the Court Disposal section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 69.91
+      AccussedDisposal:
+        description: Completion flag for the Accused Disposal section.
+        type: nvarchar(1)
+        example: N
+        null_pct: 69.91
+      Mugshot:
+        description: Availability flag for the mugshot/photo.
+        type: nvarchar(1)
+        example: P
+        null_pct: 0.0
+  tblCADB_Family:
+    description: Family members of a person. Multiple rows per person (PID + SNo).
+    aliases:
+    - family
+    - family members
+    is_core: true
+    is_lookup: false
+    row_count: 52095
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '23'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      FullName:
+        description: Full name as recorded.
+        type: nvarchar(50)
+        example: MOHD ARUN
+        null_pct: 0.03
+      Parentage:
+        description: Parent/guardian name (typically father's name).
+        type: nvarchar(50)
+        example: NABI RASOOD
+        null_pct: 1.53
+      RelationCode:
+        description: Relationship of the family member to the person. Joins to Relation.RelationCode.
+        type: smallint
+        example: '1'
+        null_pct: 3.62
+        master_table: Relation
+        master_column: RelationCode
+      Address:
+        description: Free-text address as recorded.
+        type: nvarchar(255)
+        example: F-192 VIJAY VIHAR PH-II DELHI
+        null_pct: 0.12
+      MobileNo:
+        description: Mobile phone number. Very sparsely populated.
+        type: nvarchar(15)
+        example: '9311780907'
+        null_pct: 92.93
+      IMEINo:
+        description: Mobile device IMEI number. Almost always empty.
+        type: nvarchar(50)
+        example: NOT MENTIONED BY IO
+        null_pct: 99.99
+      ContactDetails:
+        description: Additional contact detail. Almost always empty.
+        type: nvarchar(35)
+        example: '8860828661'
+        null_pct: 99.96
+      Aadhar:
+        description: Aadhaar national ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.6
+      VoterID:
+        description: Voter ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.61
+      DrivingLicence:
+        description: Driving licence number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.62
+      Passport:
+        description: Passport number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.53
+      InsurencePolicy:
+        description: Insurance policy number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.63
+      PAN:
+        description: PAN (tax) number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.61
+      OtherIDProof:
+        description: Any other ID proof. Almost always empty.
+        type: nvarchar(50)
+        example: NOT MENTIONED BY IO
+        null_pct: 100.0
+      BankName:
+        description: Bank name. Almost always empty.
+        type: nvarchar(50)
+        example: N/A
+        null_pct: 100.0
+      BankAccount:
+        description: Bank account number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.6
+      EMail:
+        description: Email address. Sparsely populated.
+        type: nvarchar(80)
+        example: NIL
+        null_pct: 96.23
+      Facebook:
+        description: Facebook handle/profile. Sparsely populated.
+        type: nvarchar(80)
+        example: NIL
+        null_pct: 96.3
+      SocialMediaID:
+        description: Other social media identifier. Almost always empty.
+        type: nvarchar(50)
+        example: NOT MENTIONED BY IO
+        null_pct: 99.99
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '223'
+        null_pct: 22.1
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2025-07-21 16:45:41.150000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.40.204.170
+        null_pct: 11.66
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: NEW ADD
+        null_pct: 99.91
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1385'
+        null_pct: 92.37
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2025-07-21 16:45:41.150000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 10.40.108.52
+        null_pct: 92.22
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.98
+  tblCADB_Friend:
+    description: Known friends of a person. Multiple rows per person (PID + SNo).
+    aliases:
+    - friend
+    - friends
+    is_core: true
+    is_lookup: false
+    row_count: 19553
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '23'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      FullName:
+        description: Full name as recorded.
+        type: nvarchar(50)
+        example: PRADEEP
+        null_pct: 0.49
+      Parentage:
+        description: Parent/guardian name (typically father's name).
+        type: nvarchar(50)
+        example: ASHOK YADAV
+        null_pct: 11.09
+      VisitorID:
+        description: Jail visitor ID of the friend, if any.
+        type: nvarchar(max)
+        example: NIL
+        null_pct: 95.83
+      Address:
+        description: Free-text address as recorded.
+        type: nvarchar(255)
+        example: VIJAY VIHAR PH-II DELHI
+        null_pct: 2.51
+      MobileNo:
+        description: Mobile phone number. Very sparsely populated.
+        type: nvarchar(15)
+        example: '8810333835'
+        null_pct: 99.29
+      IMEINo:
+        description: Mobile device IMEI number. Almost always empty.
+        type: nvarchar(50)
+        example: N/A
+        null_pct: 99.99
+      ContactDetails:
+        description: Additional contact detail. Almost always empty.
+        type: nvarchar(35)
+        example: '8860703755'
+        null_pct: 99.95
+      Aadhar:
+        description: Aadhaar national ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.68
+      VoterID:
+        description: Voter ID number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.7
+      DrivingLicence:
+        description: Driving licence number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.69
+      Passport:
+        description: Passport number. Sparsely populated.
+        type: nvarchar(30)
+        example: '9716539829'
+        null_pct: 99.64
+      InsurencePolicy:
+        description: Insurance policy number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.72
+      PAN:
+        description: PAN (tax) number. Sparsely populated.
+        type: nvarchar(30)
+        example: 'NO'
+        null_pct: 99.7
+      OtherIDProof:
+        description: Any other ID proof. Almost always empty.
+        type: nvarchar(50)
+        example: N/A
+        null_pct: 99.99
+      BankName:
+        description: Bank name. Almost always empty.
+        type: nvarchar(50)
+        example: N/A
+        null_pct: 99.99
+      BankAccount:
+        description: Bank account number. Sparsely populated.
+        type: nvarchar(30)
+        example: NIL
+        null_pct: 95.79
+      EMail:
+        description: Email address. Sparsely populated.
+        type: nvarchar(80)
+        example: NIL
+        null_pct: 96.24
+      Facebook:
+        description: Facebook handle/profile. Sparsely populated.
+        type: nvarchar(80)
+        example: NIL
+        null_pct: 96.31
+      SocialMediaID:
+        description: Other social media identifier. Almost always empty.
+        type: nvarchar(50)
+        example: N/A
+        null_pct: 99.99
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '223'
+        null_pct: 23.31
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2025-07-21 16:46:05.710000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.40.204.170
+        null_pct: 12.76
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: NA
+        null_pct: 99.92
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '691'
+        null_pct: 95.57
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2025-07-21 16:46:05.710000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 200.200.200.254
+        null_pct: 95.43
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.99
+  tblCADB_ModusOperandi:
+    description: 'Modus operandi profile for a person: crime major/minor/method/motive/special-feature
+      codes, property, conveyance, utterance and behavioural traits.'
+    aliases:
+    - modus operandi
+    - mo
+    - method of operation
+    is_core: true
+    is_lookup: false
+    row_count: 13353
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '22'
+        null_pct: 0.0
+      CrimeMajorCodes:
+        description: Major crime category code(s). Multi-valued, '$'-separated. Joins to CrimeMajor.MajorCode.
+        type: nvarchar(100)
+        example: 30$54
+        null_pct: 11.65
+        master_table: CrimeMajor
+        master_column: MajorCode
+      CrimeMinorCodes:
+        description: Minor crime category code(s). Multi-valued, '$'-separated. Joins to CrimeMinor.MinorCode.
+        type: nvarchar(100)
+        example: 1$12
+        null_pct: 22.45
+        master_table: CrimeMinor
+        master_column: MinorCode
+      CrimeMethodCodes:
+        description: Crime method code(s). Multi-valued, '$'-separated. Joins to CrimeMethod.MethodCode.
+        type: nvarchar(100)
+        example: 458$-1
+        null_pct: 43.53
+        master_table: CrimeMethod
+        master_column: MethodCode
+      CrimeSpecialFeatureCodes:
+        description: Special-feature code(s) of the crime. Joins to CrimeSpecialFeature.SFeatureCode.
+        type: nvarchar(max)
+        example: '72'
+        null_pct: 24.47
+        master_table: CrimeSpecialFeature
+        master_column: SFeatureCode
+      CrimeMotiveCodes:
+        description: Motive code(s). Joins to CrimeMotive.MotiveCode.
+        type: nvarchar(max)
+        example: '33'
+        null_pct: 78.63
+        master_table: CrimeMotive
+        master_column: MotiveCode
+      ActualEntryCode:
+        description: Method of entry to the crime scene. Joins to EntryExit.EntryCode.
+        type: smallint
+        example: '2'
+        null_pct: 17.37
+        master_table: EntryExit
+        master_column: EntryCode
+      ActualRetreatCode:
+        description: Method of retreat from the crime scene.
+        type: smallint
+        example: '2'
+        null_pct: 18.37
+      TimeOfCrimeCode:
+        description: Coded time-of-crime indicator.
+        type: smallint
+        example: '15'
+        null_pct: 12.16
+      TypeOfImplement:
+        description: Implements/weapons used (free text).
+        type: nvarchar(max)
+        example: IRON ROD, PLAS
+        null_pct: 40.06
+      PropertyMajorCode:
+        description: Major category of targeted property. Joins to PropertyMajor.MajorCode.
+        type: smallint
+        example: '8'
+        null_pct: 25.09
+        master_table: PropertyMajor
+        master_column: MajorCode
+      PropertyMinorCode:
+        description: Minor category of targeted property. Joins to PropertyMinor.MinorCode.
+        type: smallint
+        example: '258'
+        null_pct: 41.39
+        master_table: PropertyMinor
+        master_column: MinorCode
+      PlaceMajorCode:
+        description: Major category of the place of crime.
+        type: smallint
+        example: '13'
+        null_pct: 17.84
+      PlaceMinorCode:
+        description: Minor category of the place of crime.
+        type: smallint
+        example: '265'
+        null_pct: 39.16
+      UtteranceCode:
+        description: Characteristic utterance/phrase used. Joins to Utterance.UtteranceCode.
+        type: smallint
+        example: '24'
+        null_pct: 25.99
+        master_table: Utterance
+        master_column: UtteranceCode
+      MOSkillsCode:
+        description: Special skill associated with the modus operandi.
+        type: smallint
+        example: '44'
+        null_pct: 44.04
+      TaleMarks:
+        description: Telltale marks/signatures left at scenes (free text).
+        type: nvarchar(255)
+        example: NIL
+        null_pct: 39.5
+      Weakness:
+        description: Known weakness of the criminal (free text).
+        type: nvarchar(255)
+        example: SMOKING
+        null_pct: 22.79
+      DialectUsedCodes:
+        description: Dialect(s) used during the crime.
+        type: nvarchar(255)
+        example: '6'
+        null_pct: 24.28
+      ConveyanceCodes:
+        description: Conveyance/vehicle used. Joins to Conveyance.ConveyanceCode.
+        type: nvarchar(255)
+        example: '11'
+        null_pct: 40.78
+        master_table: Conveyance
+        master_column: ConveyanceCode
+      SmokingInfo:
+        description: Smoking-related habit info (free text).
+        type: nvarchar(255)
+        example: SMAKE
+        null_pct: 16.58
+      AdvocateInfo:
+        description: Associated advocate info (free text).
+        type: nvarchar(255)
+        example: NA
+        null_pct: 49.4
+      WeakPoint:
+        description: Weak point of the criminal (free text).
+        type: nvarchar(255)
+        example: SMAKE
+        null_pct: 87.75
+      OverInterogation:
+        description: Behaviour observed during interrogation.
+        type: nvarchar(255)
+        example: SIMPLE
+        null_pct: 14.85
+      VisitedAddress:
+        description: Addresses the criminal is known to visit.
+        type: nvarchar(255)
+        example: NIL
+        null_pct: 26.72
+      Habit:
+        description: General habits (free text).
+        type: nvarchar(255)
+        example: SMAKE
+        null_pct: 23.55
+      AreaOfOperation:
+        description: Geographic area the criminal operates in.
+        type: nvarchar(255)
+        example: DELHI
+        null_pct: 13.53
+      Remark:
+        description: Free-text remark/notes.
+        type: nvarchar(255)
+        example: NA
+        null_pct: 63.6
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '223'
+        null_pct: 22.96
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2025-07-13 11:44:53.117000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.37.192.47
+        null_pct: 10.99
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: NA
+        null_pct: 99.94
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '686'
+        null_pct: 82.79
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2025-07-13 11:44:53.117000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 200.200.200.254
+        null_pct: 81.49
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.95
+  tblCADB_PCI:
+    description: Prior Crime Information - prior cases/FIRs linked to a person, including FIR jurisdiction,
+      occurrence codes and case/accused status.
+    aliases:
+    - prior crime
+    - prior case
+    - previous case
+    - fir history
+    is_core: true
+    is_lookup: false
+    row_count: 58590
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      SNo:
+        description: Serial number of the prior case within the person (part of the composite key with
+          PID).
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      CaseNoType:
+        description: Type of case number. Joins to CaseNoType.CaseNoTypeCode.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+        master_table: CaseNoType
+        master_column: CaseNoTypeCode
+      FIR_No:
+        description: FIR (First Information Report) number of the prior case.
+        type: nvarchar(100)
+        example: '246'
+        null_pct: 0.01
+      FIR_Date:
+        description: Date the FIR was registered.
+        type: date
+        example: '2026-06-07 00:00:00'
+        null_pct: 34.51
+      FIR_Year:
+        description: Year of the FIR.
+        type: smallint
+        example: '2026'
+        null_pct: 0.04
+      FIR_State:
+        description: State where the FIR was registered. Joins to State.
+        type: smallint
+        example: '8'
+        null_pct: 0.01
+        master_table: State
+        master_column: State_Code
+      FIR_District:
+        description: District of the FIR. Joins to District.
+        type: smallint
+        example: '169'
+        null_pct: 2.49
+        master_table: District
+        master_column: District_Code
+      FIR_PS:
+        description: Police station of the FIR. Joins to PS.
+        type: smallint
+        example: '2'
+        null_pct: 2.49
+        master_table: PS
+        master_column: PS_Code
+      PCN:
+        description: Prior case / crime number.
+        type: nvarchar(20)
+        example: 95710210503A0
+        null_pct: 95.4
+      CrimeFromTime:
+        description: Start time of the crime.
+        type: nvarchar(5)
+        example: '10:46:00'
+        null_pct: 99.58
+      CrimeToTime:
+        description: End time of the crime.
+        type: nvarchar(5)
+        example: 00:00:00
+        null_pct: 99.66
+      TimeOfCrimeCode_Pahar:
+        description: Coded part-of-day (pahar) of the crime. Joins to Pahar.PaharCode.
+        type: smallint
+        example: '17'
+        null_pct: 74.86
+        master_table: Pahar
+        master_column: PaharCode
+      ArrestDate:
+        description: Date of arrest for this case.
+        type: date
+        example: '2026-06-07 00:00:00'
+        null_pct: 57.51
+      ArrestTime:
+        description: Time of arrest.
+        type: nvarchar(5)
+        example: '16:45:00'
+        null_pct: 98.81
+      OccurrenceMajorCode:
+        description: Major occurrence/offence category. Joins to OccurrenceMajor.MajorCode.
+        type: smallint
+        example: '13'
+        null_pct: 73.52
+        master_table: OccurrenceMajor
+        master_column: MajorCode
+      OccurrenceMinorCode:
+        description: Minor occurrence/offence category. Joins to OccurrenceMinor.MinorCode.
+        type: smallint
+        example: '265'
+        null_pct: 84.25
+        master_table: OccurrenceMinor
+        master_column: MinorCode
+      StatusCaseCode:
+        description: Status of the case. Joins to StatusCase.StatusCode.
+        type: smallint
+        example: '22'
+        null_pct: 33.46
+        master_table: StatusCase
+        master_column: StatusCode
+      StatusAccusedCode:
+        description: Status of the accused in the case. Joins to StatusAccused.StatusCode.
+        type: smallint
+        example: '10'
+        null_pct: 40.69
+        master_table: StatusAccused
+        master_column: StatusCode
+      StatusDate:
+        description: Date the status was recorded.
+        type: date
+        example: '2026-06-08 00:00:00'
+        null_pct: 51.13
+      CrimeSpecialFeatureCodes:
+        description: Special-feature code(s) of the crime. Joins to CrimeSpecialFeature.SFeatureCode.
+        type: nvarchar(max)
+        example: '9'
+        null_pct: 11.3
+        master_table: CrimeSpecialFeature
+        master_column: SFeatureCode
+      CrimeMotiveCodes:
+        description: Motive code(s) of the crime. Joins to CrimeMotive.MotiveCode.
+        type: nvarchar(max)
+        example: '83'
+        null_pct: 11.35
+        master_table: CrimeMotive
+        master_column: MotiveCode
+      Remark:
+        description: Free-text remark/notes.
+        type: nvarchar(max)
+        example: AFPIS Record
+        null_pct: 90.95
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '1402'
+        null_pct: 21.16
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2026-06-07 15:34:17'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.39.220.102
+        null_pct: 17.28
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: Updated By Expert
+        null_pct: 93.96
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1449'
+        null_pct: 68.47
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2026-06-07 17:25:48.010000'
+        null_pct: 68.6
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 10.45.115.151
+        null_pct: 68.13
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.97
+      Other_PS:
+        description: Other police station involved (free text).
+        type: nvarchar(max)
+        example: JAHANGIRPURI
+        null_pct: 100.0
+  tblCADB_PCI_ActSection:
+    description: Acts and legal sections associated with a prior crime (PCI) record.
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 65855
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      PCI_SNo:
+        description: Serial number of the related PCI (prior case) record.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      SNo:
+        description: Serial number of this act/section row within the PCI record.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      SectionID:
+        description: Legal section. Joins to SectionDetails.Section_ID.
+        type: int
+        example: '13219'
+        null_pct: 0.0
+        master_table: SectionDetails
+        master_column: Section_ID
+      ActName:
+        description: Name of the act (e.g. Bhartiya Nyaya Sanhita).
+        type: nvarchar(100)
+        example: Bhartiya Nyaya Sanhita (BNS)
+        null_pct: 17.8
+      UnderSection:
+        description: Section number applied under the act.
+        type: nvarchar(255)
+        example: '281'
+        null_pct: 17.72
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: 'NULL'
+        null_pct: 100.0
+  tblCADB_PCI_MajorMinorHead:
+    description: Crime major/minor/method heads associated with a prior crime (PCI) record.
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 27913
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      PCI_SNo:
+        description: Serial number of the related PCI (prior case) record.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      SNo:
+        description: Serial number of this head row within the PCI record.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      MajorCode:
+        description: Crime major head code for the prior case. Joins to CrimeMajor.MajorCode.
+        type: smallint
+        example: '45'
+        null_pct: 0.0
+        master_table: CrimeMajor
+        master_column: MajorCode
+      MinorCode:
+        description: Crime minor head code. Joins to CrimeMinor.MinorCode.
+        type: smallint
+        example: '111'
+        null_pct: 57.09
+        master_table: CrimeMinor
+        master_column: MinorCode
+      MethodCode:
+        description: Crime method head code. Joins to CrimeMethod.MethodCode.
+        type: smallint
+        example: '684'
+        null_pct: 80.51
+        master_table: CrimeMethod
+        master_column: MethodCode
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: 'NULL'
+        null_pct: 100.0
+  tblCADB_Physical:
+    description: 'Physical description of a person: gender, complexion, build, facial features, hair,
+      marks (scars, tattoos, moles) and languages spoken.'
+    aliases:
+    - physical description
+    - appearance
+    - features
+    is_core: true
+    is_lookup: false
+    row_count: 13364
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '1'
+        null_pct: 0.0
+      GenderCode:
+        description: Gender. Joins to Gender.GenderCode.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+        master_table: Gender
+        master_column: GenderCode
+      HeightInCM:
+        description: Height in centimetres.
+        type: smallint
+        example: '165'
+        null_pct: 0.06
+      ComplexionCode:
+        description: Skin complexion. Joins to Complexion.ComplexionCode.
+        type: smallint
+        example: '7'
+        null_pct: 2.94
+        master_table: Complexion
+        master_column: ComplexionCode
+      BuiltCode:
+        description: Body build. Joins to Built.BuiltCode.
+        type: smallint
+        example: '13'
+        null_pct: 1.94
+        master_table: Built
+        master_column: BuiltCode
+      EyeTypeCodes:
+        description: Eye description code(s). Joins to Eye.EyeCode.
+        type: nvarchar(100)
+        example: '49'
+        null_pct: 4.79
+        master_table: Eye
+        master_column: EyeCode
+      MouthTypeCodes:
+        description: Mouth description code(s). Joins to Mouth.MouthCode.
+        type: nvarchar(100)
+        example: '52'
+        null_pct: 4.35
+        master_table: Mouth
+        master_column: MouthCode
+      FaceTypeCodes:
+        description: Face shape code(s). Joins to Face.FaceCode.
+        type: nvarchar(100)
+        example: '24'
+        null_pct: 4.58
+        master_table: Face
+        master_column: FaceCode
+      ChinTypeCodes:
+        description: Chin description code(s). Joins to Chin.ChinCode.
+        type: nvarchar(100)
+        example: '9'
+        null_pct: 6.88
+        master_table: Chin
+        master_column: ChinCode
+      SpeechCodes:
+        description: Speech characteristic code(s). Joins to Speech.SpeechCode.
+        type: nvarchar(100)
+        example: '43'
+        null_pct: 8.5
+        master_table: Speech
+        master_column: SpeechCode
+      LangSpokenCodes:
+        description: Languages/dialects spoken. Joins to LanguageDialect.LanguageDialectCode.
+        type: nvarchar(250)
+        example: '18'
+        null_pct: 7.92
+        master_table: LanguageDialect
+        master_column: LanguageDialectCode
+      HabitTypeCodes:
+        description: Habit code(s). Joins to Habit.HabitCode.
+        type: nvarchar(100)
+        example: '2'
+        null_pct: 97.22
+        master_table: Habit
+        master_column: HabitCode
+      MushStyleCodes:
+        description: Moustache style code(s). Joins to Moustaches.MoustachesCode.
+        type: nvarchar(100)
+        example: '28'
+        null_pct: 20.92
+        master_table: Moustaches
+        master_column: MoustachesCode
+      MushColorCodes:
+        description: Moustache colour code(s). Joins to Color.ColorCode.
+        type: nvarchar(100)
+        example: '1'
+        null_pct: 17.67
+        master_table: Color
+        master_column: ColorCode
+      BearedStyleCodes:
+        description: Beard style code(s). Joins to Beard.BeardCode.
+        type: nvarchar(100)
+        example: '2'
+        null_pct: 22.0
+        master_table: Beard
+        master_column: BeardCode
+      BearedColorCodes:
+        description: Beard colour code(s). Joins to Color.ColorCode.
+        type: nvarchar(100)
+        example: '1'
+        null_pct: 19.75
+        master_table: Color
+        master_column: ColorCode
+      HairTypeCodes:
+        description: Hair type code(s). Joins to Hair.HairCode.
+        type: nvarchar(100)
+        example: '26'
+        null_pct: 31.15
+        master_table: Hair
+        master_column: HairCode
+      NoseTypeCodes:
+        description: Nose shape code(s). Joins to Nose.NoseCode.
+        type: nvarchar(100)
+        example: '44'
+        null_pct: 21.51
+        master_table: Nose
+        master_column: NoseCode
+      TeethTypeCodes:
+        description: Teeth description code(s). Joins to Teeth.TeethCode.
+        type: nvarchar(100)
+        example: '15'
+        null_pct: 24.75
+        master_table: Teeth
+        master_column: TeethCode
+      ForeHeadTypeCodes:
+        description: Forehead shape code(s). Joins to ForeHead.ForeHeadCode.
+        type: nvarchar(100)
+        example: '1'
+        null_pct: 97.44
+        master_table: ForeHead
+        master_column: ForeHeadCode
+      DeformityCodes:
+        description: Physical deformity code(s). Joins to Deformity.DeformityCode.
+        type: nvarchar(250)
+        example: '22'
+        null_pct: 99.18
+        master_table: Deformity
+        master_column: DeformityCode
+      BurnMarksCodes:
+        description: Body part(s) with burn marks. Joins to BodyPart.BodyPartCode.
+        type: nvarchar(250)
+        example: 86$89
+        null_pct: 97.07
+        master_table: BodyPart
+        master_column: BodyPartCode
+      LeucodermaCodes:
+        description: Body part(s) with leucoderma. Joins to BodyPart.BodyPartCode.
+        type: nvarchar(250)
+        example: '97'
+        null_pct: 99.51
+        master_table: BodyPart
+        master_column: BodyPartCode
+      MoleCodes:
+        description: Body part(s) with moles. Joins to BodyPart.BodyPartCode.
+        type: nvarchar(250)
+        example: '89'
+        null_pct: 86.15
+        master_table: BodyPart
+        master_column: BodyPartCode
+      ScarCodes:
+        description: Body part(s) with scars. Joins to BodyPart.BodyPartCode.
+        type: nvarchar(250)
+        example: '85'
+        null_pct: 69.41
+        master_table: BodyPart
+        master_column: BodyPartCode
+      TattooCodes:
+        description: Body part(s) with tattoos. Joins to BodyPart.BodyPartCode.
+        type: nvarchar(250)
+        example: '97'
+        null_pct: 70.65
+        master_table: BodyPart
+        master_column: BodyPartCode
+      Remark:
+        description: Free-text remark/notes.
+        type: nvarchar(250)
+        example: NA
+        null_pct: 72.13
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '1402'
+        null_pct: 21.9
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2026-06-07 15:34:17.040000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.39.220.102
+        null_pct: 10.32
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: Updated By Expert
+        null_pct: 76.04
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1449'
+        null_pct: 54.57
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2026-06-07 17:25:47.990000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 10.45.115.151
+        null_pct: 54.38
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.96
+  tblCADB_PreventiveAction:
+    description: Preventive actions taken against a person.
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 972
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '34'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      ActionDate:
+        description: Date the preventive action was taken.
+        type: datetime
+        example: '2026-05-14 00:00:00'
+        null_pct: 0.1
+      ActionTaken:
+        description: Description of the preventive action taken.
+        type: nvarchar(250)
+        example: BOUN DOWN
+        null_pct: 0.0
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '1377'
+        null_pct: 17.18
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2026-05-16 15:09:11.870000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.44.74.172
+        null_pct: 0.0
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: May 16 2026  3:09PM
+        null_pct: 0.0
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '1155'
+        null_pct: 98.46
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2013-01-03 13:02:25'
+        null_pct: 98.46
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 59.177.51.91
+        null_pct: 98.46
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: 'NULL'
+        null_pct: 100.0
+  tblCADB_StolenPropertyReceiver:
+    description: Receivers of stolen property linked to a person.
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 5863
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '257'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      FullName:
+        description: Full name as recorded.
+        type: nvarchar(50)
+        example: NOT MENTIONED
+        null_pct: 6.17
+      Parentage:
+        description: Parent/guardian name (typically father's name).
+        type: nvarchar(50)
+        example: NOT MENTION BY IO
+        null_pct: 44.87
+      RelationCode:
+        description: Relationship of the receiver to the person. Joins to Relation.RelationCode.
+        type: smallint
+        example: '57'
+        null_pct: 91.2
+        master_table: Relation
+        master_column: RelationCode
+      Address:
+        description: Free-text address as recorded.
+        type: nvarchar(255)
+        example: NOT MENTIONED BY IO.
+        null_pct: 27.39
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '227'
+        null_pct: 26.76
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2026-03-09 13:11:39.773000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.40.108.47
+        null_pct: 18.45
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: 'NULL'
+        null_pct: 100.0
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '682'
+        null_pct: 97.51
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2026-03-09 13:11:39.773000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 200.200.200.254
+        null_pct: 97.34
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: 'NULL'
+        null_pct: 100.0
+  tblCADB_Surities:
+    description: Sureties/guarantors associated with a person.
+    aliases: []
+    is_core: true
+    is_lookup: false
+    row_count: 14396
+    columns:
+      PID:
+        description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
+          record belongs to.
+        type: bigint
+        example: '23'
+        null_pct: 0.0
+      SNo:
+        description: Serial number within the person. Together with PID it forms the composite primary
+          key for this one-to-many child table.
+        type: smallint
+        example: '1'
+        null_pct: 0.0
+      FullName:
+        description: Full name as recorded.
+        type: nvarchar(50)
+        example: MOHD ARUN
+        null_pct: 1.54
+      Parentage:
+        description: Parent/guardian name (typically father's name).
+        type: nvarchar(50)
+        example: NABI RASSUL
+        null_pct: 22.4
+      RelationCode:
+        description: Relationship of the surety to the person. Joins to Relation.RelationCode.
+        type: smallint
+        example: '1'
+        null_pct: 47.37
+        master_table: Relation
+        master_column: RelationCode
+      Address:
+        description: Free-text address as recorded.
+        type: nvarchar(255)
+        example: F-192 VIJAY VIHAR PH-IIND DELHI
+        null_pct: 7.52
+      CreatedBy:
+        description: User ID (tblUserDetails) of the officer who created the row. Audit field.
+        type: smallint
+        example: '223'
+        null_pct: 21.11
+      CDateTime:
+        description: Timestamp when the row was created. Audit field.
+        type: datetime
+        example: '2025-07-21 16:51:06.467000'
+        null_pct: 0.0
+      CreateIP:
+        description: IP address from which the row was created. Audit field.
+        type: nvarchar(15)
+        example: 10.40.204.170
+        null_pct: 10.09
+      UpdateRemark:
+        description: Remark recorded on the last update. Audit field.
+        type: nvarchar(250)
+        example: NA
+        null_pct: 99.94
+      UpdatedBy:
+        description: User ID of the officer who last updated the row. Audit field.
+        type: smallint
+        example: '691'
+        null_pct: 91.97
+      UDateTime:
+        description: Timestamp of the last update. Audit field.
+        type: datetime
+        example: '2025-07-21 16:51:06.467000'
+        null_pct: 0.0
+      UpdateIP:
+        description: IP address from which the row was last updated. Audit field.
+        type: nvarchar(15)
+        example: 200.200.200.254
+        null_pct: 91.8
+      UpdatedColumns:
+        description: Internal binary change-tracking blob. Not meaningful for queries.
+        type: varbinary(max)
+        example: '0x0001000000FFFFFFFF010000000000000004010000007F53797374656D'
+        null_pct: 99.99
+  AddressType:
+    description: Lookup/master table. Types of address (present, permanent, etc.). Resolves codes used
+      by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 8
+    columns:
+      AddressTypeCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      AddressTypeName:
+        description: Human-readable label for the code.
+        type: nvarchar(15)
+  Association:
+    description: Lookup/master table. Types of criminal association. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 3
+    columns:
+      AssociationCode:
+        description: Primary-key code value joined from core tables.
+        type: int
+      AssociationName:
+        description: Human-readable label for the code.
+        type: nvarchar(40)
+  BCCategory:
+    description: Lookup/master table. Bad Character (BC) categories. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 3
+    columns:
+      BCCategoryCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      BCCategoryName:
+        description: Human-readable label for the code.
+        type: nvarchar(20)
+  BCStatus:
+    description: Lookup/master table. Bad Character (BC) status values. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 4
+    columns:
+      BCStatusCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      BCStatusName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Beard:
+    description: Lookup/master table. Beard style descriptors. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 14
+    columns:
+      BeardCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      BeardName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  BodyPart:
+    description: Lookup/master table. Body parts, used to locate marks (scars, tattoos, moles, burns,
+      leucoderma). Resolves codes used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 36
+    columns:
+      BodyPartCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      BodyPartName:
+        description: Human-readable label for the code.
+        type: nvarchar(35)
+  Built:
+    description: Lookup/master table. Body build descriptors. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 12
+    columns:
+      BuiltCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      BuiltName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  CaseNoType:
+    description: Lookup/master table. Types of case number. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 3
+    columns:
+      CaseNoTypeCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      CaseNoTypeName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Caste:
+    description: Lookup/master table. Caste/tribe master list. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 724
+    columns:
+      CasteCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      CasteName:
+        description: Human-readable label for the code.
+        type: nvarchar(80)
+      CasteCode_Dossier:
+        description: ''
+        type: smallint
+      CasteCode_Cctns:
+        description: ''
+        type: smallint
+  Chin:
+    description: Lookup/master table. Chin shape descriptors. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 9
+    columns:
+      ChinCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      ChinName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Color:
+    description: Lookup/master table. Colour values (used for hair/beard/moustache colour). Resolves codes
+      used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 7
+    columns:
+      ColorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      ColorName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Complexion:
+    description: Lookup/master table. Skin complexion descriptors. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 7
+    columns:
+      ComplexionCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      ComplexionName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Conveyance:
+    description: Lookup/master table. Conveyance/vehicle types used in crimes. Resolves codes used by
+      core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 45
+    columns:
+      ConveyanceCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      ConveyanceName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  CrimeMajor:
+    description: Lookup/master table. Major crime categories. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 136
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MajorDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+      DossierRequired:
+        description: ''
+        type: varchar(1)
+  CrimeMethod:
+    description: Lookup/master table. Crime methods, keyed by major + method code. Resolves codes used
+      by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 1006
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MethodCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MethodDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  CrimeMinor:
+    description: Lookup/master table. Minor crime categories, keyed by major + minor code. Resolves codes
+      used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 782
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MinorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MinorDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  CrimeMotive:
+    description: Lookup/master table. Crime motive categories. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 95
+    columns:
+      MotiveCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MotiveDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  CrimeSpecialFeature:
+    description: Lookup/master table. Special features of a crime. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 178
+    columns:
+      SFeatureCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      SFeatureDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  CriminalType:
+    description: Lookup/master table. Classification of criminal. Resolves codes used by core tables to
+      their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 5
+    columns:
+      CriminalTypeCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      CriminalTypeName:
+        description: Human-readable label for the code.
+        type: nvarchar(20)
+  Deformity:
+    description: Lookup/master table. Physical deformity descriptors. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 44
+    columns:
+      DeformityCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      DeformityName:
+        description: Human-readable label for the code.
+        type: nvarchar(40)
+  District:
+    description: Lookup/master table. Districts, keyed by State_Code + District_Code. Resolves codes used
+      by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 1032
+    columns:
+      State_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      District_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      District_Name:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  Education:
+    description: Lookup/master table. Education levels. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 16
+    columns:
+      EducationCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      EducationName:
+        description: Human-readable label for the code.
+        type: nvarchar(40)
+  EntryExit:
+    description: Lookup/master table. Methods of entry/exit at a crime scene. Resolves codes used by core
+      tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 8
+    columns:
+      EntryCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      EntryName:
+        description: Human-readable label for the code.
+        type: nvarchar(60)
+  Eye:
+    description: Lookup/master table. Eye descriptors. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 24
+    columns:
+      EyeCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      EyeName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Face:
+    description: Lookup/master table. Face shape descriptors. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 26
+    columns:
+      FaceCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      FaceName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  ForeHead:
+    description: Lookup/master table. Forehead descriptors. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 2
+    columns:
+      ForeHeadCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      ForeHeadName:
+        description: Human-readable label for the code.
+        type: nvarchar(50)
+  Gender:
+    description: Lookup/master table. Gender values. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 4
+    columns:
+      GenderCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      GenderName:
+        description: Human-readable label for the code.
+        type: nvarchar(20)
+  Habit:
+    description: Lookup/master table. Habit descriptors. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 5
+    columns:
+      HabitCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      HabitName:
+        description: Human-readable label for the code.
+        type: nvarchar(50)
+  Hair:
+    description: Lookup/master table. Hair descriptors. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 13
+    columns:
+      HairCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      HairName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  LanguageDialect:
+    description: Lookup/master table. Languages and dialects. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 55
+    columns:
+      LanguageDialectCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      LanguageDialectName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  MaritalStatus:
+    description: Lookup/master table. Marital status values. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 5
+    columns:
+      MaritalCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MaritalName:
+        description: Human-readable label for the code.
+        type: nvarchar(15)
+  Moustaches:
+    description: Lookup/master table. Moustache style descriptors. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 14
+    columns:
+      MoustachesCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MoustachesName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Mouth:
+    description: Lookup/master table. Mouth descriptors. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 5
+    columns:
+      MouthCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MouthName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Nationality:
+    description: Lookup/master table. Nationalities/countries. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 199
+    columns:
+      Nation_ID:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      Nation_Name:
+        description: Human-readable label for the code.
+        type: nvarchar(50)
+  Nose:
+    description: Lookup/master table. Nose descriptors. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 9
+    columns:
+      NoseCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      NoseName:
+        description: Human-readable label for the code.
+        type: nvarchar(40)
+  Occupation:
+    description: Lookup/master table. Occupations. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 194
+    columns:
+      OccupationCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      OccupationName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  OccurrenceMajor:
+    description: Lookup/master table. Major occurrence/offence categories. Resolves codes used by core
+      tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 17
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MajorDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  OccurrenceMinor:
+    description: Lookup/master table. Minor occurrence/offence categories, keyed by major + minor code.
+      Resolves codes used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 415
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MinorCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      MinorDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(50)
+  PS:
+    description: Lookup/master table. Police stations, keyed by State_Code + District_Code + PS_Code.
+      Resolves codes used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 21509
+    columns:
+      State_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      District_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      PS_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      PS_Name:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+      IsActive:
+        description: ''
+        type: varchar(1)
+  Pahar:
+    description: Lookup/master table. Part-of-day (pahar) time segments. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 15
+    columns:
+      PaharCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      PaharDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+      PaharDetail_Hindi:
+        description: ''
+        type: nvarchar(100)
+  Posting:
+    description: Lookup/master table. Officer posting types. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 5
+    columns:
+      PostingCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      PostingName:
+        description: Human-readable label for the code.
+        type: nvarchar(80)
+  PropertyMajor:
+    description: Lookup/master table. Major property categories. Resolves codes used by core tables to
+      their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 35
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: int
+      MajorDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  PropertyMinor:
+    description: Lookup/master table. Minor property categories, keyed by major + minor code. Resolves
+      codes used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 1289
+    columns:
+      MajorCode:
+        description: Primary-key code value joined from core tables.
+        type: int
+      MinorCode:
+        description: Primary-key code value joined from core tables.
+        type: int
+      MinorDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+  Rank:
+    description: Lookup/master table. Police ranks. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 22
+    columns:
+      Rank_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      Rank_Tag:
+        description: ''
+        type: nvarchar(30)
+      Rank_Name:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+      Rank_Status:
+        description: ''
+        type: varchar(1)
+  Relation:
+    description: Lookup/master table. Relationship types (father, brother, friend, etc.). Resolves codes
+      used by core tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 56
+    columns:
+      RelationCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      RelationName:
+        description: Human-readable label for the code.
+        type: nvarchar(40)
+      RelationSeqNo:
+        description: ''
+        type: smallint
+  Religion:
+    description: Lookup/master table. Religions. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 8
+    columns:
+      ReligionCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      ReligionName:
+        description: Human-readable label for the code.
+        type: nvarchar(20)
+  SectionDetails:
+    description: Lookup/master table. Legal act sections. Resolves codes used by core tables to their
+      human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 16436
+    columns:
+      Section_ID:
+        description: Primary-key code value joined from core tables.
+        type: int
+      ACT_ID:
+        description: ''
+        type: int
+      Section:
+        description: ''
+        type: nvarchar(20)
+      Section_Details:
+        description: ''
+        type: nvarchar(max)
+      Section_Code:
+        description: ''
+        type: nvarchar(25)
+  Speech:
+    description: Lookup/master table. Speech characteristic descriptors. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 11
+    columns:
+      SpeechCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      SpeechName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  State:
+    description: Lookup/master table. States/union territories. Resolves codes used by core tables to
+      their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 38
+    columns:
+      State_Code:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      State_Name:
+        description: Human-readable label for the code.
+        type: nvarchar(100)
+      Icon:
+        description: ''
+        type: varbinary(max)
+  StatusAccused:
+    description: Lookup/master table. Status values for an accused in a case. Resolves codes used by core
+      tables to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 40
+    columns:
+      StatusCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      StatusName:
+        description: Human-readable label for the code.
+        type: nvarchar(60)
+  StatusCase:
+    description: Lookup/master table. Status values for a case. Resolves codes used by core tables to
+      their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 11
+    columns:
+      StatusCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      StatusName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Teeth:
+    description: Lookup/master table. Teeth descriptors. Resolves codes used by core tables to their human-readable
+      names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 12
+    columns:
+      TeethCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      TeethName:
+        description: Human-readable label for the code.
+        type: nvarchar(30)
+  Utterance:
+    description: Lookup/master table. Characteristic utterances/phrases. Resolves codes used by core tables
+      to their human-readable names.
+    aliases: []
+    is_core: false
+    is_lookup: true
+    row_count: 34
+    columns:
+      UtteranceCode:
+        description: Primary-key code value joined from core tables.
+        type: smallint
+      UtteranceDetail:
+        description: Human-readable label for the code.
+        type: nvarchar(100)

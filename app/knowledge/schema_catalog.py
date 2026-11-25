@@ -1,0 +1,277 @@
+"""Unified schema catalog.
+
+Merges three deterministic sources into one queryable view:
+
+* DBML structure (tables, columns, types, primary keys) - authoritative.
+* YAML metadata (descriptions, aliases, core/lookup flags).
+* Relationships, resolved in two tiers:
+    - analyst-declared, from the dataset profile ``MasterTable`` notes
+      (high confidence);
+    - name-inferred, from ``*_ID`` / ``*Code`` columns matching a primary-key
+      column elsewhere (lower confidence), used only as a fallback.
+
+No LLM is involved. The catalog is the structural authority the Plan Validator
+and retrieval layers build on.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from app.knowledge.dataset_profile import DatasetProfile, load_dataset_profile
+from app.knowledge.dbml_parser import ParsedSchema, ParsedTable, parse_dbml_file
+from app.knowledge.yaml_loader import KnowledgeMetadata, load_metadata
+
+RelationshipSource = str  # "analyst" | "inferred"
+
+
+@dataclass
+class Relationship:
+    from_table: str
+    from_column: str
+    to_table: str
+    to_column: str
+    source: RelationshipSource
+    confidence: float
+    note: str = ""
+
+    def key(self) -> tuple[str, str, str, str]:
+        return (
+            self.from_table.lower(),
+            self.from_column.lower(),
+            self.to_table.lower(),
+            self.to_column.lower(),
+        )
+
+
+@dataclass
+class CatalogColumn:
+    name: str
+    data_type: str
+    is_primary_key: bool
+    is_nullable: bool
+    description: str = ""
+    example: str | None = None
+    null_pct: float | None = None
+
+
+@dataclass
+class CatalogTable:
+    name: str
+    description: str = ""
+    aliases: list[str] = field(default_factory=list)
+    is_core: bool = False
+    is_lookup: bool = False
+    row_count: int = 0
+    columns: dict[str, CatalogColumn] = field(default_factory=dict)
+
+    @property
+    def primary_key_columns(self) -> list[str]:
+        return [c.name for c in self.columns.values() if c.is_primary_key]
+
+    def get_column(self, name: str) -> CatalogColumn | None:
+        lowered = name.lower()
+        for key, col in self.columns.items():
+            if key.lower() == lowered:
+                return col
+        return None
+
+
+# Columns ending in these suffixes are candidate foreign keys for inference.
+_FK_SUFFIX_RE = re.compile(r"(?:_?ID|_?Code|_?Codes)$", re.IGNORECASE)
+# Columns that are too generic to infer safely on their own.
+_GENERIC_NAMES = {"id", "sno", "code", "status", "createdby", "updatedby"}
+
+
+class SchemaCatalog:
+    def __init__(
+        self,
+        schema: ParsedSchema,
+        metadata: KnowledgeMetadata,
+        profile: DatasetProfile,
+    ) -> None:
+        self._schema = schema
+        self._metadata = metadata
+        self._profile = profile
+        self.tables: dict[str, CatalogTable] = {}
+        self.relationships: list[Relationship] = []
+        self._build_tables()
+        self._resolve_relationships()
+
+    # ---- table assembly -------------------------------------------------
+
+    def _build_tables(self) -> None:
+        for name, parsed in self._schema.tables.items():
+            meta = self._metadata.get_table(name)
+            columns: dict[str, CatalogColumn] = {}
+            for col in parsed.columns:
+                col_meta = meta.get_column(col.name) if meta else None
+                columns[col.name] = CatalogColumn(
+                    name=col.name,
+                    data_type=col.data_type,
+                    is_primary_key=col.is_primary_key,
+                    is_nullable=col.is_nullable,
+                    description=col_meta.description if col_meta else "",
+                    example=col_meta.example if col_meta else None,
+                    null_pct=col_meta.null_pct if col_meta else None,
+                )
+            self.tables[name] = CatalogTable(
+                name=name,
+                description=meta.description if meta else "",
+                aliases=meta.aliases if meta else [],
+                is_core=meta.is_core if meta else False,
+                is_lookup=meta.is_lookup if meta else False,
+                row_count=parsed.row_count,
+                columns=columns,
+            )
+
+    # ---- relationship resolution ---------------------------------------
+
+    def _resolve_relationships(self) -> None:
+        seen: set[tuple[str, str, str, str]] = set()
+
+        for rel in self._analyst_relationships():
+            if rel.key() not in seen and self._relationship_is_valid(rel):
+                seen.add(rel.key())
+                self.relationships.append(rel)
+
+        for rel in self._inferred_relationships():
+            if rel.key() not in seen and self._relationship_is_valid(rel):
+                seen.add(rel.key())
+                self.relationships.append(rel)
+
+    def _relationship_is_valid(self, rel: Relationship) -> bool:
+        from_table = self.get_table(rel.from_table)
+        to_table = self.get_table(rel.to_table)
+        if not from_table or not to_table:
+            return False
+        if not from_table.get_column(rel.from_column):
+            return False
+        if not to_table.get_column(rel.to_column):
+            return False
+        return True
+
+    def _analyst_relationships(self):
+        for table in self._profile.tables.values():
+            for col in table.columns:
+                if not col.master_table:
+                    continue
+                target = self.get_table(col.master_table)
+                if not target:
+                    continue
+                to_column = col.master_column
+                if not to_column or not target.get_column(to_column):
+                    # Fall back to the master table's single-column PK.
+                    pks = target.primary_key_columns
+                    to_column = pks[0] if len(pks) == 1 else to_column
+                if not to_column:
+                    continue
+                yield Relationship(
+                    from_table=table.name,
+                    from_column=col.name,
+                    to_table=target.name,
+                    to_column=to_column,
+                    source="analyst",
+                    confidence=0.95,
+                    note="Declared in dataset profile MasterTable note.",
+                )
+
+    def _pk_index(self) -> dict[str, list[tuple[str, str]]]:
+        """Map lowercased single-column PK name -> [(table, column)]."""
+        index: dict[str, list[tuple[str, str]]] = {}
+        for table in self.tables.values():
+            pks = table.primary_key_columns
+            if len(pks) != 1:
+                continue
+            index.setdefault(pks[0].lower(), []).append((table.name, pks[0]))
+        return index
+
+    def _inferred_relationships(self):
+        pk_index = self._pk_index()
+        for table in self.tables.values():
+            for col_name, col in table.columns.items():
+                if col.is_primary_key:
+                    continue
+                if not _FK_SUFFIX_RE.search(col_name):
+                    continue
+                if col_name.lower() in _GENERIC_NAMES:
+                    continue
+                targets = pk_index.get(col_name.lower())
+                if not targets:
+                    continue
+                for target_table, target_col in targets:
+                    if target_table == table.name:
+                        continue
+                    yield Relationship(
+                        from_table=table.name,
+                        from_column=col_name,
+                        to_table=target_table,
+                        to_column=target_col,
+                        source="inferred",
+                        confidence=0.5,
+                        note="Inferred from matching column/primary-key name.",
+                    )
+
+    # ---- lookups --------------------------------------------------------
+
+    def get_table(self, name: str) -> CatalogTable | None:
+        if name in self.tables:
+            return self.tables[name]
+        lowered = name.lower()
+        for key, table in self.tables.items():
+            if key.lower() == lowered:
+                return table
+        return None
+
+    def relationships_for(self, table_name: str) -> list[Relationship]:
+        lowered = table_name.lower()
+        return [
+            r
+            for r in self.relationships
+            if r.from_table.lower() == lowered or r.to_table.lower() == lowered
+        ]
+
+    @property
+    def core_tables(self) -> list[CatalogTable]:
+        return [t for t in self.tables.values() if t.is_core]
+
+    @property
+    def lookup_tables(self) -> list[CatalogTable]:
+        return [t for t in self.tables.values() if t.is_lookup]
+
+    def stats(self) -> dict:
+        analyst = sum(1 for r in self.relationships if r.source == "analyst")
+        inferred = sum(1 for r in self.relationships if r.source == "inferred")
+        return {
+            "tables": len(self.tables),
+            "core_tables": len(self.core_tables),
+            "lookup_tables": len(self.lookup_tables),
+            "relationships_total": len(self.relationships),
+            "relationships_analyst": analyst,
+            "relationships_inferred": inferred,
+        }
+
+
+@lru_cache
+def get_catalog() -> SchemaCatalog:
+    return SchemaCatalog(
+        schema=parse_dbml_file(),
+        metadata=load_metadata(),
+        profile=load_dataset_profile(),
+    )
+
+
+if __name__ == "__main__":
+    catalog = get_catalog()
+    import json
+
+    print(json.dumps(catalog.stats(), indent=2))
+    print("\nSample analyst relationships:")
+    for rel in [r for r in catalog.relationships if r.source == "analyst"][:8]:
+        print(
+            f"  {rel.from_table}.{rel.from_column} -> "
+            f"{rel.to_table}.{rel.to_column} ({rel.confidence})"
+        )
