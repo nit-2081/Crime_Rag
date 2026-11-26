@@ -154,9 +154,17 @@ def _get_collection():
     )
 
 
-def query(text: str, n_results: int = 5) -> list[RetrievedDocument]:
+def query(
+    text: str,
+    n_results: int = 5,
+    where: dict | None = None,
+) -> list[RetrievedDocument]:
+    """Semantic search. ``where`` filters on document metadata (e.g. kind)."""
     collection = _get_collection()
-    result = collection.query(query_texts=[text], n_results=n_results)
+    arguments: dict = {"query_texts": [text], "n_results": n_results}
+    if where is not None:
+        arguments["where"] = where
+    result = collection.query(**arguments)
     docs: list[RetrievedDocument] = []
     ids = result.get("ids", [[]])[0]
     documents = result.get("documents", [[]])[0]

@@ -85,6 +85,10 @@ _FK_SUFFIX_RE = re.compile(r"(?:_?ID|_?Code|_?Codes)$", re.IGNORECASE)
 # Columns that are too generic to infer safely on their own.
 _GENERIC_NAMES = {"id", "sno", "code", "status", "createdby", "updatedby"}
 
+# Surrogate keys shared by many tables that all identify the same entity, mapped
+# to the analyst-declared master table. Pairwise matching would infer a clique.
+_SHARED_KEY_HUBS = {"pid": "tblCADB_Personal"}
+
 
 class SchemaCatalog:
     def __init__(
@@ -193,11 +197,34 @@ class SchemaCatalog:
         pk_index = self._pk_index()
         for table in self.tables.values():
             for col_name, col in table.columns.items():
+                if col_name.lower() in _GENERIC_NAMES:
+                    continue
+
+                hub_name = _SHARED_KEY_HUBS.get(col_name.lower())
+                if hub_name is not None:
+                    # PID is the primary key of 73 tables; they all identify the
+                    # same person. Linking every pair would create a near-clique,
+                    # so shared keys are anchored to their analyst-declared
+                    # master instead of being matched pairwise.
+                    if table.name.lower() == hub_name.lower():
+                        continue
+                    hub = self.get_table(hub_name)
+                    if hub is None or hub.get_column(col_name) is None:
+                        continue
+                    yield Relationship(
+                        from_table=table.name,
+                        from_column=col_name,
+                        to_table=hub.name,
+                        to_column=col_name,
+                        source="inferred",
+                        confidence=0.55,
+                        note="Shared person key; anchored to the person master.",
+                    )
+                    continue
+
                 if col.is_primary_key:
                     continue
                 if not _FK_SUFFIX_RE.search(col_name):
-                    continue
-                if col_name.lower() in _GENERIC_NAMES:
                     continue
                 targets = pk_index.get(col_name.lower())
                 if not targets:
