@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import chat, conversations, health
 from app.config.settings import get_settings
 from app.database.connection import check_database_connection
+from app.memory.conversation_memory import get_store
 
 settings = get_settings()
 logger = logging.getLogger("app")
@@ -34,6 +35,15 @@ async def lifespan(_: FastAPI):
         )
     except Exception as exc:  # noqa: BLE001 - startup must not crash
         logger.warning("Database connection failed at startup: %s", exc)
+
+    # Create the conversation store schema on first use. A failure here is
+    # reported but does not stop the API: health checks still work, and chat
+    # requests will surface the error when they try to persist a turn.
+    try:
+        get_store()
+        logger.info("Conversation store ready")
+    except Exception as exc:  # noqa: BLE001 - startup must not crash
+        logger.warning("Conversation store initialization failed: %s", exc)
 
     yield
 

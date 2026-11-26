@@ -68,6 +68,7 @@ class Settings(BaseSettings):
 
     # ---- Conversation persistence ----
     checkpoint_database_url: str = ""
+    conversation_db_path: str = "./data/conversations.db"
 
     @property
     def is_development(self) -> bool:

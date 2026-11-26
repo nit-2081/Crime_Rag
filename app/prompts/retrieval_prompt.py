@@ -47,8 +47,8 @@ which tables belong together; you do not need to return joins.
 5. Code columns (names ending in Code) hold short codes; the readable value \
 lives in the lookup table that the code points to, so select that lookup table \
 when the question asks for a readable value.
-6. If the question is genuinely ambiguous, describe it in "ambiguity" - but \
-still return your best selection.
+6. Set "ambiguity" only when two readings of the question would need \
+materially different tables. Most questions are unambiguous: leave it null.
 7. Select at least one table. Returning no tables is a failure."""
 
 

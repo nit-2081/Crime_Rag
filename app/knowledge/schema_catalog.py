@@ -48,6 +48,25 @@ class Relationship:
 
 
 @dataclass
+class CompositeRelationship:
+    """A join that needs more than one column pair (e.g. State + District)."""
+
+    from_table: str
+    to_table: str
+    pairs: list[tuple[str, str]]
+    source: RelationshipSource
+    confidence: float
+    note: str = ""
+
+    def key(self) -> tuple[str, str, tuple[tuple[str, str], ...]]:
+        return (
+            self.from_table.lower(),
+            self.to_table.lower(),
+            tuple((a.lower(), b.lower()) for a, b in self.pairs),
+        )
+
+
+@dataclass
 class CatalogColumn:
     name: str
     data_type: str
@@ -102,6 +121,7 @@ class SchemaCatalog:
         self._profile = profile
         self.tables: dict[str, CatalogTable] = {}
         self.relationships: list[Relationship] = []
+        self.composite_relationships: list[CompositeRelationship] = []
         self._build_tables()
         self._resolve_relationships()
 
@@ -146,6 +166,12 @@ class SchemaCatalog:
             if rel.key() not in seen and self._relationship_is_valid(rel):
                 seen.add(rel.key())
                 self.relationships.append(rel)
+
+        seen_composite: set[tuple[str, str, tuple[tuple[str, str], ...]]] = set()
+        for rel in self._composite_relationships():
+            if rel.key() not in seen_composite:
+                seen_composite.add(rel.key())
+                self.composite_relationships.append(rel)
 
     def _relationship_is_valid(self, rel: Relationship) -> bool:
         from_table = self.get_table(rel.from_table)
@@ -222,7 +248,10 @@ class SchemaCatalog:
                     )
                     continue
 
-                if col.is_primary_key:
+                if col.is_primary_key and len(table.primary_key_columns) == 1:
+                    # A table's own single-column identity is not a reference.
+                    # A *component* of a composite key can be one, though
+                    # (e.g. PS.State_Code -> State.State_Code).
                     continue
                 if not _FK_SUFFIX_RE.search(col_name):
                     continue
@@ -242,8 +271,40 @@ class SchemaCatalog:
                         note="Inferred from matching column/primary-key name.",
                     )
 
-    # ---- lookups --------------------------------------------------------
+    def _composite_relationships(self):
+        """Infer joins for targets keyed by more than one column.
 
+        ``PS`` is keyed by State_Code + District_Code + PS_Code and ``District``
+        by State_Code + District_Code, so a join needs both pairs. The database
+        declares no foreign keys, so the rule is: if a table contains every
+        column of another table's composite primary key, the two can be joined
+        on that key.
+        """
+        for table in self.tables.values():
+            lowered = {name.lower(): name for name in table.columns}
+            for target in self.tables.values():
+                if target.name == table.name:
+                    continue
+                target_pks = target.primary_key_columns
+                if len(target_pks) < 2:
+                    continue
+                if any(pk.lower() in _GENERIC_NAMES for pk in target_pks):
+                    # (PID, SNo) style keys are not references; SNo alone is a
+                    # row counter that appears in almost every table.
+                    continue
+                if not all(pk.lower() in lowered for pk in target_pks):
+                    continue
+                pairs = [(lowered[pk.lower()], pk) for pk in target_pks]
+                yield CompositeRelationship(
+                    from_table=table.name,
+                    to_table=target.name,
+                    pairs=pairs,
+                    source="inferred",
+                    confidence=0.55,
+                    note="All composite key columns are present on both tables.",
+                )
+
+    # ---- lookups --------------------------------------------------------
     def get_table(self, name: str) -> CatalogTable | None:
         if name in self.tables:
             return self.tables[name]
