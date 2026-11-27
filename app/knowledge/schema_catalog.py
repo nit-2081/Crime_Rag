@@ -101,6 +101,18 @@ class CatalogTable:
 
 # Columns ending in these suffixes are candidate foreign keys for inference.
 _FK_SUFFIX_RE = re.compile(r"(?:_?ID|_?Code|_?Codes)$", re.IGNORECASE)
+# Used to compare a prefixed reference with a key column, e.g. FIR_PS / PS_Code.
+_KEY_SUFFIX_RE = re.compile(r"_(?:code|codes|id|ids)$", re.IGNORECASE)
+_KEY_PREFIX_RE = re.compile(r"^(?:fir|case|crime|arrest)_", re.IGNORECASE)
+
+
+def _column_stem(name: str) -> str:
+    """Reduce a key column name to the entity it identifies."""
+    stem = _KEY_SUFFIX_RE.sub("", name.strip())
+    stem = _KEY_PREFIX_RE.sub("", stem)
+    return stem.lower()
+
+
 # Columns that are too generic to infer safely on their own.
 _GENERIC_NAMES = {"id", "sno", "code", "status", "createdby", "updatedby"}
 
@@ -169,6 +181,11 @@ class SchemaCatalog:
 
         seen_composite: set[tuple[str, str, tuple[tuple[str, str], ...]]] = set()
         for rel in self._composite_relationships():
+            if rel.key() not in seen_composite:
+                seen_composite.add(rel.key())
+                self.composite_relationships.append(rel)
+
+        for rel in self._prefixed_composite_relationships():
             if rel.key() not in seen_composite:
                 seen_composite.add(rel.key())
                 self.composite_relationships.append(rel)
@@ -302,6 +319,65 @@ class SchemaCatalog:
                     source="inferred",
                     confidence=0.55,
                     note="All composite key columns are present on both tables.",
+                )
+
+    def _prefixed_composite_relationships(self):
+        """Complete a single-column analyst join into the target's full key.
+
+        ``tblCADB_PCI`` declares ``FIR_PS -> PS.PS_Code``, but ``PS_Code`` is
+        only unique within a district (842 distinct values over 21,509 rows).
+        Joining on it alone multiplies case rows across districts. The same
+        table also carries ``FIR_State`` and ``FIR_District``, which complete
+        ``PS``'s primary key. Matching the column stems recovers the correct
+        composite join without inventing a relationship the analyst did not
+        already imply.
+
+        Only pairs that already have an analyst relationship are considered, so
+        this completes declared joins rather than guessing new ones.
+        """
+        declared_pairs = {
+            frozenset((r.from_table.lower(), r.to_table.lower()))
+            for r in self.relationships
+            if r.source == "analyst"
+        }
+        if not declared_pairs:
+            return
+
+        for table in self.tables.values():
+            stems = {}
+            for name in table.columns:
+                stems.setdefault(_column_stem(name), []).append(name)
+            for target in self.tables.values():
+                if target.name == table.name:
+                    continue
+                target_pks = target.primary_key_columns
+                target_pks = target.primary_key_columns
+                if len(target_pks) < 2:
+                    continue
+                pair_key = frozenset(
+                    (table.name.lower(), target.name.lower())
+                )
+                if pair_key not in declared_pairs:
+                    continue
+                pairs: list[tuple[str, str]] = []
+                for pk in target_pks:
+                    candidates = stems.get(_column_stem(pk), [])
+                    if len(candidates) != 1:
+                        pairs = []
+                        break
+                    pairs.append((candidates[0], pk))
+                if not pairs:
+                    continue
+                yield CompositeRelationship(
+                    from_table=table.name,
+                    to_table=target.name,
+                    pairs=pairs,
+                    source="inferred",
+                    confidence=0.7,
+                    note=(
+                        "Completes a declared join with the target's full "
+                        "composite key (prefix-stem match)."
+                    ),
                 )
 
     # ---- lookups --------------------------------------------------------

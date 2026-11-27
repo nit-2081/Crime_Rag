@@ -18,6 +18,7 @@ from app.agents.query_planner import plan
 from app.knowledge.knowledge_retriever import retrieve
 from app.knowledge.yaml_loader import load_domain_terms
 from app.memory.conversation_memory import ConversationStore, get_store
+from app.planning.summary import describe_plan
 from app.schemas.query_models import QueryPlan, RetrievalResult, UnderstandOutput
 
 OUT_OF_SCOPE_MESSAGE = (
@@ -71,29 +72,21 @@ def _retrieval_query(understanding: UnderstandOutput) -> str:
     return f"{question}. Filter concepts: {', '.join(concepts)}."
 
 
-def _plan_summary(plan: QueryPlan) -> str:
-    parts = [f"Planned {plan.intent} over {', '.join(plan.tables)}"]
-    if plan.filters:
-        described = ", ".join(
-            f"{item.table}.{item.column} {item.operator} {item.value or item.values}"
-            for item in plan.filters
-        )
-        parts.append(f"filtered by {described}")
-    if plan.group_by:
-        parts.append(
-            "grouped by "
-            + ", ".join(f"{item.table}.{item.column}" for item in plan.group_by)
-        )
-    return ". ".join(parts) + "."
-
-
 def plan_turn(
     question: str,
     conversation_id: str | None = None,
     store: ConversationStore | None = None,
     *,
     history_limit: int = 6,
+    persist_summary: bool = True,
 ) -> PlanningOutcome:
+    """Plan one turn.
+
+    ``persist_summary`` keeps the intermediate plan summary out of the
+    conversation when a later phase will persist the final answer instead.
+    Out-of-scope and clarification replies are always persisted because they are
+    the final answer for those turns.
+    """
     store = store or get_store()
     conversation_id = conversation_id or str(uuid.uuid4())
     store.ensure_conversation(conversation_id)
@@ -139,15 +132,16 @@ def plan_turn(
     query_plan = plan(question, understanding, retrieval)
 
     store.set_pending_clarification(conversation_id, None)
-    store.append_message(
-        conversation_id,
-        "assistant",
-        _plan_summary(query_plan),
-        payload={
-            "plan": query_plan.model_dump(),
-            "retrieved_tables": [table.name for table in retrieval.tables],
-        },
-    )
+    if persist_summary:
+        store.append_message(
+            conversation_id,
+            "assistant",
+            describe_plan(query_plan),
+            payload={
+                "plan": query_plan.model_dump(),
+                "retrieved_tables": [table.name for table in retrieval.tables],
+            },
+        )
 
     return PlanningOutcome(
         conversation_id=conversation_id,

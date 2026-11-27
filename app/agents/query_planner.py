@@ -133,26 +133,16 @@ def _spanning_joins(
     Retrieval already fixed the table set and every relationship between those
     tables. Choosing which of those edges to use is a spanning-tree problem, not
     a reasoning one, so it is computed here instead of asked of the model, which
-    is what the planner reliably got wrong. Single-column relationships are
-    preferred over composite ones because they are simpler to execute; both are
-    valid joins.
+    is what the planner reliably got wrong.
+
+    Composite edges are considered first. When a single-column edge and a
+    composite edge connect the same pair, the composite one is the correct
+    join: ``PS_Code`` alone is not unique, so joining on it multiplies rows.
     """
     if len(table_names) <= 1:
         return []
 
     edges: list[tuple[str, str, PlanJoin]] = []
-    for rel in retrieval.relationships:
-        edges.append(
-            (
-                rel.from_table,
-                rel.to_table,
-                PlanJoin(
-                    from_table=rel.from_table,
-                    to_table=rel.to_table,
-                    pairs=[JoinPair(from_column=rel.from_column, to_column=rel.to_column)],
-                ),
-            )
-        )
     for rel in retrieval.composite_relationships:
         edges.append(
             (
@@ -165,6 +155,18 @@ def _spanning_joins(
                         JoinPair(from_column=p.from_column, to_column=p.to_column)
                         for p in rel.pairs
                     ],
+                ),
+            )
+        )
+    for rel in retrieval.relationships:
+        edges.append(
+            (
+                rel.from_table,
+                rel.to_table,
+                PlanJoin(
+                    from_table=rel.from_table,
+                    to_table=rel.to_table,
+                    pairs=[JoinPair(from_column=rel.from_column, to_column=rel.to_column)],
                 ),
             )
         )

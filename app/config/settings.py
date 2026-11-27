@@ -70,6 +70,15 @@ class Settings(BaseSettings):
     checkpoint_database_url: str = ""
     conversation_db_path: str = "./data/conversations.db"
 
+    # ---- SQL execution (Phase 5) ----
+    sql_max_rows: int = 200
+    sql_hard_max_rows: int = 1000
+    sql_timeout_seconds: int = 30
+    # Reserved for a dedicated read-only login. Unused until one is provisioned;
+    # the validator is the guard in the meantime.
+    sql_readonly_user: str = ""
+    sql_readonly_password: SecretStr = SecretStr("")
+
     @property
     def is_development(self) -> bool:
         return self.app_env.strip().lower() in {"development", "dev", "local"}
