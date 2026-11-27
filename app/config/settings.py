@@ -67,8 +67,15 @@ class Settings(BaseSettings):
     chroma_persist_directory: str = "./chroma_db"
 
     # ---- Conversation persistence ----
+    # Reserved for a non-SQLite checkpoint backend. Phase 7 uses the explicit
+    # GRAPH_CHECKPOINT_* settings below so the SQLite path is unambiguous.
     checkpoint_database_url: str = ""
     conversation_db_path: str = "./data/conversations.db"
+
+    # ---- LangGraph checkpointing (Phase 7) ----
+    graph_checkpoint_backend: str = "sqlite"  # sqlite | memory
+    graph_checkpoint_path: str = "./data/checkpoints.db"
+    graph_checkpoint_busy_timeout_ms: int = 5000
 
     # ---- SQL execution (Phase 5) ----
     sql_max_rows: int = 200
@@ -90,6 +97,14 @@ class Settings(BaseSettings):
             for model in self.openrouter_allowed_models.split(",")
             if model.strip()
         ]
+
+    @property
+    def graph_checkpoint_path_resolved(self) -> Path:
+        """Checkpoint database path, relative paths anchored at the project root."""
+        path = Path(self.graph_checkpoint_path)
+        if not path.is_absolute():
+            path = BASE_DIR / path
+        return path
 
 
 @lru_cache

@@ -72,9 +72,23 @@ class ConversationStore(Protocol):
         payload: dict[str, Any] | None = None,
     ) -> None: ...
 
+    def append_turn(
+        self,
+        conversation_id: str,
+        user_content: str,
+        assistant_content: str,
+        payload: dict[str, Any] | None = None,
+    ) -> None: ...
+
     def recent_messages(
         self, conversation_id: str, limit: int = 6
     ) -> list[dict[str, str]]: ...
+
+    def all_messages(
+        self, conversation_id: str
+    ) -> list[dict[str, str]]: ...
+
+    def conversation_exists(self, conversation_id: str) -> bool: ...
 
     def set_pending_clarification(
         self, conversation_id: str, question: str | None
@@ -135,6 +149,37 @@ class SqliteConversationStore:
                 (conversation_id,),
             )
 
+    def append_turn(
+        self,
+        conversation_id: str,
+        user_content: str,
+        assistant_content: str,
+        payload: dict[str, Any] | None = None,
+    ) -> None:
+        """Write the user message and assistant answer in one transaction.
+
+        A failed write leaves neither message behind, so a broken turn cannot
+        pollute the next turn's history.
+        """
+        self.ensure_conversation(conversation_id)
+        payload_json = json.dumps(payload, ensure_ascii=False) if payload else None
+        with self._connect() as connection:
+            connection.execute(
+                "INSERT INTO messages (conversation_id, role, content) "
+                "VALUES (?, ?, ?)",
+                (conversation_id, "user", user_content),
+            )
+            connection.execute(
+                "INSERT INTO messages "
+                "(conversation_id, role, content, payload_json) "
+                "VALUES (?, ?, ?, ?)",
+                (conversation_id, "assistant", assistant_content, payload_json),
+            )
+            connection.execute(
+                "UPDATE conversations SET updated_at = datetime('now') WHERE id = ?",
+                (conversation_id,),
+            )
+
     def set_pending_clarification(
         self, conversation_id: str, question: str | None
     ) -> None:
@@ -158,6 +203,24 @@ class SqliteConversationStore:
                 (conversation_id, limit),
             ).fetchall()
         return [{"role": row["role"], "content": row["content"]} for row in reversed(rows)]
+
+    def all_messages(self, conversation_id: str) -> list[dict[str, str]]:
+        """Full transcript in chronological order; empty for an unknown id."""
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT role, content FROM messages WHERE conversation_id = ? "
+                "ORDER BY id ASC",
+                (conversation_id,),
+            ).fetchall()
+        return [{"role": row["role"], "content": row["content"]} for row in rows]
+
+    def conversation_exists(self, conversation_id: str) -> bool:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT 1 FROM conversations WHERE id = ?",
+                (conversation_id,),
+            ).fetchone()
+        return row is not None
 
     def pending_clarification(self, conversation_id: str) -> str | None:
         with self._connect() as connection:

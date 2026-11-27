@@ -8,7 +8,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-ResponseStatus = Literal["ok", "not_implemented", "error"]
+ResponseStatus = Literal["ok", "clarification", "out_of_scope", "error"]
 
 
 class ChatRequest(BaseModel):

@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import chat, conversations, health
 from app.config.settings import get_settings
 from app.database.connection import check_database_connection
+from app.graph.checkpoints import init_checkpointer, shutdown_checkpointer
 from app.memory.conversation_memory import get_store
 
 settings = get_settings()
@@ -45,7 +46,26 @@ async def lifespan(_: FastAPI):
     except Exception as exc:  # noqa: BLE001 - startup must not crash
         logger.warning("Conversation store initialization failed: %s", exc)
 
-    yield
+    # Open the LangGraph checkpoint database once for the process. The graph is
+    # compiled against this handle in Phase 7 Step 2. A failure is reported but
+    # does not stop the API; the first chat request will surface it again.
+    try:
+        handle = init_checkpointer()
+        logger.info(
+            "LangGraph checkpointer ready: backend=%s path=%s",
+            handle.backend,
+            handle.path or ":memory:",
+        )
+    except Exception as exc:  # noqa: BLE001 - startup must not crash
+        logger.warning(
+            "LangGraph checkpointer initialization failed: %s", exc
+        )
+
+    try:
+        yield
+    finally:
+        # Closing is idempotent and safe even when initialization failed.
+        shutdown_checkpointer()
 
 
 def create_app() -> FastAPI:
