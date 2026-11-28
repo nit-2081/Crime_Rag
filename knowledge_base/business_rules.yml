@@ -5,6 +5,11 @@ business_rules:
   many associates, relatives, family members, friends, prior crimes, preventive actions and sureties.'
 - When counting people, count distinct PID values; do not count rows in one-to-many child tables, which
   would overcount.
+- tblCADB_Personal is the person master for criminal/accused records. StatusAccusedCode on tblCADB_PCI
+  describes a case status (such as custody, bail, acquittal, or conviction); it is not a role-membership
+  flag and may be null. Do not filter it to decide whether a person is an accused.
+- A count of accused people uses distinct tblCADB_Personal.PID. A count of accused-to-FIR involvements
+  uses distinct tblCADB_PCI.(PID, SNo). State the requested grain; never substitute one for the other.
 - tblCADB_PCI is case/FIR-level with key (PID, SNo). Child tables with PCI_SNo belong to one specific
   PCI row and must join to tblCADB_PCI using both child.PID = PCI.PID and child.PCI_SNo = PCI.SNo.
   Joining those child tables to PCI on PID alone associates classifications or sections with a person's

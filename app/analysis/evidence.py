@@ -108,6 +108,7 @@ def build_evidence(
         "question": question.strip(),
         "intent": plan.intent,
         "plan_summary": describe_plan(plan),
+        "diagnostics": list(result.diagnostics),
         "result_set_count": len(result_sets),
         "empty": _is_empty(result.result_sets),
         "result_sets": result_sets,

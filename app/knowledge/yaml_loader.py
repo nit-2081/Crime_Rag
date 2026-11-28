@@ -54,6 +54,7 @@ class TableMetadata:
 @dataclass
 class KnowledgeMetadata:
     tables: dict[str, TableMetadata] = field(default_factory=dict)
+    verified_relationships: list[dict[str, Any]] = field(default_factory=list)
     verified_composite_relationships: list[dict[str, Any]] = field(default_factory=list)
 
     def get_table(self, name: str) -> TableMetadata | None:
@@ -74,6 +75,9 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 def load_metadata(path: Path = DEFAULT_METADATA_PATH) -> KnowledgeMetadata:
     data = _read_yaml(path)
     metadata = KnowledgeMetadata(
+        verified_relationships=list(
+            data.get("verified_relationships", []) or []
+        ),
         verified_composite_relationships=list(
             data.get("verified_composite_relationships", []) or []
         )

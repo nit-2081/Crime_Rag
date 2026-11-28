@@ -41,14 +41,19 @@ _STATUS_BADGE = {
 
 
 def _init_state() -> None:
-    if "conversation_id" not in st.session_state:
+    is_new_conversation = "conversation_id" not in st.session_state
+    if is_new_conversation:
         st.session_state.conversation_id = str(uuid.uuid4())
     if "messages" not in st.session_state:
         st.session_state.messages = []
     if "backend_url" not in st.session_state:
         st.session_state.backend_url = os.getenv("BACKEND_URL", DEFAULT_BASE_URL)
     if "history_loaded_for" not in st.session_state:
-        st.session_state.history_loaded_for = None
+        # A new UUID has no backend transcript yet; mark it loaded so the UI
+        # doesn't make an expected GET that returns 404 on every fresh session.
+        st.session_state.history_loaded_for = (
+            st.session_state.conversation_id if is_new_conversation else None
+        )
     if "selected_model_id" not in st.session_state:
         st.session_state.selected_model_id = None
 
@@ -58,9 +63,11 @@ def _client() -> ChatClient:
 
 
 def _new_conversation() -> None:
-    st.session_state.conversation_id = str(uuid.uuid4())
+    conversation_id = str(uuid.uuid4())
+    st.session_state.conversation_id = conversation_id
     st.session_state.messages = []
-    st.session_state.history_loaded_for = None
+    # This id was generated locally and cannot have stored history yet.
+    st.session_state.history_loaded_for = conversation_id
 
 
 def _load_history(client: ChatClient) -> None:

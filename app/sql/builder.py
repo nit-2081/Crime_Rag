@@ -183,7 +183,8 @@ def _join_sql(
         raise SQLGenerationError(
             f"join {join.from_table} -> {join.to_table} has no column pairs"
         )
-    return f"JOIN {_table(new_table)} ON " + " AND ".join(conditions)
+    keyword = "LEFT JOIN" if join.join_type == "left" else "JOIN"
+    return f"{keyword} {_table(new_table)} ON " + " AND ".join(conditions)
 
 
 def _ordered_joins(
@@ -480,7 +481,18 @@ def _render(
             aggregate_expression = "COUNT(*)"
         else:
             table, column = _resolve(aggregation.column, plan_tables)
-            aggregate_expression = f"{function}({_col(table.name, column.name)})"
+            expression = _col(table.name, column.name)
+            if (
+                aggregation.function == "count"
+                and plan.result_granularity == "unique_person"
+            ):
+                if column.name.lower() != "pid":
+                    raise SQLGenerationError(
+                        "unique-person counts must aggregate the planned PID"
+                    )
+                aggregate_expression = f"COUNT(DISTINCT {expression})"
+            else:
+                aggregate_expression = f"{function}({expression})"
         aggregate_alias = _unique_alias(aggregation.function, used_aliases)
 
         grouped_keys: set[tuple[str, str]] = set()

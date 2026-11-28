@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 
 from app.knowledge.schema_catalog import CatalogTable, SchemaCatalog, get_catalog
+from app.knowledge.place_resolver import resolve_place
 from app.schemas.query_models import (
     JoinPair,
     PlanColumn,
@@ -456,6 +457,45 @@ def _check_semantic_scope(
     state = "state"
 
     if plan.location_type == "fir_registration_location":
+        for interpreted in understanding.filters:
+            concept = interpreted.concept.strip().lower().replace("_", " ")
+            if not any(
+                term in concept
+                for term in ("district", "state", "location", "place", "city", "region")
+            ):
+                continue
+            for value in (interpreted.value, *interpreted.values):
+                binding = resolve_place(value)
+                if binding is None:
+                    continue
+                expected_table, expected_column = (
+                    ("State", "State_Name")
+                    if binding.level == "state"
+                    else ("District", "District_Name")
+                )
+                expected_value = binding.name.casefold()
+                correctly_bound = any(
+                    item.table.lower() == expected_table.lower()
+                    and item.column.lower() == expected_column.lower()
+                    and expected_value
+                    in {
+                        candidate.strip().casefold()
+                        for candidate in (
+                            item.value,
+                            item.value_to,
+                            *item.values,
+                        )
+                        if candidate
+                    }
+                    for item in plan.filters
+                )
+                if not correctly_bound:
+                    _fail(
+                        f"FIR location {value!r} resolves to "
+                        f"{expected_table}.{expected_column}; the plan must filter "
+                        "that resolved master, not the interpreted guess"
+                    )
+
         for item in plan.filters:
             if item.table.lower() == personal and item.column.lower().startswith(
                 ("present", "permanent")
@@ -526,6 +566,58 @@ def _check_semantic_scope(
                 "geography; this schema has no verified occurrence-district field"
             )
 
+    if plan.person_role == "accused" and pci in table_names:
+        if personal not in table_names:
+            _fail(
+                "accused case counts must be anchored to "
+                "tblCADB_Personal, the schema's criminal/accused person master"
+            )
+        if ("pid", "pid") not in _join_pairs_between(
+            plan, "tblCADB_PCI", "tblCADB_Personal"
+        ):
+            _fail("accused persons must connect to their PCI rows by PID")
+        if (
+            plan.result_granularity == "unique_person"
+            and plan.aggregation is not None
+            and plan.aggregation.function == "count"
+            and not any(
+                column.table.lower() == personal and column.column.lower() == "pid"
+                for column in plan.distinct_on
+            )
+        ):
+            _fail(
+                "a unique-accused count must count distinct "
+                "tblCADB_Personal.PID"
+            )
+
+    gender_grouped = any(
+        column.table.lower() == "gender"
+        and column.column.lower() == "gendername"
+        for column in plan.group_by
+    )
+    if gender_grouped and personal in table_names and "gender" in table_names:
+        optional_links = (
+            {"tblcadb_personal", "tblcadb_physical"},
+            {"tblcadb_physical", "gender"},
+        )
+        for endpoints in optional_links:
+            join = next(
+                (
+                    item for item in plan.joins
+                    if {item.from_table.lower(), item.to_table.lower()} == endpoints
+                ),
+                None,
+            )
+            if join is None:
+                _fail(
+                    "gender breakdown must follow Personal -> Physical -> Gender"
+                )
+            if join.join_type != "left":
+                _fail(
+                    "gender breakdown must left join optional physical/gender "
+                    "records so accused without a gender mapping remain visible"
+                )
+
     if plan.date_type == "fir_registration_date":
         if pci not in table_names:
             _fail("FIR-registration date filters require tblCADB_PCI")
@@ -554,9 +646,19 @@ def _check_semantic_scope(
             "clarify whether FIR registration date is intended"
         )
 
-    crime_concepts = {"crime type", "crime category", "offence type", "offense type"}
-    if crime_concepts.intersection(
-        {item.concept.strip().lower() for item in understanding.filters}
+    crime_concepts = {
+        item.concept.strip().lower().replace("_", " ").replace("-", " ")
+        for item in understanding.filters
+    }
+    if any(
+        concept in {
+            "crime",
+            "crime type",
+            "crime category",
+            "offence type",
+            "offense type",
+        }
+        for concept in crime_concepts
     ) and pci in table_names:
         if "occurrencemajor" in table_names:
             _fail(
@@ -592,7 +694,7 @@ def _check_semantic_scope(
                     "a unique-person count must declare PID in distinct_on to avoid "
                     "one-to-many join fanout"
                 )
-    if plan.result_granularity == "fir" and plan.aggregation is not None:
+    if plan.result_granularity in {"fir", "person_fir"} and plan.aggregation is not None:
         if plan.aggregation.function == "count":
             fir_key = {("tblcadb_pci", "pid"), ("tblcadb_pci", "sno")}
             distinct_key = {
@@ -600,7 +702,9 @@ def _check_semantic_scope(
                 for column in plan.distinct_on
             }
             if not fir_key <= distinct_key:
-                _fail("an FIR count must preserve the composite (PID, SNo) case key")
+                _fail(
+                    "FIR/person-FIR counts must preserve the composite (PID, SNo) key"
+                )
 
 
 def validate_plan(
@@ -665,7 +769,7 @@ def validate_plan(
             if _column_key(column) not in grouped
             and _column_key(column) not in aggregated
         ]
-        if ungrouped and not plan.group_by:
+        if ungrouped:
             names = ", ".join(
                 f"{column.table}.{column.column}" for column in ungrouped[:3]
             )

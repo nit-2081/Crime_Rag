@@ -66,6 +66,13 @@ PID + PCI_SNo/SNo case join. "Robbery" is CrimeMajor.MajorDetail = 'Robbery'.
 17. A place name is resolved against the State and District masters before you \
 plan. When a place is a state (for example Delhi), filter State.State_Name, not \
 District.District_Name.
+18. For person_role=accused, use tblCADB_Personal as the accused-person master \
+and join its PID to tblCADB_PCI.PID for case filters. StatusAccusedCode is case \
+status (bail/custody/outcome), not an accused-role flag; do not use it as a role \
+filter unless the user asks for that status.
+19. When grouping accused by gender, preserve persons with missing physical or \
+gender lookup rows using planned LEFT joins; a missing gender is not a reason to \
+drop the accused from the result.
 
 Example 1. Tables: Person(PersonID PK), Detail(PersonID PK, GenderCode), \
 Gender(GenderCode PK, GenderName). Interpretation: intent count, filter gender \

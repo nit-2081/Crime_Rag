@@ -63,5 +63,12 @@ class QueryResult(BaseModel):
     statements: list[str] = Field(default_factory=list)
     params: list[list[Any]] = Field(default_factory=list)
     result_sets: list[ResultSet] = Field(default_factory=list)
+    diagnostics: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Read-only checks run only when the requested query returned no rows; "
+            "these never replace or relax the user query."
+        ),
+    )
     elapsed_ms: int = 0
     attempts: int = 1

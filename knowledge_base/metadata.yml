@@ -3131,6 +3131,13 @@ tables:
         description: Human-readable label for the code.
         type: nvarchar(100)
 
+verified_relationships:
+  - from_table: tblCADB_Physical
+    from_column: PID
+    to_table: tblCADB_Personal
+    to_column: PID
+    note: Physical-description rows use the person's primary key PID to identify the person master. The database has no enforced foreign key; orphan Physical rows can exist.
+
 verified_composite_relationships:
   - from_table: tblCADB_PCI_ActSection
     to_table: tblCADB_PCI

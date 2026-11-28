@@ -33,6 +33,17 @@ class _FakeManager:
         return output_model(statements=self.statements)
 
 
+class _SequenceManager:
+    def __init__(self, statements: list[str]) -> None:
+        self.statements = statements
+        self.messages: list[list[dict[str, str]]] = []
+
+    def complete_structured(self, messages, output_model, **kwargs):
+        self.messages.append(messages)
+        statement = self.statements[min(len(self.messages) - 1, len(self.statements) - 1)]
+        return output_model(statements=[statement])
+
+
 def _count_plan() -> QueryPlan:
     return QueryPlan(
         original_question="count people aged 25",
@@ -188,12 +199,33 @@ def check_backend_enforces_exact_top_cap() -> None:
     assert explicit.explicit_limit is True
 
 
+def check_token_mismatch_gets_specific_repair() -> None:
+    manager = _SequenceManager(
+        [
+            "SELECT COUNT(*) AS [count] FROM [dbo].[tblCADB_Personal] "
+            "WHERE [tblCADB_Personal].[Age] = __P0__ "
+            "AND [tblCADB_Personal].[Age] = __P9__",
+            "SELECT COUNT(*) AS [count] FROM [dbo].[tblCADB_Personal] "
+            "WHERE [tblCADB_Personal].[Age] = __P0__",
+        ]
+    )
+    with patch.object(sql_generator, "get_manager", return_value=manager):
+        statements = sql_generator.generate_sql(_count_plan())
+
+    assert len(manager.messages) == 2, len(manager.messages)
+    repair = manager.messages[-1][-1]["content"]
+    assert "unexpected token(s): __P9__" in repair, repair
+    assert "['__P0__']" in repair, repair
+    assert statements[0].params == [25]
+
+
 CHECKS = [
     ("LLM SQL uses backend-bound parameters", check_llm_generates_template_and_backend_binds_value),
     ("unsafe SQL is rejected before execution", check_validator_blocks_unsafe_llm_sql_before_execution),
     ("multi-value code join is safe", check_multivalue_join_uses_split_not_numeric_conversion),
     ("unique-person count requires distinct PID", check_unique_person_count_uses_distinct_pid),
     ("backend enforces exact TOP row cap", check_backend_enforces_exact_top_cap),
+    ("token mismatch is explained and repaired", check_token_mismatch_gets_specific_repair),
 ]
 
 

@@ -40,6 +40,7 @@ MAX_PROMPT_RELATIONSHIPS = 80
 MAX_BRIDGE_TABLES = 4
 MAX_BRIDGE_EDGES = 4
 BRIDGE_REASON = "Bridge table: needed to join the tables the question requires."
+AUTO_BRIDGE_EXCLUSIONS = {"tblcadb_modusoperandi"}
 
 
 def _collect_candidates(
@@ -257,10 +258,19 @@ def _add_bridges(
     if len(selected) <= 1:
         return base
 
-    graph = _adjacency(catalog)
     chosen: dict[str, CatalogTable] = {
         table.name.lower(): table for table, _ in selected
     }
+    # ModusOperandi contains person-level, multi-valued crime codes. It is not
+    # a valid substitute for the case-level PCI classification path. Keep it
+    # available when explicitly selected, but never introduce it just because
+    # a graph path happens to be short.
+    graph = _adjacency(catalog)
+    for name in AUTO_BRIDGE_EXCLUSIONS - set(chosen):
+        graph.pop(name, None)
+        for neighbours in graph.values():
+            neighbours[:] = [neighbor for neighbor in neighbours if neighbor != name]
+
     components = _components(set(chosen), catalog)
     if len(components) <= 1:
         return base

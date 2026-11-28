@@ -27,7 +27,7 @@ _INTEGER_TYPES = {"bigint", "int", "smallint", "tinyint", "bit"}
 _FLOAT_TYPES = {"decimal", "numeric", "money", "smallmoney", "float", "real"}
 
 _TOKEN_RE = re.compile(r"__P(\d+)__")
-_ANY_TOKEN_RE = re.compile(r"__[A-Z]+\d+__")
+_ANY_TOKEN_RE = re.compile(r"__[A-Z]+\d+__", re.IGNORECASE)
 
 
 class SQLDraft(BaseModel):
@@ -299,7 +299,7 @@ def _check_aggregation_grain(sql: str, plan: QueryPlan) -> None:
             raise SQLGenerationError(
                 "unique-person counts must use COUNT(DISTINCT <planned PID>)"
             )
-    elif plan.result_granularity == "fir":
+    elif plan.result_granularity in {"fir", "person_fir"}:
         expected = {
             (column.table.lower(), column.column.lower())
             for column in plan.distinct_on
@@ -336,11 +336,22 @@ def _check_aggregation_grain(sql: str, plan: QueryPlan) -> None:
 
 def _bind_tokens(sql: str, token_values: dict[str, object]) -> tuple[str, list[object]]:
     found = [f"__P{match.group(1)}__" for match in _TOKEN_RE.finditer(sql)]
-    unknown = [token for token in found if token not in token_values]
-    missing = [token for token in token_values if token not in found]
-    if unknown or missing or _ANY_TOKEN_RE.search(_TOKEN_RE.sub("", sql)):
+    found_set = set(found)
+    unknown = sorted({token for token in found if token not in token_values})
+    missing = sorted(set(token_values) - found_set)
+    malformed = sorted(set(_ANY_TOKEN_RE.findall(_TOKEN_RE.sub("", sql))))
+    if unknown or missing or malformed:
+        problems = []
+        if missing:
+            problems.append("missing supplied token(s): " + ", ".join(missing))
+        if unknown:
+            problems.append("unexpected token(s): " + ", ".join(unknown))
+        if malformed:
+            problems.append("malformed token-like text: " + ", ".join(malformed))
         raise SQLGenerationError(
-            "generated SQL did not use exactly the supplied filter parameter tokens"
+            "generated SQL parameter-token mismatch; "
+            + "; ".join(problems)
+            + ". Use each supplied token only for its matching filter."
         )
 
     params: list[object] = []
@@ -419,6 +430,15 @@ def generate_sql(
         except (SQLGenerationError, SQLValidationError) as exc:
             if attempt:
                 raise
+            token_repair = ""
+            if "token" in str(exc).lower():
+                allowed_tokens = sorted(token_values)
+                token_repair = (
+                    " Parameter-token correction: use exactly these token names "
+                    f"{allowed_tokens}; use each only in its matching filter "
+                    "predicate, do not invent or renumber tokens, and do not "
+                    "quote token names."
+                )
             messages = messages + [
                 {"role": "assistant", "content": draft.model_dump_json()},
                 {
@@ -427,6 +447,7 @@ def generate_sql(
                         "The generated SQL was rejected: " + str(exc) + ". "
                         "Return corrected T-SQL using the same supplied parameter "
                         "tokens and exact validated joins. Do not change the plan."
+                        + token_repair
                     ),
                 },
             ]

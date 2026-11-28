@@ -246,6 +246,13 @@ class PlanJoin(BaseModel):
     from_table: str
     to_table: str
     pairs: list[JoinPair] = Field(default_factory=list)
+    join_type: Literal["inner", "left"] = Field(
+        default="inner",
+        description=(
+            "Join semantics. A left join preserves rows from the already-joined "
+            "side when an optional dimension has no matching record."
+        ),
+    )
 
 
 class PlanFilter(BaseModel):

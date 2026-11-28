@@ -12,7 +12,12 @@ import re
 
 from app.llm.provider_manager import get_manager
 from app.prompts.context_prompt import build_messages
-from app.schemas.query_models import UnderstandOutput, UnderstandingError
+from app.schemas.query_models import (
+    RouterAggregation,
+    RouterFilter,
+    UnderstandOutput,
+    UnderstandingError,
+)
 
 DEFAULT_MAX_TOKENS = 800
 
@@ -22,6 +27,72 @@ def _normalize_grouped_count(
 ) -> UnderstandOutput:
     """Grouped counts are aggregates, even if the model labels them count."""
     updates = {}
+    question_text = f"{question} {result.resolved_query}".lower()
+    asks_gender_breakdown = (
+        re.search(r"\b(male|man|men)\b", question_text)
+        and re.search(r"\b(female|woman|women)\b", question_text)
+        and (
+            result.intent in {"count", "aggregate", "compare"}
+            or (
+                result.aggregation is not None
+                and result.aggregation.function == "count"
+            )
+        )
+    )
+    if asks_gender_breakdown:
+        # "Male and female" is a requested breakdown, not a range like
+        # Gender BETWEEN 'male' AND 'female'. Leave gender unfiltered so missing
+        # or other gender labels remain visible as their own group.
+        updates["filters"] = [
+            item
+            for item in result.filters
+            if "gender" not in item.concept.strip().lower()
+        ]
+        updates["group_by"] = list(
+            dict.fromkeys([*result.group_by, "gender"])
+        )
+        updates["intent"] = "aggregate"
+        if result.aggregation is None:
+            updates["aggregation"] = RouterAggregation(
+                function="count", concept="accused" if "accused" in question_text else None
+            )
+        if "accused" in question_text:
+            updates["person_role"] = "accused"
+            updates["entities"] = list(
+                dict.fromkeys([*result.entities, "accused"])
+            )
+            updates["result_granularity"] = "unique_person"
+
+    else:
+        # Small models sometimes omit an explicit gender filter even though the
+        # wording names one gender. Recover only the unambiguous single value.
+        mentioned_gender = (
+            "Female"
+            if re.search(r"\b(female|woman|women)\b", question_text)
+            else "Male"
+            if re.search(r"\b(male|man|men)\b", question_text)
+            else None
+        )
+        if mentioned_gender and not any(
+            "gender" in item.concept.strip().lower() for item in result.filters
+        ):
+            updates["filters"] = [
+                *result.filters,
+                RouterFilter(
+                    concept="gender",
+                    operator="equals",
+                    value=mentioned_gender,
+                ),
+            ]
+
+    if (
+        re.search(r"\baccused\b", question_text)
+        and not re.search(r"\b(victim|complainant|witness)\b", question_text)
+        and result.person_role in (None, "unspecified")
+    ):
+        updates["person_role"] = "accused"
+        updates["entities"] = list(dict.fromkeys([*result.entities, "accused"]))
+
     if result.intent == "count" and result.group_by:
         updates["intent"] = "aggregate"
     if result.group_by and re.search(r"\b(per|by|each|most often)\b", question.lower()):

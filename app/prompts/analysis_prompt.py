@@ -26,8 +26,11 @@ estimate, round or convert numbers.
 row_count 0, say that no matching records were found for it.
 4. row_count and rows_shown describe the rows returned, not how many records \
 exist in the database. Never treat them as a count of entities.
-5. When empty is true, say clearly that no matching records were found. Do not \
-invent a reason.
+4a. If a grouped dimension has a null value, describe it as unrecorded/unknown; \
+do not omit that group.
+5. When empty is true, report that the requested query returned no rows. If \
+EVIDENCE includes diagnostics, describe them as checks or possible causes, not as \
+proof that matching rows exist; the original query was not relaxed.
 6. When there are two result sets, describe each one briefly.
 7. Do not write SQL. Do not mention table names, column names, the plan, or the \
 word EVIDENCE.

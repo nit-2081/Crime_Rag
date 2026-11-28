@@ -179,6 +179,11 @@ class SchemaCatalog:
     def _resolve_relationships(self) -> None:
         seen: set[tuple[str, str, str, str]] = set()
 
+        for rel in self._verified_relationships():
+            if rel.key() not in seen and self._relationship_is_valid(rel):
+                seen.add(rel.key())
+                self.relationships.append(rel)
+
         for rel in self._analyst_relationships():
             if rel.key() not in seen and self._relationship_is_valid(rel):
                 seen.add(rel.key())
@@ -204,6 +209,31 @@ class SchemaCatalog:
             if rel.key() not in seen_composite:
                 seen_composite.add(rel.key())
                 self.composite_relationships.append(rel)
+
+    def _verified_relationships(self):
+        """Load explicit catalog-verified single-column relationships."""
+        for item in self._metadata.verified_relationships:
+            source = self.get_table(str(item.get("from_table", "")))
+            target = self.get_table(str(item.get("to_table", "")))
+            from_column = str(item.get("from_column", ""))
+            to_column = str(item.get("to_column", ""))
+            if (
+                source is None
+                or target is None
+                or source.get_column(from_column) is None
+                or target.get_column(to_column) is None
+                or not target.get_column(to_column).is_primary_key
+            ):
+                continue
+            yield Relationship(
+                from_table=source.name,
+                from_column=from_column,
+                to_table=target.name,
+                to_column=to_column,
+                source="analyst",
+                confidence=1.0,
+                note=str(item.get("note", "Explicitly verified relationship.")),
+            )
 
     def _relationship_is_valid(self, rel: Relationship) -> bool:
         from_table = self.get_table(rel.from_table)

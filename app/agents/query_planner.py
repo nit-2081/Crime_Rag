@@ -581,6 +581,103 @@ def _normalise_dimension_filters(
     return draft.model_copy(update={"filters": corrected}) if changed else draft
 
 
+def _ensure_resolved_place_filters(
+    draft: PlanDraft,
+    understanding: UnderstandOutput,
+    bindings: dict[str, PlaceBinding],
+) -> PlanDraft:
+    """Make live State/District resolution authoritative over a missing/wrong draft filter."""
+    if not bindings:
+        return draft
+
+    filters = list(draft.filters)
+    changed = False
+    geographic_tables = {
+        "state",
+        "district",
+        "tblcadb_pci",
+        "tblcadb_personal",
+        "ps",
+    }
+    for interpreted in understanding.filters:
+        concept = interpreted.concept.strip().lower()
+        if not any(term in concept for term in _LOCATION_CONCEPT_TERMS):
+            continue
+
+        source_values = list(interpreted.values)
+        if not source_values:
+            source_values = [
+                value
+                for value in (interpreted.value, interpreted.value_to)
+                if value
+            ]
+        grouped: dict[tuple[str, str], list[str]] = {}
+        raw_values_by_dimension: dict[tuple[str, str], set[str]] = {}
+        for value in source_values:
+            binding = bindings.get(value.strip().casefold())
+            if binding is None:
+                continue
+            table, column = (
+                _STATE_LABEL if binding.level == "state" else _DISTRICT_LABEL
+            )
+            key = (table, column)
+            grouped.setdefault(key, []).append(binding.name)
+            raw_values_by_dimension.setdefault(key, set()).add(
+                value.strip().casefold()
+            )
+
+        for (table, column), values in grouped.items():
+            canonical_values = list(dict.fromkeys(values))
+            operator = "in" if len(canonical_values) > 1 else "equals"
+            expected = PlanFilter(
+                table=table,
+                column=column,
+                operator=operator,
+                value=canonical_values[0] if operator == "equals" else None,
+                values=canonical_values if operator == "in" else [],
+            )
+            matching = next(
+                (
+                    item
+                    for item in filters
+                    if item.table.lower() == table.lower()
+                    and item.column.lower() == column.lower()
+                    and {
+                        value.strip().casefold()
+                        for value in (
+                            item.value,
+                            item.value_to,
+                            *item.values,
+                        )
+                        if value
+                    }
+                    == {value.casefold() for value in canonical_values}
+                ),
+                None,
+            )
+            if matching is not None and matching.operator == expected.operator:
+                continue
+
+            raw_keys = raw_values_by_dimension[(table, column)]
+            filters = [
+                item
+                for item in filters
+                if not (
+                    item.table.lower() in geographic_tables
+                    and raw_keys
+                    & {
+                        value.strip().casefold()
+                        for value in (item.value, item.value_to, *item.values)
+                        if value
+                    }
+                )
+            ]
+            filters.append(expected)
+            changed = True
+
+    return draft.model_copy(update={"filters": filters}) if changed else draft
+
+
 def _normalise_dimensions(
     draft: PlanDraft,
     understanding: UnderstandOutput,
@@ -588,6 +685,9 @@ def _normalise_dimensions(
 ) -> PlanDraft:
     draft = _normalise_fir_date_filters(draft, understanding)
     draft = _normalise_dimension_filters(draft, understanding, place_bindings)
+    draft = _ensure_resolved_place_filters(
+        draft, understanding, place_bindings or {}
+    )
     return _normalise_group_by(draft, understanding)
 
 
@@ -701,7 +801,7 @@ def _normalise_result_grain(
                 distinct_on.append(key)
             aggregation = PlanAggregation(function="count", column=key)
 
-    elif understanding.result_granularity == "fir" and "tblcadb_pci" in names:
+    elif understanding.result_granularity in {"fir", "person_fir"} and "tblcadb_pci" in names:
         keys = [
             PlanColumn(table="tblCADB_PCI", column="PID"),
             PlanColumn(table="tblCADB_PCI", column="SNo"),
@@ -716,6 +816,31 @@ def _normalise_result_grain(
     return draft.model_copy(
         update={"aggregation": aggregation, "distinct_on": distinct_on}
     )
+
+
+def _normalise_aggregate_columns(draft: PlanDraft) -> PlanDraft:
+    """Keep only output columns that are grouped or aggregated."""
+    if draft.aggregation is None or not draft.columns:
+        return draft
+    allowed = {_column_key(column) for column in draft.group_by}
+    if draft.aggregation.column is not None:
+        allowed.add(_column_key(draft.aggregation.column))
+    columns = [
+        column for column in draft.columns if _column_key(column) in allowed
+    ]
+    if len(columns) == len(draft.columns):
+        return draft
+    removed = [
+        f"{column.table}.{column.column}"
+        for column in draft.columns
+        if _column_key(column) not in allowed
+    ]
+    logger.warning(
+        "Dropping aggregate projection columns that are neither grouped nor "
+        "aggregated: %s",
+        ", ".join(removed),
+    )
+    return draft.model_copy(update={"columns": columns})
 
 
 def _column_key(column: PlanColumn) -> tuple[str, str]:
@@ -746,6 +871,13 @@ def _required_semantic_tables(
         or understanding.intent == "retrieve"
     ):
         add("tblCADB_PCI")
+    if (
+        understanding.person_role == "accused"
+        and understanding.result_granularity == "unique_person"
+    ):
+        # Personal is the schema's accused/criminal person master. PCI supplies
+        # case facts; its StatusAccusedCode is a case status, not a role flag.
+        add("tblCADB_Personal")
     if understanding.intent == "retrieve" and case_question and person_question:
         add("tblCADB_Personal", "tblCADB_PCI")
 
@@ -827,11 +959,8 @@ def _selected_plan_tables(
         add(name)
     for name in required_tables:
         add(name)
-    # Retrieval adds a bridge only when the selection cannot be joined without
-    # it. Dropping it here would make the spanning tree fail later.
-    for table in retrieval.tables:
-        if table.is_bridge:
-            add(table.name)
+    # Do not carry every retrieval bridge into the plan. Only the bridges
+    # needed to connect the tables this draft actually uses are added later.
     for column in draft.columns + draft.group_by + draft.distinct_on:
         add(column.table)
     for item in draft.filters:
@@ -845,6 +974,47 @@ def _selected_plan_tables(
     if draft.aggregation and draft.aggregation.column:
         add(draft.aggregation.column.table)
     return names
+
+
+def _plan_join_context(
+    retrieval: RetrievalResult, table_names: list[str]
+) -> tuple[RetrievalResult, list[str]]:
+    """Complete only the bridges needed by this plan's selected tables."""
+    selected = {name.lower() for name in table_names}
+    subset = retrieval.model_copy(
+        update={
+            "tables": [
+                table for table in retrieval.tables
+                if table.name.lower() in selected
+            ]
+        }
+    )
+    completed = complete_bridges(subset)
+    return completed, [table.name for table in completed.tables]
+
+
+def _order_person_result_tables(
+    table_names: list[str], understanding: UnderstandOutput
+) -> list[str]:
+    """Start accused/FIR queries from the case row, preserving optional gender."""
+    if (
+        understanding.person_role != "accused"
+        or understanding.result_granularity != "unique_person"
+    ):
+        return table_names
+    anchor = next(
+        (
+            name for name in table_names
+            if name.lower() == "tblcadb_pci"
+        ),
+        None,
+    ) or next(
+        (name for name in table_names if name.lower() == "tblcadb_personal"),
+        None,
+    )
+    if anchor is None:
+        return table_names
+    return [anchor, *(name for name in table_names if name.lower() != anchor.lower())]
 
 
 def _needed_lookup_tables(draft: PlanDraft) -> list[str]:
@@ -887,7 +1057,10 @@ def _move_code_name_filters_to_labels(draft: PlanDraft) -> PlanDraft:
 
 
 def _spanning_joins(
-    retrieval: RetrievalResult, table_names: list[str]
+    retrieval: RetrievalResult,
+    table_names: list[str],
+    *,
+    preserve_gender_rows: bool = False,
 ) -> list[PlanJoin]:
     """Pick a relationship-prioritized spanning tree for the selected tables.
 
@@ -993,6 +1166,13 @@ def _spanning_joins(
         if left_root == right_root:
             continue
         parent[right_root] = left_root
+        if preserve_gender_rows and {
+            left.lower(), right.lower()
+        } in (
+            {"tblcadb_personal", "tblcadb_physical"},
+            {"tblcadb_physical", "gender"},
+        ):
+            join = join.model_copy(update={"join_type": "left"})
         chosen.append(join)
 
     groups: dict[str, list[str]] = {}
@@ -1083,15 +1263,25 @@ def plan(
     draft = _normalise_plan_shape(_call(messages, model), understanding)
     draft = _normalise_dimensions(draft, understanding, place_bindings)
     draft = _normalise_result_grain(draft, understanding, available_table_names)
+    draft = _normalise_aggregate_columns(draft)
     retrieval = _augment_dimension_tables(retrieval, draft)
     table_names = _selected_plan_tables(draft, retrieval, required_dimension_tables)
+    table_names = _order_person_result_tables(table_names, understanding)
+    join_retrieval, table_names = _plan_join_context(retrieval, table_names)
+    preserve_gender_rows = any(
+        column.table.lower() == "gender" for column in draft.group_by
+    )
 
     try:
-        joins = _spanning_joins(retrieval, table_names)
+        joins = _spanning_joins(
+            join_retrieval,
+            table_names,
+            preserve_gender_rows=preserve_gender_rows,
+        )
         plan_result = _assemble(
             original_question, understanding, draft, table_names, joins
         )
-        validate_plan(plan_result, retrieval, understanding=understanding)
+        validate_plan(plan_result, join_retrieval, understanding=understanding)
         return plan_result
     except PlanValidationError as exc:
         if not allow_repair:
@@ -1126,30 +1316,25 @@ def plan(
     repaired = _normalise_dimensions(repaired, understanding, place_bindings)
     available_table_names = [table.name for table in retrieval.tables]
     repaired = _normalise_result_grain(repaired, understanding, available_table_names)
+    repaired = _normalise_aggregate_columns(repaired)
     retrieval = _augment_dimension_tables(retrieval, repaired)
     table_names = _selected_plan_tables(repaired, retrieval, required_dimension_tables)
+    table_names = _order_person_result_tables(table_names, understanding)
+    join_retrieval, table_names = _plan_join_context(retrieval, table_names)
+    preserve_gender_rows = any(
+        column.table.lower() == "gender" for column in repaired.group_by
+    )
     try:
-        joins = _spanning_joins(retrieval, table_names)
-    except PlanValidationError as exc:
-        # The repair is the last attempt, so a set that still cannot be joined
-        # gets one deterministic completion through the relationship graph
-        # before the failure is reported.
-        completed = complete_bridges(retrieval)
-        if len(completed.tables) == len(retrieval.tables):
-            raise PlanValidationError(f"plan repair failed: {exc}") from exc
-        retrieval = completed
-        table_names = _selected_plan_tables(
-            repaired, retrieval, required_dimension_tables
+        joins = _spanning_joins(
+            join_retrieval,
+            table_names,
+            preserve_gender_rows=preserve_gender_rows,
         )
-        try:
-            joins = _spanning_joins(retrieval, table_names)
-        except PlanValidationError as retry_exc:
-            raise PlanValidationError(
-                f"plan repair failed: {retry_exc}"
-            ) from retry_exc
+    except PlanValidationError as exc:
+        raise PlanValidationError(f"plan repair failed: {exc}") from exc
     repaired = _move_code_name_filters_to_labels(repaired)
     plan_result = _assemble(
         original_question, understanding, repaired, table_names, joins
     )
-    validate_plan(plan_result, retrieval, understanding=understanding)
+    validate_plan(plan_result, join_retrieval, understanding=understanding)
     return plan_result

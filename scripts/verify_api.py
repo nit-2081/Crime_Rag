@@ -31,7 +31,8 @@ import time
 import uuid
 from functools import partial
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -60,8 +61,20 @@ from app.schemas.sql_models import (  # noqa: E402
     ResultSet,
     SQLExecutionError,
 )
+from frontend import app as frontend_app  # noqa: E402
 
 client = TestClient(app)
+
+
+class _FakeSessionState(dict):
+    def __getattr__(self, name):
+        try:
+            return self[name]
+        except KeyError as exc:
+            raise AttributeError(name) from exc
+
+    def __setattr__(self, name, value):
+        self[name] = value
 
 
 # ---- helpers --------------------------------------------------------------
@@ -70,6 +83,24 @@ client = TestClient(app)
 def _store() -> SqliteConversationStore:
     path = Path(tempfile.gettempdir()) / f"verify_api_{uuid.uuid4().hex}.db"
     return SqliteConversationStore(path)
+
+
+def check_fresh_conversations_skip_history_lookup() -> None:
+    session_state = _FakeSessionState()
+    streamlit_stub = SimpleNamespace(session_state=session_state)
+    client_stub = Mock()
+    with patch.object(frontend_app, "st", streamlit_stub):
+        frontend_app._init_state()
+        first_id = session_state.conversation_id
+        frontend_app._load_history(client_stub)
+        client_stub.history.assert_not_called()
+
+        frontend_app._new_conversation()
+        second_id = session_state.conversation_id
+        assert second_id != first_id
+        assert session_state.history_loaded_for == second_id
+        frontend_app._load_history(client_stub)
+        client_stub.history.assert_not_called()
 
 
 def _ok_state(conversation_id="conv-ok"):
@@ -593,6 +624,7 @@ CHECKS = [
     ("chat rejects empty message (422)", check_chat_empty_message_422),
     ("configured model selection", check_configured_model_selection),
     ("history and 404", check_history_and_404),
+    ("fresh conversations skip history lookup", check_fresh_conversations_skip_history_lookup),
     ("stream stages in order then final", check_stream_happy_order_and_final),
     ("stream out_of_scope", check_stream_out_of_scope),
     ("stream SQL error sanitized", check_stream_sql_error_sanitized),

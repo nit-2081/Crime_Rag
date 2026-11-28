@@ -23,17 +23,27 @@ Rules:
    joined directly to a numeric code. Use STRING_SPLIT(column, '$') and compare
    each split token as text to the numeric code converted to nvarchar.
 6. Implement the plan's aggregation, grouping, distinctness, ordering, and output
-   structure. Do not invent extra predicates.
+    structure. Select and group by every planned group_by column. Do not invent
+    extra predicates.
 7. Treat the verified JOIN PAIRS as authoritative. Use every pair exactly; do
    not invent joins from similar column names. Index metadata is for performance,
    never evidence of a relationship.
+7a. Respect each planned join_type exactly. For a left join, preserve rows from
+    the already-joined side so missing optional dimensions are not discarded.
+7b. For an accused count grouped by gender, start FROM the filtered PCI case set
+    (or its case-level classification child when filtering crime type), join
+    tblCADB_Personal, then LEFT JOIN tblCADB_Physical and LEFT JOIN Gender. Do not
+    start from either optional gender table.
+7c. Give every selected expression a unique output alias. A gender label and its
+    count must not share an alias.
 8. Do not join a PCI child table
    to tblCADB_PCI on PID alone when the plan supplies (PID, PCI_SNo) pairs.
 9. Respect location_type: FIR location comes from FIR fields; person address and
    crime-occurrence location fields are not substitutes.
-10. For result_granularity=unique_person, count distinct PID. For result_granularity=fir,
-   count distinct (PID,SNo) case keys, using a DISTINCT subquery if needed. Do not
-   use COUNT(*) across one-to-many child joins for either grain.
+10. For result_granularity=unique_person, count distinct PID. For result_granularity=fir
+    or person_fir, count distinct (PID,SNo) case/person-case keys, using a DISTINCT
+    subquery if needed. Do not use COUNT(*) across one-to-many child joins for either
+    grain.
 11. Respect date_type: FIR registration date/year uses FIR_Date/FIR_Year; arrest
     dates use ArrestDate. Do not substitute dossier/person dates. This schema
     has no verified crime-occurrence date column for PCI records.

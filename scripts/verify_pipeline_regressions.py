@@ -24,6 +24,7 @@ from app.knowledge.knowledge_retriever import (  # noqa: E402
 from app.llm.base import LLMResponse  # noqa: E402
 from app.llm.provider_manager import ProviderManager  # noqa: E402
 from app.prompts.retrieval_prompt import SYSTEM_PROMPT  # noqa: E402
+from app.sql import pipeline as sql_pipeline  # noqa: E402
 from app.schemas.query_models import (  # noqa: E402
     JoinPair,
     PlanAggregation,
@@ -40,7 +41,12 @@ from app.schemas.query_models import (  # noqa: E402
 )
 from app.database.sql_validator import validate_sql  # noqa: E402
 from app.planning.plan_validator import validate_plan  # noqa: E402
-from app.schemas.sql_models import SQLStatement, SQLValidationError  # noqa: E402
+from app.schemas.sql_models import (  # noqa: E402
+    QueryResult,
+    ResultSet,
+    SQLStatement,
+    SQLValidationError,
+)
 from app.schemas.agent_models import PlanDraft  # noqa: E402
 from app.sql.builder import build_sql  # noqa: E402
 
@@ -152,6 +158,20 @@ def check_planner_moves_name_filter_to_lookup_label() -> None:
 
 
 def check_grouped_gender_uses_gender_lookup() -> None:
+    single = _normalize_grouped_count(
+        UnderstandOutput(
+            query_type="new_question",
+            resolved_query="how many female accused",
+            intent="count",
+        ),
+        "How many female accused?",
+    )
+    assert single.person_role == "accused"
+    assert any(
+        item.concept == "gender" and item.value == "Female"
+        for item in single.filters
+    )
+
     understanding = _normalize_grouped_count(
         UnderstandOutput(
             query_type="new_question",
@@ -274,6 +294,23 @@ def check_schema_index_metadata_is_available() -> None:
         index["columns"] == ["PID", "PCI_SNo", "SNo"]
         for index in child_indexes
     )
+    physical_to_person = next(
+        rel for rel in catalog.relationships
+        if rel.from_table == "tblCADB_Physical"
+        and rel.from_column == "PID"
+        and rel.to_table == "tblCADB_Personal"
+        and rel.to_column == "PID"
+    )
+    assert physical_to_person.source == "analyst"
+    assert physical_to_person.confidence == 1.0
+    physical_to_gender = next(
+        rel for rel in catalog.relationships
+        if rel.from_table == "tblCADB_Physical"
+        and rel.from_column == "GenderCode"
+        and rel.to_table == "Gender"
+        and rel.to_column == "GenderCode"
+    )
+    assert physical_to_gender.source == "analyst"
 
 
 def check_case_child_relationships_are_composite() -> None:
@@ -444,6 +481,7 @@ def check_fir_crime_classification_uses_case_link() -> None:
     retrieval = augment_with_tables(
         base, ["tblCADB_PCI_MajorMinorHead", "CrimeMajor"]
     )
+    retrieval = augment_with_tables(retrieval, ["tblCADB_Personal"])
     understanding = UnderstandOutput(
         query_type="new_question",
         resolved_query="count people in rape cases",
@@ -457,7 +495,12 @@ def check_fir_crime_classification_uses_case_link() -> None:
         original_question=understanding.resolved_query,
         resolved_query=understanding.resolved_query,
         intent="count",
-        tables=["tblCADB_PCI", "tblCADB_PCI_MajorMinorHead", "CrimeMajor"],
+        tables=[
+            "tblCADB_PCI",
+            "tblCADB_Personal",
+            "tblCADB_PCI_MajorMinorHead",
+            "CrimeMajor",
+        ],
         joins=[
             PlanJoin(
                 from_table="tblCADB_PCI_MajorMinorHead",
@@ -472,12 +515,17 @@ def check_fir_crime_classification_uses_case_link() -> None:
                 to_table="CrimeMajor",
                 pairs=[JoinPair(from_column="MajorCode", to_column="MajorCode")],
             ),
+            PlanJoin(
+                from_table="tblCADB_PCI",
+                to_table="tblCADB_Personal",
+                pairs=[JoinPair(from_column="PID", to_column="PID")],
+            ),
         ],
         filters=[PlanFilter(table="CrimeMajor", column="MajorDetail", operator="equals", value="Rape")],
         aggregation=PlanAggregation(
-            function="count", column=PlanColumn(table="tblCADB_PCI", column="PID")
+            function="count", column=PlanColumn(table="tblCADB_Personal", column="PID")
         ),
-        distinct_on=[PlanColumn(table="tblCADB_PCI", column="PID")],
+        distinct_on=[PlanColumn(table="tblCADB_Personal", column="PID")],
         location_type="fir_registration_location",
         person_role="accused",
         result_granularity="unique_person",
@@ -493,6 +541,7 @@ def check_fir_crime_classification_uses_case_link() -> None:
                     pairs=[JoinPair(from_column="PID", to_column="PID")],
                 ),
                 correct.joins[1],
+                correct.joins[2],
             ]
         }
     )
@@ -529,14 +578,44 @@ def check_planner_table_augmentation_adds_personal_bridge() -> None:
 
     draft = PlanDraft(tables=failing_tables)
     selected = query_planner._selected_plan_tables(draft, expanded, [])
+    join_context, selected = query_planner._plan_join_context(expanded, selected)
     assert "tblCADB_Personal" in selected, selected
-    joins = query_planner._spanning_joins(expanded, selected)
+    joins = query_planner._spanning_joins(join_context, selected)
     joined_pairs = {
         frozenset((join.from_table.lower(), join.to_table.lower()))
         for join in joins
     }
     assert frozenset(("tblcadb_pci", "tblcadb_personal")) in joined_pairs
     assert frozenset(("tblcadb_physical", "tblcadb_personal")) in joined_pairs
+
+
+def check_modus_operandi_is_not_an_automatic_case_bridge() -> None:
+    selected = ["tblCADB_PCI", "tblCADB_Personal", "CrimeMajor"]
+    retrieval = RetrievalResult(
+        original_question="count robbery cases for people",
+        tables=[RetrievedTable(name=name) for name in selected],
+    )
+    expanded = augment_with_tables(retrieval, [])
+    bridges = {
+        table.name for table in expanded.tables if table.is_bridge
+    }
+    assert "tblCADB_PCI_MajorMinorHead" in bridges, bridges
+    assert "tblCADB_ModusOperandi" not in bridges, bridges
+
+    # If the question explicitly selects ModusOperandi, keep it as a selected
+    # table rather than treating it as a forbidden bridge candidate.
+    explicit = RetrievalResult(
+        original_question="modus operandi crime types",
+        tables=[
+            *(RetrievedTable(name=name) for name in selected),
+            RetrievedTable(name="tblCADB_ModusOperandi"),
+        ],
+    )
+    expanded_explicit = augment_with_tables(explicit, [])
+    assert any(
+        table.name == "tblCADB_ModusOperandi" and not table.is_bridge
+        for table in expanded_explicit.tables
+    )
 
 
 def check_enumerated_gender_filter_preserves_grouping() -> None:
@@ -561,6 +640,382 @@ def check_enumerated_gender_filter_preserves_grouping() -> None:
     assert normalized.group_by == draft.group_by, normalized.group_by
 
 
+def check_male_female_accused_query_semantics() -> None:
+    question = (
+        "How many male and female accused were involved in robbery cases "
+        "registered in Delhi in 2021?"
+    )
+    raw = UnderstandOutput(
+        query_type="new_question",
+        resolved_query=question,
+        intent="count",
+        filters=[
+            RouterFilter(
+                concept="gender",
+                operator="equals",
+                value="male",
+                value_to="female",
+            ),
+            RouterFilter(concept="crime_type", value="robbery"),
+            RouterFilter(concept="district", value="Delhi"),
+            RouterFilter(concept="year", value="2021"),
+        ],
+        location_type="fir_registration_location",
+        date_type="fir_registration_date",
+        result_granularity="unique_person",
+    )
+    understanding = _normalize_grouped_count(raw, question)
+    assert understanding.intent == "aggregate"
+    assert understanding.group_by == ["gender"]
+    assert understanding.person_role == "accused"
+    assert understanding.result_granularity == "unique_person"
+    assert not any(item.concept.lower() == "gender" for item in understanding.filters)
+    place_bindings = query_planner._place_bindings(understanding)
+    place_draft = query_planner._normalise_dimensions(
+        PlanDraft(tables=["State", "District"], filters=[]),
+        understanding,
+        place_bindings,
+    )
+    assert any(
+        item.table == "State"
+        and item.column == "State_Name"
+        and item.value == "Delhi"
+        for item in place_draft.filters
+    ), place_draft.filters
+
+    retrieval = augment_with_tables(
+        RetrievalResult(
+            original_question=question,
+            tables=[RetrievedTable(name="tblCADB_PCI")],
+        ),
+        [
+            "tblCADB_Personal",
+            "tblCADB_Physical",
+            "Gender",
+            "tblCADB_PCI_MajorMinorHead",
+            "CrimeMajor",
+            "State",
+        ],
+    )
+    names = [table.name for table in retrieval.tables]
+    assert "tblCADB_ModusOperandi" not in names
+    joins = query_planner._spanning_joins(
+        retrieval, names, preserve_gender_rows=True
+    )
+    plan = QueryPlan(
+        original_question=question,
+        resolved_query=question,
+        intent="aggregate",
+        tables=names,
+        joins=joins,
+        filters=[
+            PlanFilter(
+                table="CrimeMajor",
+                column="MajorDetail",
+                operator="equals",
+                value="Robbery",
+            ),
+            PlanFilter(
+                table="State",
+                column="State_Name",
+                operator="equals",
+                value="Delhi",
+            ),
+            PlanFilter(
+                table="tblCADB_PCI",
+                column="FIR_Year",
+                operator="equals",
+                value="2021",
+            ),
+        ],
+        group_by=[PlanColumn(table="Gender", column="GenderName")],
+        aggregation=PlanAggregation(
+            function="count",
+            column=PlanColumn(table="tblCADB_Personal", column="PID"),
+        ),
+        distinct_on=[PlanColumn(table="tblCADB_Personal", column="PID")],
+        location_type="fir_registration_location",
+        person_role="accused",
+        date_type="fir_registration_date",
+        result_granularity="unique_person",
+    )
+    validate_plan(plan, retrieval, understanding=understanding)
+    assert not any(
+        item.table == "tblCADB_PCI" and item.column == "StatusAccusedCode"
+        for item in plan.filters
+    )
+    stray_projection = PlanDraft(
+        tables=names,
+        columns=[PlanColumn(table="tblCADB_PCI", column="SNo")],
+        group_by=[PlanColumn(table="Gender", column="GenderName")],
+        aggregation=PlanAggregation(
+            function="count",
+            column=PlanColumn(table="tblCADB_Personal", column="PID"),
+        ),
+    )
+    normalized_projection = query_planner._normalise_aggregate_columns(
+        stray_projection
+    )
+    assert normalized_projection.columns == []
+
+    invalid_projection = plan.model_copy(
+        update={"columns": [PlanColumn(table="tblCADB_PCI", column="SNo")]}
+    )
+    try:
+        validate_plan(invalid_projection, retrieval, understanding=understanding)
+    except PlanValidationError:
+        pass
+    else:
+        raise AssertionError("ungrouped PCI.SNo passed an aggregate plan")
+
+    sql = """
+    SELECT TOP (201) [g].[GenderName] AS [GenderName],
+           COUNT(DISTINCT [person].[PID]) AS [count]
+    FROM [dbo].[tblCADB_PCI] AS [pci]
+    JOIN [dbo].[tblCADB_PCI_MajorMinorHead] AS [mm]
+      ON [mm].[PID] = [pci].[PID] AND [mm].[PCI_SNo] = [pci].[SNo]
+    JOIN [dbo].[tblCADB_Personal] AS [person]
+      ON [person].[PID] = [pci].[PID]
+    LEFT JOIN [dbo].[tblCADB_Physical] AS [physical]
+      ON [physical].[PID] = [person].[PID]
+    LEFT JOIN [dbo].[Gender] AS [g]
+      ON [g].[GenderCode] = [physical].[GenderCode]
+    JOIN [dbo].[State] AS [st]
+      ON [st].[State_Code] = [pci].[FIR_State]
+    JOIN [dbo].[CrimeMajor] AS [cm]
+      ON [cm].[MajorCode] = [mm].[MajorCode]
+    WHERE [cm].[MajorDetail] = ?
+      AND [st].[State_Name] = ?
+      AND [pci].[FIR_Year] = ?
+    GROUP BY [g].[GenderName]
+    """
+    statement = SQLStatement(
+        label="result",
+        sql=sql,
+        params=["Robbery", "Delhi", 2021],
+        row_cap=200,
+    )
+    validate_sql(statement, plan)
+    built = build_sql(plan)[0]
+    assert "COUNT(DISTINCT [tblCADB_Personal].[PID])" in built.sql
+    assert "LEFT JOIN [dbo].[tblCADB_Physical]" in built.sql
+    assert "LEFT JOIN [dbo].[Gender]" in built.sql
+    validate_sql(built, plan)
+
+    bad_count = statement.model_copy(
+        update={
+            "sql": sql.replace(
+                "COUNT(DISTINCT [person].[PID])", "COUNT([person].[PID])"
+            )
+        }
+    )
+    try:
+        validate_sql(bad_count, plan)
+    except SQLValidationError:
+        pass
+    else:
+        raise AssertionError("non-distinct accused count passed semantic SQL validation")
+
+    duplicate_alias = statement.model_copy(
+        update={
+            "sql": sql.replace(
+                "AS [GenderName]", "AS [result]"
+            ).replace("AS [count]", "AS [result]")
+        }
+    )
+    try:
+        validate_sql(duplicate_alias, plan)
+    except SQLValidationError:
+        pass
+    else:
+        raise AssertionError("duplicate SQL result aliases were accepted")
+
+    missing_group_output = statement.model_copy(
+        update={
+            "sql": sql.replace(
+                "SELECT TOP (201) [g].[GenderName] AS [GenderName],",
+                "SELECT TOP (201)",
+            )
+        }
+    )
+    try:
+        validate_sql(missing_group_output, plan)
+    except SQLValidationError:
+        pass
+    else:
+        raise AssertionError("SQL omitted the planned gender output column")
+
+    district_retrieval = augment_with_tables(retrieval, ["District"])
+    district_names = [*names, "District"]
+    wrong_location = plan.model_copy(
+        update={
+            "tables": district_names,
+            "joins": query_planner._spanning_joins(
+                district_retrieval,
+                district_names,
+                preserve_gender_rows=True,
+            ),
+            "filters": [
+                PlanFilter(
+                    table="District",
+                    column="District_Name",
+                    operator="equals",
+                    value="Delhi",
+                )
+                if item.table == "State"
+                else item
+                for item in plan.filters
+            ],
+        }
+    )
+    try:
+        validate_plan(
+            wrong_location, district_retrieval, understanding=understanding
+        )
+    except PlanValidationError:
+        pass
+    else:
+        raise AssertionError("Delhi was accepted as a District filter")
+
+    optional_gender_pairs = {
+        frozenset(("tblcadb_personal", "tblcadb_physical")),
+        frozenset(("tblcadb_physical", "gender")),
+    }
+    bad_gender_joins = plan.model_copy(
+        update={
+            "joins": [
+                join.model_copy(update={"join_type": "inner"})
+                if frozenset((join.from_table.lower(), join.to_table.lower()))
+                in optional_gender_pairs
+                else join
+                for join in plan.joins
+            ]
+        }
+    )
+    try:
+        validate_plan(bad_gender_joins, retrieval, understanding=understanding)
+    except PlanValidationError:
+        pass
+    else:
+        raise AssertionError("inner gender joins silently excluded missing records")
+
+    accused_understanding = understanding.model_copy(
+        update={"intent": "count", "group_by": []}
+    )
+    no_person_master = plan.model_copy(
+        update={
+            "tables": [
+                name for name in plan.tables
+                if name.lower() not in {
+                    "tblcadb_personal",
+                    "tblcadb_physical",
+                    "gender",
+                }
+            ],
+            "joins": [
+                join for join in plan.joins
+                if not (
+                    {"tblcadb_personal", "tblcadb_physical", "gender"}
+                    & {join.from_table.lower(), join.to_table.lower()}
+                )
+            ],
+            "group_by": [],
+            "aggregation": PlanAggregation(
+                function="count",
+                column=PlanColumn(table="tblCADB_PCI", column="PID"),
+            ),
+            "distinct_on": [PlanColumn(table="tblCADB_PCI", column="PID")],
+        }
+    )
+    try:
+        validate_plan(no_person_master, retrieval, understanding=accused_understanding)
+    except PlanValidationError:
+        pass
+    else:
+        raise AssertionError("accused count without Personal master was accepted")
+
+    involvement_draft = PlanDraft(
+        tables=["tblCADB_PCI"],
+        aggregation=PlanAggregation(function="count"),
+    )
+    involvement_understanding = UnderstandOutput(
+        query_type="new_question",
+        resolved_query="count person-FIR involvements",
+        intent="count",
+        result_granularity="person_fir",
+    )
+    involvement = query_planner._normalise_result_grain(
+        involvement_draft, involvement_understanding, ["tblCADB_PCI"]
+    )
+    assert {
+        (item.table, item.column) for item in involvement.distinct_on
+    } == {("tblCADB_PCI", "PID"), ("tblCADB_PCI", "SNo")}
+
+
+def check_zero_result_diagnostics_isolate_a_filter_safely() -> None:
+    plan = QueryPlan(
+        original_question="find the person",
+        resolved_query="find the person",
+        intent="count",
+        tables=["tblCADB_Personal"],
+        filters=[
+            PlanFilter(
+                table="tblCADB_Personal",
+                column="FullName",
+                operator="equals",
+                value="Example Name",
+            )
+        ],
+        aggregation=PlanAggregation(function="count"),
+    )
+    simulated_probe = QueryResult(
+        result_sets=[
+            ResultSet(
+                label="result",
+                columns=[],
+                rows=[{"PID": 1}],
+                row_count=1,
+            )
+        ]
+    )
+    with patch.object(
+        sql_pipeline, "execute_statements", return_value=simulated_probe
+    ):
+        diagnostics = sql_pipeline._diagnose_empty_result(plan, get_catalog())
+    assert len(diagnostics) == 1, diagnostics
+    assert "tblCADB_Personal.FullName" in diagnostics[0]
+    assert "Rows appear when filter" in diagnostics[0]
+
+    join_plan = QueryPlan(
+        original_question="diagnostic",
+        resolved_query="diagnostic",
+        intent="count",
+        tables=["tblCADB_Physical", "tblCADB_Personal"],
+        joins=[
+            PlanJoin(
+                from_table="tblCADB_Physical",
+                to_table="tblCADB_Personal",
+                pairs=[JoinPair(from_column="PID", to_column="PID")],
+            )
+        ],
+    )
+    unmatched = QueryResult(
+        result_sets=[
+            ResultSet(
+                label="diagnostic",
+                columns=[],
+                rows=[{"unmatched": 3}],
+                row_count=1,
+            )
+        ]
+    )
+    with patch.object(sql_pipeline, "execute_statements", return_value=unmatched):
+        join_diagnostics = sql_pipeline._diagnose_join_coverage(
+            join_plan, get_catalog()
+        )
+    assert join_diagnostics and "3 source rows" in join_diagnostics[0]
+
+
 CHECKS = [
     ("retrieval rejects bare array then validates object", check_retrieval_object_contract),
     ("multi-valued code join splits and compares as text", check_multivalue_join_splits_before_lookup),
@@ -577,7 +1032,10 @@ CHECKS = [
     ("FIR district cannot use present-address join", check_fir_district_cannot_use_present_address_join),
     ("FIR crime category uses case-level join", check_fir_crime_classification_uses_case_link),
     ("planner augmentation adds Personal PID bridge", check_planner_table_augmentation_adds_personal_bridge),
+    ("ModusOperandi is not an automatic bridge", check_modus_operandi_is_not_an_automatic_case_bridge),
     ("enumerated gender filter preserves grouping", check_enumerated_gender_filter_preserves_grouping),
+    ("male/female accused question passes semantic checks", check_male_female_accused_query_semantics),
+    ("zero-result diagnostic safely isolates filters", check_zero_result_diagnostics_isolate_a_filter_safely),
 ]
 
 

@@ -58,6 +58,7 @@ from app.schemas.sql_models import (  # noqa: E402
     ResultColumn,
     ResultSet,
     SQLExecutionError,
+    SQLGenerationError,
 )
 
 
@@ -188,6 +189,40 @@ def check_happy_path() -> None:
     assert "params" not in payload["result"], "params leaked into storage"
 
 
+def check_failed_turn_does_not_poison_next_question() -> None:
+    store = _store()
+    graph = _graph()
+    failing = _happy_patchers(store)
+    _override(
+        failing,
+        "execute_plan",
+        patch.object(
+            nodes,
+            "execute_plan",
+            side_effect=SQLGenerationError(
+                "generated SQL did not use exactly the supplied filter parameter tokens"
+            ),
+        ),
+    )
+    first = _run(
+        failing, graph, "question with a bad SQL draft", "conv-recover"
+    )
+    assert first["status"] == "error", first
+    assert first["error"]["code"] == "sql_generation_failed", first
+
+    second = _run(
+        _happy_patchers(store), graph, "a new valid question", "conv-recover"
+    )
+    assert second["status"] == "ok", second
+    assert second["answer"] == "There are 5 accused.", second
+    assert second.get("error") is None, second
+    messages = store.recent_messages("conv-recover", 10)
+    assert [message["content"] for message in messages] == [
+        "a new valid question",
+        "There are 5 accused.",
+    ]
+
+
 def check_plan_node_propagates_added_dimension_tables() -> None:
     retrieval = RetrievalResult.model_validate(_retrieval().model_dump(mode="json"))
     plan = _plan().model_copy(
@@ -237,7 +272,7 @@ def check_out_of_scope() -> None:
     # The out-of-scope reply is now a conversational LLM answer, not a fixed
     # constant. The check stubs it to keep this deterministic.
     assert state["answer"] == reply, state
-    assert "plan" not in state and "result" not in state
+    assert state.get("plan") is None and state.get("result") is None
     messages = store.recent_messages("conv-oos", 10)
     assert [m["role"] for m in messages] == ["user", "assistant"], messages
     assert messages[1]["content"] == reply
@@ -401,6 +436,7 @@ def check_checkpoint_isolation() -> None:
 
 CHECKS = [
     ("happy path", check_happy_path),
+    ("failed turn does not poison the next question", check_failed_turn_does_not_poison_next_question),
     ("plan node propagates added dimension tables", check_plan_node_propagates_added_dimension_tables),
     ("out of scope", check_out_of_scope),
     ("clarification and follow-up", check_clarification_and_follow_up),

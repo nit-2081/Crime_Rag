@@ -75,10 +75,15 @@ would produce different counts, ask a short clarification.
 The current tblCADB_Personal master is described as a criminal/accused person
 record; it is not a verified registry of every victim, complainant, and witness.
 15. Set result_granularity to unique_person for a count of people, fir for a
-count of FIR/cases, person_fir for person-to-FIR involvements, and record for
-other row counts. A person count is distinct PID; a case count is distinct
-(PID,SNo).
-16. Identify date_type: fir_registration_date for FIRs registered/filed, arrest_date
+   count of FIR/cases, person_fir for person-to-FIR involvements, and record for
+   other row counts. A person count is distinct PID; a case count is distinct
+   (PID,SNo).
+16. When a count asks for multiple named gender groups (for example "male and
+    female accused"), use intent aggregate and group_by ["gender"]. Do not encode
+    the two gender labels as a range or as an equals filter. An explicit request
+    for accused means person_role accused; count unique people unless the user
+    asks for person-case involvements.
+17. Identify date_type: fir_registration_date for FIRs registered/filed, arrest_date
 for arrests, and crime_occurrence_date only when the user asks when the crime
 occurred. A year with no date meaning in context is ambiguous; ask whether it
 means FIR registration or crime occurrence. This schema has no verified

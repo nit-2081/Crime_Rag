@@ -136,6 +136,19 @@ def load_context_node(state: AgentState) -> NodeResult:
         "user_query": user_query,
         "history": store.recent_messages(conversation_id, HISTORY_LIMIT),
         "pending_clarification": store.pending_clarification(conversation_id),
+        # LangGraph checkpoints retain the previous turn's state for this
+        # conversation thread. Clear per-turn outputs before routing so a
+        # previous error (or answer/plan) cannot leak into this invocation.
+        "query_type": None,
+        "resolved_query": None,
+        "understanding": None,
+        "retrieval": None,
+        "plan": None,
+        "generated_sql": None,
+        "result": None,
+        "answer": None,
+        "status": None,
+        "error": None,
     }
 
 
