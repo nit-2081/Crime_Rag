@@ -11,6 +11,9 @@ tables:
     is_core: true
     is_lookup: false
     row_count: 13362
+    indexes:
+      - {name: pk_person, columns: [PID], unique: true, primary_key: true}
+      - {name: person_pid_isbc, columns: [PID, IsBC], unique: false}
     columns:
       PID:
         description: Person identifier. Primary key of the person record; referenced as a foreign key
@@ -1363,7 +1366,7 @@ tables:
         example: '22'
         null_pct: 0.0
       CrimeMajorCodes:
-        description: Major crime category code(s). Multi-valued, '$'-separated. Joins to CrimeMajor.MajorCode.
+        description: Person-level modus-operandi crime category code(s), not classification for a specific FIR. Multi-valued, '$'-separated. Joins to CrimeMajor.MajorCode.
         type: nvarchar(100)
         example: 30$54
         null_pct: 11.65
@@ -1568,6 +1571,10 @@ tables:
     is_core: true
     is_lookup: false
     row_count: 58590
+    indexes:
+      - {name: pk_pci, columns: [PID, SNo], unique: true, primary_key: true}
+      - {name: pci_pid, columns: [PID], unique: false}
+      - {name: pci_pid_sno, columns: [PID, SNo], unique: false}
     columns:
       PID:
         description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
@@ -1657,14 +1664,14 @@ tables:
         example: '16:45:00'
         null_pct: 98.81
       OccurrenceMajorCode:
-        description: Major occurrence/offence category. Joins to OccurrenceMajor.MajorCode.
+        description: Major occurrence-location type code (venue category), not the crime/offence classification. Joins to OccurrenceMajor.MajorCode.
         type: smallint
         example: '13'
         null_pct: 73.52
         master_table: OccurrenceMajor
         master_column: MajorCode
       OccurrenceMinorCode:
-        description: Minor occurrence/offence category. Joins to OccurrenceMinor.MinorCode.
+        description: Minor occurrence-location type code, not the crime/offence classification. Joins to OccurrenceMinor.MinorCode.
         type: smallint
         example: '265'
         null_pct: 84.25
@@ -1759,6 +1766,9 @@ tables:
     is_core: true
     is_lookup: false
     row_count: 65855
+    indexes:
+      - {name: pk_pci_actsection, columns: [PID, PCI_SNo, SNo], unique: true, primary_key: true}
+      - {name: actsection_pci_section, columns: [PID, PCI_SNo, SectionID], unique: false}
     columns:
       PID:
         description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
@@ -1767,7 +1777,7 @@ tables:
         example: '1'
         null_pct: 0.0
       PCI_SNo:
-        description: Serial number of the related PCI (prior case) record.
+        description: Related tblCADB_PCI.SNo; join to the case using both PID and PCI_SNo = PCI.SNo.
         type: smallint
         example: '1'
         null_pct: 0.0
@@ -1804,6 +1814,9 @@ tables:
     is_core: true
     is_lookup: false
     row_count: 27913
+    indexes:
+      - {name: pk_pci_major_minor_head, columns: [PID, PCI_SNo, SNo], unique: true, primary_key: true}
+      - {name: pci_major_minor_pid, columns: [PID], unique: false}
     columns:
       PID:
         description: Person identifier. Foreign key to tblCADB_Personal.PID; identifies the person this
@@ -1812,7 +1825,7 @@ tables:
         example: '1'
         null_pct: 0.0
       PCI_SNo:
-        description: Serial number of the related PCI (prior case) record.
+        description: Related tblCADB_PCI.SNo; join to the case using both PID and PCI_SNo = PCI.SNo.
         type: smallint
         example: '1'
         null_pct: 0.0
@@ -2508,6 +2521,8 @@ tables:
     is_core: false
     is_lookup: true
     row_count: 136
+    indexes:
+      - {name: pk_crimemajor, columns: [MajorCode], unique: true, primary_key: true}
     columns:
       MajorCode:
         description: Primary-key code value joined from core tables.
@@ -2615,6 +2630,8 @@ tables:
     is_core: false
     is_lookup: true
     row_count: 1032
+    indexes:
+      - {name: pk_district, columns: [State_Code, District_Code], unique: true, primary_key: true}
     columns:
       State_Code:
         description: Primary-key code value joined from core tables.
@@ -2836,8 +2853,7 @@ tables:
         description: Human-readable label for the code.
         type: nvarchar(30)
   OccurrenceMajor:
-    description: Lookup/master table. Major occurrence/offence categories. Resolves codes used by core
-      tables to their human-readable names.
+    description: Lookup/master table. Major occurrence-location types such as Aerodrome, Road, and Residential Premises. This is not a crime/offence classification.
     aliases: []
     is_core: false
     is_lookup: true
@@ -2850,7 +2866,7 @@ tables:
         description: Human-readable label for the code.
         type: nvarchar(30)
   OccurrenceMinor:
-    description: Lookup/master table. Minor occurrence/offence categories, keyed by major + minor code.
+    description: Lookup/master table. Minor occurrence-location categories, keyed by major + minor code.
       Resolves codes used by core tables to their human-readable names.
     aliases: []
     is_core: false
@@ -3046,6 +3062,8 @@ tables:
     is_core: false
     is_lookup: true
     row_count: 38
+    indexes:
+      - {name: pk_state, columns: [State_Code], unique: true, primary_key: true}
     columns:
       State_Code:
         description: Primary-key code value joined from core tables.
@@ -3112,3 +3130,113 @@ tables:
       UtteranceDetail:
         description: Human-readable label for the code.
         type: nvarchar(100)
+
+verified_composite_relationships:
+  - from_table: tblCADB_PCI_ActSection
+    to_table: tblCADB_PCI
+    note: Act/section rows belong to one PCI/FIR through the person and PCI serial number.
+    pairs:
+      - {from_column: PID, to_column: PID}
+      - {from_column: PCI_SNo, to_column: SNo}
+  - from_table: tblCADB_PCI_MajorMinorHead
+    to_table: tblCADB_PCI
+    note: Crime classification rows belong to one PCI/FIR through the person and PCI serial number.
+    pairs:
+      - {from_column: PID, to_column: PID}
+      - {from_column: PCI_SNo, to_column: SNo}
+  - from_table: tblCADB_PCI_CourtDocument
+    to_table: tblCADB_PCI
+    note: Court documents belong to one PCI/FIR through the person and PCI serial number.
+    pairs:
+      - {from_column: PID, to_column: PID}
+      - {from_column: PCI_SNo, to_column: SNo}
+  - from_table: tblCADB_PCI
+    to_table: District
+    note: FIR district is scoped by FIR state; both columns form the District key.
+    pairs:
+      - {from_column: FIR_State, to_column: State_Code}
+      - {from_column: FIR_District, to_column: District_Code}
+  - from_table: tblCADB_PCI
+    to_table: PS
+    note: FIR police station is scoped by FIR state and district; all three columns form the PS key.
+    pairs:
+      - {from_column: FIR_State, to_column: State_Code}
+      - {from_column: FIR_District, to_column: District_Code}
+      - {from_column: FIR_PS, to_column: PS_Code}
+  - from_table: tblCADB_Personal
+    to_table: District
+    note: Present residential district is scoped by present state.
+    pairs:
+      - {from_column: PresentStateCode, to_column: State_Code}
+      - {from_column: PresentDistrictCode, to_column: District_Code}
+  - from_table: tblCADB_Personal
+    to_table: District
+    note: Permanent residential district is scoped by permanent state.
+    pairs:
+      - {from_column: PermanentStateCode, to_column: State_Code}
+      - {from_column: PermanentDistrictCode, to_column: District_Code}
+  - from_table: tblCADB_Personal
+    to_table: District
+    note: Bad-character district is scoped by bad-character state.
+    pairs:
+      - {from_column: BC_StateCode, to_column: State_Code}
+      - {from_column: BC_DistrictCode, to_column: District_Code}
+  - from_table: tblCADB_Personal
+    to_table: District
+    note: Dossier district is scoped by dossier state.
+    pairs:
+      - {from_column: DossierStateCode, to_column: State_Code}
+      - {from_column: DossierDistrictCode, to_column: District_Code}
+  - from_table: tblCADB_Personal
+    to_table: District
+    note: Taken-by district is scoped by taken-by state.
+    pairs:
+      - {from_column: TakenStateCode, to_column: State_Code}
+      - {from_column: TakenDistrictCode, to_column: District_Code}
+  - from_table: tblCADB_Personal
+    to_table: PS
+    note: Present police station is scoped by present state and district.
+    pairs:
+      - {from_column: PresentStateCode, to_column: State_Code}
+      - {from_column: PresentDistrictCode, to_column: District_Code}
+      - {from_column: PresentPSCode, to_column: PS_Code}
+  - from_table: tblCADB_Personal
+    to_table: PS
+    note: Permanent police station is scoped by permanent state and district.
+    pairs:
+      - {from_column: PermanentStateCode, to_column: State_Code}
+      - {from_column: PermanentDistrictCode, to_column: District_Code}
+      - {from_column: PermanentPSCode, to_column: PS_Code}
+  - from_table: tblCADB_Personal
+    to_table: PS
+    note: Bad-character police station is scoped by bad-character state and district.
+    pairs:
+      - {from_column: BC_StateCode, to_column: State_Code}
+      - {from_column: BC_DistrictCode, to_column: District_Code}
+      - {from_column: BC_PSCode, to_column: PS_Code}
+  - from_table: tblCADB_Personal
+    to_table: PS
+    note: Dossier police station is scoped by dossier state and district.
+    pairs:
+      - {from_column: DossierStateCode, to_column: State_Code}
+      - {from_column: DossierDistrictCode, to_column: District_Code}
+      - {from_column: DossierPSCode, to_column: PS_Code}
+  - from_table: tblCADB_Personal
+    to_table: PS
+    note: Taken-by police station is scoped by taken-by state and district.
+    pairs:
+      - {from_column: TakenStateCode, to_column: State_Code}
+      - {from_column: TakenDistrictCode, to_column: District_Code}
+      - {from_column: TakenPSCode, to_column: PS_Code}
+  - from_table: tblCADB_PCI_MajorMinorHead
+    to_table: CrimeMinor
+    note: Minor crime code is unique within its major crime code.
+    pairs:
+      - {from_column: MajorCode, to_column: MajorCode}
+      - {from_column: MinorCode, to_column: MinorCode}
+  - from_table: tblCADB_PCI_MajorMinorHead
+    to_table: CrimeMethod
+    note: Crime method code is keyed within its major crime code.
+    pairs:
+      - {from_column: MajorCode, to_column: MajorCode}
+      - {from_column: MethodCode, to_column: MethodCode}

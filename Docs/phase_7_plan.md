@@ -26,8 +26,11 @@ Two persistence stores are used deliberately:
   `thread_id = conversation_id`.
 
 The existing Phase 4 planner repair and Phase 6 analyzer repair are already
-bounded to one attempt. The graph does not add a second retry layer. The
-deterministic SQL builder means there is no SQL-correction loop to wire.
+bounded to one attempt. The graph does not add a second retry layer. The runtime
+SQL step now generates T-SQL with the selected LLM, binds values from the
+validated plan, and always runs the deterministic SQL safety validator before
+execution. It rejects invalid output rather than falling back to the reference
+deterministic renderer.
 
 ------------------------------------------------------------------------
 
@@ -277,12 +280,12 @@ scripts; the graph becomes the runtime chat path.
 ### Step status
 
 - [x] Step 1 — plan, dependencies, checkpoint settings and lifecycle
-- [ ] Step 2 — graph state, nodes and workflow
-- [ ] Step 3 — API chat and conversation history
-- [ ] Step 4 — SSE streaming
-- [ ] Step 5 — Streamlit frontend
-- [ ] Step 6 — verification scripts
-- [ ] Step 7 — environment and README updates
+- [x] Step 2 — graph state, nodes and workflow
+- [x] Step 3 — API chat and conversation history
+- [x] Step 4 — SSE streaming
+- [x] Step 5 — Streamlit frontend
+- [x] Step 6 — verification scripts
+- [x] Step 7 — environment and README updates
 - [ ] Step 8 — full verification (deferred until approval)
 
 ------------------------------------------------------------------------

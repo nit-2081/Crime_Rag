@@ -197,6 +197,7 @@ class GeminiProvider(BaseProvider):
         *,
         temperature: float = 0.0,
         max_tokens: int | None = None,
+        think: bool | None = None,  # noqa: ARG002 - honoured only by Ollama
     ) -> LLMResponse:
         return self._generate(
             messages, temperature=temperature, max_tokens=max_tokens, schema=None

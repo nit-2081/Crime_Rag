@@ -12,7 +12,7 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import chat, conversations, health
+from app.api.routes import chat, conversations, health, models
 from app.config.settings import get_settings
 from app.database.connection import check_database_connection
 from app.graph.checkpoints import init_checkpointer, shutdown_checkpointer
@@ -90,8 +90,12 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(health.router, prefix="/api", tags=["health"])
+    # Also expose a bare /health for load-balancer and uptime probes that do
+    # not use the /api prefix. Both paths share the same handler.
+    app.include_router(health.router, tags=["health"])
     app.include_router(chat.router, prefix="/api", tags=["chat"])
     app.include_router(conversations.router, prefix="/api", tags=["conversations"])
+    app.include_router(models.router, prefix="/api", tags=["models"])
 
     return app
 

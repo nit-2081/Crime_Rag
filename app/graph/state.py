@@ -10,9 +10,9 @@ The state deliberately keeps the three representations separate:
 * ``retrieval``     - the validated knowledge retrieval result;
 * ``plan``          - the validated logical query plan.
 
-SQL statements and bound parameters are not kept here. ``result`` is a
-sanitized ``QueryResult`` payload containing only result sets, timing and
-attempt count.
+Generated SQL templates may be checkpointed with ``?`` placeholders, but bound
+parameter values are not kept here. ``result`` is a sanitized ``QueryResult``
+payload containing only result sets, timing and attempt count.
 """
 
 from __future__ import annotations
@@ -58,6 +58,7 @@ class AgentState(TypedDict, total=False):
     # ---- knowledge and planning ----------------------------------------
     retrieval: dict[str, Any]
     plan: dict[str, Any]
+    generated_sql: list[str]
 
     # ---- execution and response ----------------------------------------
     result: dict[str, Any]

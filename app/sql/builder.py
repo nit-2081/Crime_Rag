@@ -1,9 +1,11 @@
-"""Deterministic SQL builder (Phase 5).
+"""Deterministic reference SQL renderer (Phase 5).
 
 Renders a validated ``QueryPlan`` into parameterised T-SQL. No model is
 involved: the plan already fixes tables, joins, filters, grouping and ordering,
-so rendering is mechanical. Every user value becomes a bound ``?`` parameter;
-every identifier is checked against the schema catalog before it is written.
+so rendering is mechanical. This renderer remains for focused verification and
+comparison; the runtime SQL pipeline now uses ``app.agents.sql_generator``.
+Every user value here becomes a bound ``?`` parameter; every identifier is
+checked against the schema catalog before it is written.
 
 ``output_structure="both"`` produces two single-statement queries, one per core
 entity, because T-SQL cannot return two result sets from one statement and the
@@ -149,10 +151,34 @@ def _join_sql(
         pairs = [(pair.from_column, pair.to_column) for pair in join.pairs]
     else:
         pairs = [(pair.to_column, pair.from_column) for pair in join.pairs]
-    conditions = [
-        f"{_col(connected_table, left)} = {_col(new_table, right)}"
-        for left, right in pairs
-    ]
+    conditions = []
+    for left, right in pairs:
+        left_column = plan_tables[connected_table.lower()].get_column(left)
+        right_column = plan_tables[new_table.lower()].get_column(right)
+        if left_column is None or right_column is None:
+            raise SQLGenerationError("join references an unknown column")
+
+        # Some NVARCHAR columns contain '$'-separated codes (e.g. "30$54").
+        # Split the values and compare text-to-text; never ask SQL Server to
+        # convert the entire multi-value field to the lookup's numeric type.
+        if "multi-valued" in left_column.description.lower():
+            conditions.append(
+                "EXISTS (SELECT 1 FROM STRING_SPLIT("
+                f"{_col(connected_table, left)}, '$') AS [split_code] "
+                "WHERE [split_code].[value] = "
+                f"CONVERT(nvarchar(100), {_col(new_table, right)}))"
+            )
+        elif "multi-valued" in right_column.description.lower():
+            conditions.append(
+                "EXISTS (SELECT 1 FROM STRING_SPLIT("
+                f"{_col(new_table, right)}, '$') AS [split_code] "
+                "WHERE [split_code].[value] = "
+                f"CONVERT(nvarchar(100), {_col(connected_table, left)}))"
+            )
+        else:
+            conditions.append(
+                f"{_col(connected_table, left)} = {_col(new_table, right)}"
+            )
     if not conditions:
         raise SQLGenerationError(
             f"join {join.from_table} -> {join.to_table} has no column pairs"

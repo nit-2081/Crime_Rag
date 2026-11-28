@@ -14,9 +14,10 @@ import json
 import logging
 from typing import Any, Iterator
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from sse_starlette.sse import EventSourceResponse
 
+from app.config.llm_config import get_active_llm, use_llm_model
 from app.graph.state import AgentState
 from app.graph.workflow import run_turn, stream_turn
 from app.schemas.api_models import ChatRequest, ChatResponse
@@ -49,7 +50,9 @@ def _normalise_status(state: AgentState) -> str:
     return status
 
 
-def _response_data(state: AgentState) -> dict[str, Any] | None:
+def _response_data(
+    state: AgentState, *, include_sql: bool = False
+) -> dict[str, Any] | None:
     """Build the sanitized structured payload for a successful turn.
 
     Only successful turns carry a plan and result. The result has already had
@@ -63,26 +66,44 @@ def _response_data(state: AgentState) -> dict[str, Any] | None:
     if plan is None or result is None:
         return None
 
-    return {
+    data = {
         "query_type": state.get("query_type", ""),
         "plan": plan,
         "result": result,
     }
+    if include_sql:
+        data["generated_sql"] = state.get("generated_sql", [])
+    return data
 
 
-def _final_payload(state: AgentState, fallback_conversation_id: str) -> dict[str, Any]:
+def _final_payload(
+    state: AgentState,
+    fallback_conversation_id: str,
+    *,
+    include_sql: bool = False,
+) -> dict[str, Any]:
     return {
         "conversation_id": state.get("conversation_id") or fallback_conversation_id or "",
         "answer": state.get("answer") or _FALLBACK_ANSWER,
         "status": _normalise_status(state),
-        "data": _response_data(state),
+        "data": _response_data(state, include_sql=include_sql),
     }
+
+
+def _validate_model_id(model_id: str | None) -> None:
+    if model_id:
+        try:
+            get_active_llm(model_id)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="model is not configured") from None
 
 
 @router.post("/chat", response_model=ChatResponse, summary="Submit a chat message")
 def chat(request: ChatRequest) -> ChatResponse:
+    _validate_model_id(request.model_id)
     try:
-        state = run_turn(request.message, conversation_id=request.conversation_id)
+        with use_llm_model(request.model_id):
+            state = run_turn(request.message, conversation_id=request.conversation_id)
     except Exception:  # noqa: BLE001 - never leak an internal failure to the client
         logger.exception(
             "Chat turn failed before the graph could return a result"
@@ -94,7 +115,9 @@ def chat(request: ChatRequest) -> ChatResponse:
             data=None,
         )
 
-    payload = _final_payload(state, request.conversation_id or "")
+    payload = _final_payload(
+        state, request.conversation_id or "", include_sql=request.include_sql
+    )
     return ChatResponse(
         conversation_id=payload["conversation_id"],
         answer=payload["answer"],
@@ -108,6 +131,57 @@ def _sse(event: str, data: dict[str, Any]) -> dict[str, str]:
     return {"event": event, "data": json.dumps(data, ensure_ascii=False)}
 
 
+def _stage_output(node_name: str, state: AgentState) -> dict[str, Any]:
+    """Return a small, safe summary of a completed agent/node output.
+
+    Deliberately excludes SQL, parameters, provider internals and free-form
+    model notes/reasoning. Result row values remain in the existing final data.
+    """
+    if node_name == "understand":
+        understanding = state.get("understanding") or {}
+        keys = (
+            "query_type", "resolved_query", "intent", "entities", "attributes",
+            "filters", "group_by", "order_by", "limit", "location_type",
+            "person_role", "date_type", "result_granularity",
+        )
+        return {key: understanding[key] for key in keys if key in understanding}
+    if node_name == "retrieve":
+        retrieval = state.get("retrieval") or {}
+        return {
+            "tables": [
+                {"name": table.get("name"), "reason": table.get("reason", "")}
+                for table in retrieval.get("tables", [])
+            ],
+            "relationship_count": len(retrieval.get("relationships", []))
+            + len(retrieval.get("composite_relationships", [])),
+        }
+    if node_name == "plan":
+        plan = state.get("plan") or {}
+        return {
+            key: value
+            for key, value in plan.items()
+            if key not in {"notes", "statements", "params", "sql"}
+        }
+    if node_name == "validate_plan":
+        return {"valid": not bool(state.get("error"))}
+    if node_name == "execute":
+        result = state.get("result") or {}
+        return {
+            "result_sets": [
+                {
+                    "label": item.get("label"),
+                    "row_count": item.get("row_count", len(item.get("rows", []))),
+                    "truncated": item.get("truncated", False),
+                }
+                for item in result.get("result_sets", [])
+            ],
+            "elapsed_ms": result.get("elapsed_ms"),
+        }
+    if node_name == "analyze":
+        return {"answer": state.get("answer", "")}
+    return {}
+
+
 def _stream_events(chat_request: ChatRequest) -> Iterator[dict[str, str]]:
     """Yield SSE events for one turn: stage events, then ``final`` or ``error``.
 
@@ -119,16 +193,35 @@ def _stream_events(chat_request: ChatRequest) -> Iterator[dict[str, str]]:
     final_state: AgentState | None = None
 
     try:
-        for node_name, state in stream_turn(
-            chat_request.message, conversation_id=chat_request.conversation_id
-        ):
+        updates = iter(
+            stream_turn(
+                chat_request.message, conversation_id=chat_request.conversation_id
+            )
+        )
+        while True:
+            try:
+                # EventSourceResponse may resume a sync generator in a copied
+                # worker context. Keep each ContextVar token within one next()
+                # call; never hold it across a yielded SSE event.
+                with use_llm_model(chat_request.model_id):
+                    node_name, state = next(updates)
+            except StopIteration:
+                break
+
             conversation_id = state.get("conversation_id") or conversation_id
             final_state = state
 
             stage = _STAGES.get(node_name)
             if stage is not None:
                 name, label = stage
-                yield _sse("stage", {"stage": name, "label": label})
+                yield _sse(
+                    "stage",
+                    {
+                        "stage": name,
+                        "label": label,
+                        "output": _stage_output(node_name, state),
+                    },
+                )
     except GeneratorExit:
         # EventSourceResponse closes the generator when the client disconnects.
         # Let the graph's own work finish/unwind; do not emit further events.
@@ -160,9 +253,17 @@ def _stream_events(chat_request: ChatRequest) -> Iterator[dict[str, str]]:
         yield _sse("error", {"code": "turn_failed", "message": message})
         return
 
-    yield _sse("final", _final_payload(final_state, conversation_id))
+    yield _sse(
+        "final",
+        _final_payload(
+            final_state,
+            conversation_id,
+            include_sql=chat_request.include_sql,
+        ),
+    )
 
 
 @router.post("/chat/stream", summary="Submit a chat message (SSE stream)")
 async def chat_stream(chat_request: ChatRequest) -> EventSourceResponse:
+    _validate_model_id(chat_request.model_id)
     return EventSourceResponse(_stream_events(chat_request))

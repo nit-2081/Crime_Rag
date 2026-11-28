@@ -85,6 +85,7 @@ class CatalogTable:
     is_core: bool = False
     is_lookup: bool = False
     row_count: int = 0
+    indexes: list[dict] = field(default_factory=list)
     columns: dict[str, CatalogColumn] = field(default_factory=dict)
 
     @property
@@ -111,6 +112,14 @@ def _column_stem(name: str) -> str:
     stem = _KEY_SUFFIX_RE.sub("", name.strip())
     stem = _KEY_PREFIX_RE.sub("", stem)
     return stem.lower()
+
+
+# Text types that can hold a readable lookup label (e.g. District_Name).
+_LABEL_TEXT_TYPES = {"char", "varchar", "nchar", "nvarchar", "text", "ntext"}
+
+
+def _base_sql_type(data_type: str) -> str:
+    return data_type.split("(")[0].strip().lower()
 
 
 # Columns that are too generic to infer safely on their own.
@@ -161,6 +170,7 @@ class SchemaCatalog:
                 is_core=meta.is_core if meta else False,
                 is_lookup=meta.is_lookup if meta else False,
                 row_count=parsed.row_count,
+                indexes=meta.indexes if meta else [],
                 columns=columns,
             )
 
@@ -180,6 +190,11 @@ class SchemaCatalog:
                 self.relationships.append(rel)
 
         seen_composite: set[tuple[str, str, tuple[tuple[str, str], ...]]] = set()
+        for rel in self._verified_composite_relationships():
+            if rel.key() not in seen_composite:
+                seen_composite.add(rel.key())
+                self.composite_relationships.append(rel)
+
         for rel in self._composite_relationships():
             if rel.key() not in seen_composite:
                 seen_composite.add(rel.key())
@@ -195,7 +210,8 @@ class SchemaCatalog:
         to_table = self.get_table(rel.to_table)
         if not from_table or not to_table:
             return False
-        if not from_table.get_column(rel.from_column):
+        source_column = from_table.get_column(rel.from_column)
+        if not source_column:
             return False
         if not to_table.get_column(rel.to_column):
             return False
@@ -238,8 +254,18 @@ class SchemaCatalog:
 
     def _inferred_relationships(self):
         pk_index = self._pk_index()
+        declared_sources = {
+            (rel.from_table.lower(), rel.from_column.lower())
+            for rel in self.relationships
+            if rel.source == "analyst"
+        }
         for table in self.tables.values():
             for col_name, col in table.columns.items():
+                # An analyst mapping is authoritative for this source column.
+                # Do not infer extra targets merely because another lookup has
+                # a same-named key (e.g. CrimeMajorCode vs OccurrenceMajorCode).
+                if (table.name.lower(), col_name.lower()) in declared_sources:
+                    continue
                 if col_name.lower() in _GENERIC_NAMES:
                     continue
 
@@ -289,13 +315,12 @@ class SchemaCatalog:
                     )
 
     def _composite_relationships(self):
-        """Infer joins for targets keyed by more than one column.
+        """Complete analyst-declared links to composite-key targets.
 
         ``PS`` is keyed by State_Code + District_Code + PS_Code and ``District``
         by State_Code + District_Code, so a join needs both pairs. The database
-        declares no foreign keys, so the rule is: if a table contains every
-        column of another table's composite primary key, the two can be joined
-        on that key.
+        has no foreign keys. Column-name coincidence alone is not sufficient;
+        require an analyst-declared source-to-target relationship first.
         """
         for table in self.tables.values():
             lowered = {name.lower(): name for name in table.columns}
@@ -304,6 +329,17 @@ class SchemaCatalog:
                     continue
                 target_pks = target.primary_key_columns
                 if len(target_pks) < 2:
+                    continue
+                # Column-name coincidence is not enough to infer a semantic
+                # composite relationship. Require an analyst-declared edge from
+                # this source table to this target; verified explicit composites
+                # are loaded separately.
+                if not any(
+                    rel.source == "analyst"
+                    and rel.from_table.lower() == table.name.lower()
+                    and rel.to_table.lower() == target.name.lower()
+                    for rel in self.relationships
+                ):
                     continue
                 if any(pk.lower() in _GENERIC_NAMES for pk in target_pks):
                     # (PID, SNo) style keys are not references; SNo alone is a
@@ -320,6 +356,64 @@ class SchemaCatalog:
                     confidence=0.55,
                     note="All composite key columns are present on both tables.",
                 )
+
+    def _verified_composite_relationships(self):
+        """Load explicit composite-key mappings verified against schema/data."""
+        for item in self._metadata.verified_composite_relationships:
+            source = self.get_table(str(item.get("from_table", "")))
+            target = self.get_table(str(item.get("to_table", "")))
+            raw_pairs = item.get("pairs", []) or []
+            if source is None or target is None or len(raw_pairs) < 2:
+                continue
+            pairs: list[tuple[str, str]] = []
+            for pair in raw_pairs:
+                source_column = str(pair.get("from_column", ""))
+                target_column = str(pair.get("to_column", ""))
+                if not source.get_column(source_column) or not target.get_column(target_column):
+                    pairs = []
+                    break
+                pairs.append((source_column, target_column))
+            if len(pairs) != len(raw_pairs):
+                continue
+            yield CompositeRelationship(
+                from_table=source.name,
+                to_table=target.name,
+                pairs=pairs,
+                source="analyst",
+                confidence=1.0,
+                note=str(item.get("note", "Verified composite relationship.")),
+            )
+
+    def _verified_composite_relationships(self):
+        """Load explicitly verified composite keys from metadata.yml."""
+        for item in self._metadata.verified_composite_relationships:
+            from_table = self.get_table(str(item.get("from_table", "")))
+            to_table = self.get_table(str(item.get("to_table", "")))
+            raw_pairs = item.get("pairs", []) or []
+            if from_table is None or to_table is None or not raw_pairs:
+                continue
+            pairs: list[tuple[str, str]] = []
+            valid = True
+            for pair in raw_pairs:
+                from_column = str(pair.get("from_column", ""))
+                to_column = str(pair.get("to_column", ""))
+                if (
+                    not from_table.get_column(from_column)
+                    or not to_table.get_column(to_column)
+                ):
+                    valid = False
+                    break
+                pairs.append((from_column, to_column))
+            if not valid or len(pairs) < 2:
+                continue
+            yield CompositeRelationship(
+                from_table=from_table.name,
+                to_table=to_table.name,
+                pairs=pairs,
+                source="analyst",
+                confidence=1.0,
+                note=str(item.get("note", "Explicitly verified composite relationship.")),
+            )
 
     def _prefixed_composite_relationships(self):
         """Complete a single-column analyst join into the target's full key.
@@ -397,6 +491,62 @@ class SchemaCatalog:
             for r in self.relationships
             if r.from_table.lower() == lowered or r.to_table.lower() == lowered
         ]
+
+    def lookup_for_column(
+        self, table_name: str, column_name: str
+    ) -> tuple[str, str, str] | None:
+        """Resolve a coded column to its lookup (table, code column, label).
+
+        A coded column references a lookup table via a relationship whose target
+        is flagged ``is_lookup``. The label is that lookup's single readable text
+        column (e.g. District.District_Name). Returns ``None`` when no single,
+        unambiguous lookup with a text label exists.
+        """
+        source = self.get_table(table_name)
+        if source is None or source.get_column(column_name) is None:
+            return None
+
+        source_l = table_name.lower()
+        column_l = column_name.lower()
+        for rel in self.relationships:
+            if (
+                rel.from_table.lower() != source_l
+                or rel.from_column.lower() != column_l
+            ):
+                continue
+            lookup = self.get_table(rel.to_table)
+            if lookup is None or not lookup.is_lookup:
+                continue
+            label = self._label_column(lookup)
+            if label is None:
+                continue
+            return lookup.name, rel.to_column, label
+        return None
+
+    @staticmethod
+    def _label_column(lookup: CatalogTable) -> str | None:
+        """Resolve the readable label, avoiding text status/flag columns."""
+        text_columns = [
+            col.name
+            for col in lookup.columns.values()
+            if not col.is_primary_key
+            and _base_sql_type(col.data_type) in _LABEL_TEXT_TYPES
+        ]
+        described_labels = [
+            col.name
+            for col in lookup.columns.values()
+            if not col.is_primary_key
+            and _base_sql_type(col.data_type) in _LABEL_TEXT_TYPES
+            and (
+                "human-readable label" in col.description.lower()
+                or col.name.lower().endswith(("name", "detail", "label"))
+            )
+        ]
+        if len(described_labels) == 1:
+            return described_labels[0]
+        if len(text_columns) == 1:
+            return text_columns[0]
+        return None
 
     @property
     def core_tables(self) -> list[CatalogTable]:

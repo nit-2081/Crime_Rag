@@ -6,8 +6,8 @@ Run the backend and this app from the project root:
     pyvenv\\Scripts\\python.exe -m streamlit run frontend\\app.py
 
 The UI streams each turn from ``POST /api/chat/stream`` and shows workflow
-progress live. It never renders SQL; result tables, the plan and timing come
-from the sanitized ``final`` payload.
+progress live. Query details can display parameterized SQL (without bound
+values), result tables, the plan and timing from the sanitized ``final`` payload.
 """
 
 from __future__ import annotations
@@ -49,6 +49,8 @@ def _init_state() -> None:
         st.session_state.backend_url = os.getenv("BACKEND_URL", DEFAULT_BASE_URL)
     if "history_loaded_for" not in st.session_state:
         st.session_state.history_loaded_for = None
+    if "selected_model_id" not in st.session_state:
+        st.session_state.selected_model_id = None
 
 
 def _client() -> ChatClient:
@@ -79,7 +81,7 @@ def _load_history(client: ChatClient) -> None:
 
 
 def _render_data(data: dict[str, Any] | None) -> None:
-    """Render the plan and result tables in an expander. Never renders SQL."""
+    """Render plan, optional parameterized SQL, and result tables."""
     if not data:
         return
     with st.expander("Query details", expanded=False):
@@ -91,6 +93,15 @@ def _render_data(data: dict[str, Any] | None) -> None:
         if plan:
             st.markdown("**Plan**")
             st.json(plan, expanded=False)
+
+        generated_sql = data.get("generated_sql") or []
+        if generated_sql:
+            st.markdown("**Generated SQL**")
+            st.caption("Parameterized SQL; `?` placeholders are shown without values.")
+            for index, statement in enumerate(generated_sql, start=1):
+                if len(generated_sql) > 1:
+                    st.caption(f"Statement {index}")
+                st.code(statement, language="sql", wrap_lines=True)
 
         result = data.get("result") or {}
         result_sets = result.get("result_sets") or []
@@ -128,6 +139,19 @@ def _render_history() -> None:
             else:
                 st.markdown(message["content"])
             _render_data(message.get("data"))
+            _render_trace(message.get("trace", []))
+
+
+def _render_trace(trace: list[dict[str, Any]]) -> None:
+    """Show safe, structured outputs from each completed workflow step."""
+    if not trace:
+        return
+    with st.expander("Workflow steps and agent outputs", expanded=False):
+        for step in trace:
+            st.markdown(f"**{step.get('label') or step.get('stage', 'Step')}**")
+            output = step.get("output")
+            if output:
+                st.json(output, expanded=False)
 
 
 def _consume_stream(client: ChatClient, prompt: str) -> dict[str, Any]:
@@ -138,7 +162,9 @@ def _consume_stream(client: ChatClient, prompt: str) -> dict[str, Any]:
         "content": "",
         "status": "error",
         "data": None,
+        "trace": [],
     }
+    trace: list[dict[str, Any]] = []
 
     with st.chat_message("assistant"):
         answer_box = st.empty()
@@ -148,14 +174,20 @@ def _consume_stream(client: ChatClient, prompt: str) -> dict[str, Any]:
 
             try:
                 events = client.stream_chat(
-                    prompt, conversation_id=st.session_state.conversation_id
+                    prompt,
+                    conversation_id=st.session_state.conversation_id,
+                    model_id=st.session_state.selected_model_id,
+                    include_sql=True,
                 )
                 for event in events:
                     if event.event == "stage":
                         label = event.data.get("label") or event.data.get("stage", "")
+                        trace.append(event.data)
                         if label:
                             status_box.update(label=label)
                             st.write(label)
+                            if event.data.get("output"):
+                                st.json(event.data["output"], expanded=False)
                     elif event.event == "final":
                         final = event.data
                     elif event.event == "error":
@@ -178,6 +210,7 @@ def _consume_stream(client: ChatClient, prompt: str) -> dict[str, Any]:
                 content=answer,
                 status=status,
                 data=final.get("data"),
+                trace=trace,
             )
             new_id = final.get("conversation_id")
             if new_id:
@@ -187,11 +220,13 @@ def _consume_stream(client: ChatClient, prompt: str) -> dict[str, Any]:
             badge = _STATUS_BADGE.get(status, "")
             answer_box.markdown(f"{badge} {answer}".strip())
             _render_data(assistant["data"])
+            _render_trace(trace)
         else:
             message = (error or {}).get("message", "The request failed.")
-            assistant.update(content=message, status="error", data=None)
+            assistant.update(content=message, status="error", data=None, trace=trace)
             answer_box.empty()
             st.error(message)
+            _render_trace(trace)
 
     return assistant
 
@@ -207,6 +242,29 @@ def main() -> None:
             help="FastAPI backend base URL.",
         )
         client = _client()
+
+        try:
+            model_payload = client.models()
+            model_options = model_payload.get("models", [])
+            model_ids = [item["id"] for item in model_options]
+            labels = {item["id"]: item["label"] for item in model_options}
+            default_model = model_payload.get("default_model_id")
+            if st.session_state.selected_model_id not in model_ids:
+                st.session_state.selected_model_id = (
+                    default_model if default_model in model_ids else (model_ids[0] if model_ids else None)
+                )
+            if model_ids:
+                st.selectbox(
+                    "Chat model",
+                    options=model_ids,
+                    key="selected_model_id",
+                    format_func=lambda model_id: labels.get(model_id, model_id),
+                    help="Choose which configured model handles this conversation turn.",
+                )
+            else:
+                st.warning("No chat models are configured on the backend.")
+        except Exception as exc:  # noqa: BLE001 - model picker is non-fatal
+            st.warning(f"Could not load models: {exc}")
 
         if client.is_healthy():
             st.success("Backend online")

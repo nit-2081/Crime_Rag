@@ -5,6 +5,20 @@ business_rules:
   many associates, relatives, family members, friends, prior crimes, preventive actions and sureties.'
 - When counting people, count distinct PID values; do not count rows in one-to-many child tables, which
   would overcount.
+- tblCADB_PCI is case/FIR-level with key (PID, SNo). Child tables with PCI_SNo belong to one specific
+  PCI row and must join to tblCADB_PCI using both child.PID = PCI.PID and child.PCI_SNo = PCI.SNo.
+  Joining those child tables to PCI on PID alone associates classifications or sections with a person's
+  other cases and multiplies rows.
+- tblCADB_PCI_MajorMinorHead.MajorCode is a crime classification for its linked PCI row and joins to
+  CrimeMajor.MajorCode. For rape, the verified CrimeMajor label is Rape (code 44). Do not substitute
+  OccurrenceMajor, whose values describe occurrence locations such as roads and residential premises.
+- For FIR-registration geography, use tblCADB_PCI.FIR_State and FIR_District. District is keyed by
+  (State_Code, District_Code), so both state and district codes are required. Never substitute a person's
+  PresentDistrictCode unless the question asks where the person currently resides.
+- For FIR registration time, use tblCADB_PCI.FIR_Year for year-only requests and FIR_Date for an exact
+  date or date range. ArrestDate and dossier/person dates answer different questions.
+- '"People involved" does not establish a person role by itself. Clarify accused/victim/complainant when
+  that distinction changes the requested count.'
 - 'The database declares no foreign keys. Join relationships are maintained in the knowledge layer: analyst-declared
   (from the dataset profile) are high confidence; name-inferred relationships are lower confidence.'
 - Most coded columns store a numeric or short code that must be joined to its master/lookup table to obtain

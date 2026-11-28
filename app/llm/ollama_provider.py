@@ -13,6 +13,7 @@ No API key is required for a local Ollama server.
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -27,7 +28,8 @@ from app.llm.base import (
 )
 
 
-_THINK_CLOSE = "</think"
+_THINK_OPEN = re.compile(r"<think(?:ing)?\b[^>]*>", re.IGNORECASE)
+_THINK_CLOSE = re.compile(r"</think(?:ing)?", re.IGNORECASE)
 
 
 def _strip_thinking(text: str) -> str:
@@ -38,9 +40,22 @@ def _strip_thinking(text: str) -> str:
     ``</think``, ``</thinking>`` or ``</think\\n``). Everything after the last
     marker is the real answer.
     """
-    if _THINK_CLOSE not in text:
-        return text
-    return text.rsplit(_THINK_CLOSE, 1)[-1].lstrip(">").strip()
+    if not text:
+        return ""
+
+    # Ollama/Qwen may put reasoning in content despite think=false. If there is
+    # a closing marker, only the text after the final marker is user-facing.
+    closing_markers = list(_THINK_CLOSE.finditer(text))
+    if closing_markers:
+        return text[closing_markers[-1].end():].lstrip(">\r\n\t ").strip()
+
+    # Never expose an unfinished tagged reasoning block. Keeping any text
+    # before the tag allows a model to return a short preamble plus a reply.
+    opening_marker = _THINK_OPEN.search(text)
+    if opening_marker:
+        return text[:opening_marker.start()].strip()
+
+    return text.strip()
 
 
 class OllamaProvider(BaseProvider):
@@ -96,6 +111,7 @@ class OllamaProvider(BaseProvider):
         temperature: float,
         max_tokens: int | None,
         schema: dict[str, Any] | None,
+        think: bool | None = None,
     ) -> dict[str, Any]:
         options: dict[str, Any] = {"temperature": temperature}
         if max_tokens is not None:
@@ -105,7 +121,10 @@ class OllamaProvider(BaseProvider):
             "model": self.model,
             "messages": normalise_messages(messages),
             "stream": False,
-            "think": self.think,
+            # A per-call override wins; otherwise use the configured default.
+            # With think=True, Ollama returns reasoning in a separate field and
+            # keeps ``content`` clean, which avoids chain-of-thought leaking.
+            "think": self.think if think is None else think,
             "options": options,
         }
         if schema is not None:
@@ -119,11 +138,14 @@ class OllamaProvider(BaseProvider):
         temperature: float,
         max_tokens: int | None,
         schema: dict[str, Any] | None,
+        think: bool | None = None,
     ) -> LLMResponse:
         start = time.perf_counter()
         response = self._post(
             f"{self.base_url}/api/chat",
-            json_body=self._payload(messages, temperature, max_tokens, schema),
+            json_body=self._payload(
+                messages, temperature, max_tokens, schema, think
+            ),
         )
         data = response.json()
 
@@ -160,12 +182,14 @@ class OllamaProvider(BaseProvider):
         *,
         temperature: float = 0.0,
         max_tokens: int | None = None,
+        think: bool | None = None,
     ) -> LLMResponse:
         return self._chat(
             messages,
             temperature=temperature,
             max_tokens=max_tokens,
             schema=None,
+            think=think,
         )
 
     def complete_structured(

@@ -23,6 +23,26 @@ class ChatRequest(BaseModel):
         min_length=1,
         description="Natural-language message from the user.",
     )
+    model_id: str | None = Field(
+        default=None,
+        description="Optional configured model id returned by GET /api/models.",
+    )
+    include_sql: bool = Field(
+        default=False,
+        description="Include generated parameterized SQL in successful response data.",
+    )
+
+
+class LLMModelOption(BaseModel):
+    id: str
+    provider: str
+    model: str
+    label: str
+
+
+class LLMModelsResponse(BaseModel):
+    models: list[LLMModelOption]
+    default_model_id: str
 
 
 class ChatResponse(BaseModel):

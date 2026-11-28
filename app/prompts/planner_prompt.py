@@ -48,6 +48,24 @@ represent whenever a one-to-many join could duplicate it.
 10. Set limit only when the interpretation has a limit.
 11. Answer only with the JSON object. Do not produce joins; they are added for \
 you from the known relationships.
+12. Respect location_type and person_role in the interpretation. For \
+fir_registration_location, district/state filters must use tblCADB_PCI.FIR_State \
+and/or FIR_District and the corresponding state-scoped master join. Never use \
+tblCADB_Personal present/permanent address columns for FIR location.
+13. Crime type and occurrence location are different concepts. CrimeMajor is a \
+crime classification; OccurrenceMajor describes where/how the occurrence is \
+categorized (e.g. road or residential premises), not the crime name.
+14. For a unique-person count, count distinct PID. For FIR counts, preserve the \
+case key (PID,SNo). A child-table join must connect to its specific PCI row using \
+all verified case-key pairs, never PID alone.
+15. For FIR registration time, use FIR_Year for year-only filters and FIR_Date \
+for exact dates/ranges. Do not use DossierDate or ArrestDate as an FIR date.
+16. Crime type is a classification, never a column on tblCADB_PCI. Bind it to \
+CrimeMajor.MajorDetail through tblCADB_PCI_MajorMinorHead, and keep the \
+PID + PCI_SNo/SNo case join. "Robbery" is CrimeMajor.MajorDetail = 'Robbery'.
+17. A place name is resolved against the State and District masters before you \
+plan. When a place is a state (for example Delhi), filter State.State_Name, not \
+District.District_Name.
 
 Example 1. Tables: Person(PersonID PK), Detail(PersonID PK, GenderCode), \
 Gender(GenderCode PK, GenderName). Interpretation: intent count, filter gender \
@@ -108,6 +126,14 @@ def render_relationships(retrieval: RetrievalResult) -> str:
 
 def render_understanding(understanding: UnderstandOutput) -> str:
     lines = ["INTERPRETATION", f"  intent: {understanding.intent}"]
+    if understanding.location_type:
+        lines.append(f"  location_type: {understanding.location_type}")
+    if understanding.person_role:
+        lines.append(f"  person_role: {understanding.person_role}")
+    if understanding.date_type:
+        lines.append(f"  date_type: {understanding.date_type}")
+    if understanding.result_granularity:
+        lines.append(f"  result_granularity: {understanding.result_granularity}")
     if understanding.entities:
         lines.append(f"  entities: {', '.join(understanding.entities)}")
     if understanding.attributes:

@@ -136,6 +136,15 @@ class ChatClient:
             return False
         return payload.get("status") == "ok"
 
+    def models(self) -> dict[str, Any]:
+        """Return configured model choices; model credentials stay server-side."""
+        try:
+            response = httpx.get(f"{self.base_url}/api/models", timeout=self._timeout)
+            response.raise_for_status()
+            return response.json()
+        except httpx.HTTPError as exc:
+            raise BackendError(f"failed to load available models: {exc}") from exc
+
     # ---- history --------------------------------------------------------
 
     def history(self, conversation_id: str) -> list[dict[str, str]]:
@@ -164,6 +173,8 @@ class ChatClient:
         self,
         message: str,
         conversation_id: str | None = None,
+        model_id: str | None = None,
+        include_sql: bool = False,
     ) -> Iterator[SSEEvent]:
         """Yield SSE events for one turn.
 
@@ -173,6 +184,10 @@ class ChatClient:
         body: dict[str, Any] = {"message": message}
         if conversation_id:
             body["conversation_id"] = conversation_id
+        if model_id:
+            body["model_id"] = model_id
+        if include_sql:
+            body["include_sql"] = True
 
         try:
             with httpx.stream(
@@ -208,6 +223,7 @@ class ChatClient:
         self,
         message: str,
         conversation_id: str | None = None,
+        model_id: str | None = None,
     ) -> StreamResult:
         """Consume a streamed turn into a :class:`StreamResult`.
 
@@ -215,7 +231,7 @@ class ChatClient:
         live event stream.
         """
         result = StreamResult()
-        for event in self.stream_chat(message, conversation_id):
+        for event in self.stream_chat(message, conversation_id, model_id):
             if event.event == "stage":
                 result.stages.append(event.data)
             elif event.event == "final":

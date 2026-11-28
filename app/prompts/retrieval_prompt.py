@@ -49,7 +49,10 @@ lives in the lookup table that the code points to, so select that lookup table \
 when the question asks for a readable value.
 6. Set "ambiguity" only when two readings of the question would need \
 materially different tables. Most questions are unambiguous: leave it null.
-7. Select at least one table. Returning no tables is a failure."""
+7. Select at least one table. Returning no tables is a failure.
+8. Return one JSON OBJECT with this exact shape, never a bare JSON array:
+   {"tables": [{"table": "T1", "reason": "..."}], "ambiguity": null}.
+   Put the selected table list inside the "tables" property."""
 
 
 def table_label(index: int) -> str:
@@ -134,7 +137,9 @@ def build_messages(
     if rules_block:
         sections.append(rules_block)
     sections.append(
-        "Return the tables you need and any ambiguity. Do not return columns or joins."
+        "Return one JSON object with top-level keys 'tables' and 'ambiguity'. "
+        "'tables' is an array of {table, reason} objects. Do not return a bare "
+        "array, columns, or joins."
     )
     return [
         {"role": "system", "content": SYSTEM_PROMPT},

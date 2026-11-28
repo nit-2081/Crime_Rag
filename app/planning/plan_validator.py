@@ -12,6 +12,8 @@ is internally consistent.
 
 from __future__ import annotations
 
+import re
+
 from app.knowledge.schema_catalog import CatalogTable, SchemaCatalog, get_catalog
 from app.schemas.query_models import (
     JoinPair,
@@ -27,10 +29,35 @@ MAX_LIMIT = 1000
 _RANGE_OPERATORS = {"between"}
 _LIST_OPERATORS = {"in", "not_in"}
 _NULL_OPERATORS = {"is_null", "is_not_null"}
+_NUMERIC_TYPES = {
+    "bigint",
+    "int",
+    "smallint",
+    "tinyint",
+    "bit",
+    "decimal",
+    "numeric",
+    "money",
+    "smallmoney",
+    "float",
+    "real",
+}
 
 
 def _fail(message: str) -> None:
     raise PlanValidationError(message)
+
+
+def _base_type(data_type: str) -> str:
+    return data_type.split("(")[0].strip().lower()
+
+
+def _is_numeric_text(value: str) -> bool:
+    try:
+        float(value)
+        return True
+    except (TypeError, ValueError):
+        return False
 
 
 def _column_key(column: PlanColumn) -> tuple[str, str]:
@@ -107,6 +134,50 @@ def _check_filter(
                 f"filter: lookup label column {item.lookup_label_column!r} "
                 f"does not exist on {lookup.name}"
             )
+        direct_edge = any(
+            rel.from_table.lower() == table.name.lower()
+            and rel.from_column.lower() == item.column.lower()
+            and rel.to_table.lower() == lookup.name.lower()
+            and rel.to_column.lower() == (item.lookup_code_column or "").lower()
+            for rel in catalog.relationships
+        )
+        if not direct_edge:
+            _fail(
+                f"filter lookup {lookup.name} is not a verified single-column "
+                "relationship from the source field; select the lookup label table "
+                "and use its verified composite join instead"
+            )
+    else:
+        # No lookup set: a text name on a numeric code column cannot bind. Guide
+        # the planner to the column's lookup so its one-shot repair can fix it,
+        # instead of failing cryptically later in the SQL builder.
+        column = table.get_column(item.column)
+        if (
+            column is not None
+            and _base_type(column.data_type) in _NUMERIC_TYPES
+            and item.operator not in _NULL_OPERATORS
+        ):
+            candidate_values = item.values or [item.value or ""]
+            text_values = [
+                value
+                for value in candidate_values
+                if value and not _is_numeric_text(value)
+            ]
+            if text_values:
+                lookup_info = catalog.lookup_for_column(table.name, item.column)
+                if lookup_info is not None:
+                    lk_table, lk_code, lk_label = lookup_info
+                    _fail(
+                        f"filter on {table.name}.{item.column}: "
+                        f"{text_values[0]!r} is a name but {item.column} is a "
+                        f"numeric code. Filter through its lookup: set "
+                        f"lookup_table={lk_table}, lookup_code_column={lk_code}, "
+                        f"lookup_label_column={lk_label}."
+                    )
+                _fail(
+                    f"filter on {table.name}.{item.column}: {text_values[0]!r} "
+                    f"is not a valid value for numeric column {item.column}."
+                )
 
 
 def _single_edge_matches(
@@ -122,6 +193,26 @@ def _single_edge_matches(
         pair.to_column.lower(),
     )
     reversed_wanted = (wanted[2], wanted[3], wanted[0], wanted[1])
+    # A single-column edge is insufficient whenever that source/target pair has
+    # a verified composite relationship containing the same column pair.
+    for rel in catalog.composite_relationships:
+        same = (
+            rel.from_table.lower() == from_table.lower()
+            and rel.to_table.lower() == to_table.lower()
+        )
+        reverse = (
+            rel.from_table.lower() == to_table.lower()
+            and rel.to_table.lower() == from_table.lower()
+        )
+        if not (same or reverse):
+            continue
+        pairs = {
+            (a.lower(), b.lower()) if same else (b.lower(), a.lower())
+            for a, b in rel.pairs
+        }
+        if (pair.from_column.lower(), pair.to_column.lower()) in pairs:
+            return False
+
     for rel in catalog.relationships:
         if rel.key() in (wanted, reversed_wanted):
             return True
@@ -267,10 +358,249 @@ def _check_understanding(plan: QueryPlan, understanding: UnderstandOutput) -> No
             "the plan adds filters the interpretation does not contain: "
             + ", ".join(f"{item.table}.{item.column}" for item in plan.filters)
         )
+    if understanding.filters and plan.filters:
+        unmatched = list(understanding.filters)
+        for planned in plan.filters:
+            match_index = next(
+                (
+                    index for index, interpreted in enumerate(unmatched)
+                    if filter_matches_interpretation(planned, interpreted)
+                ),
+                None,
+            )
+            if match_index is None:
+                _fail(
+                    f"plan filter {planned.table}.{planned.column} "
+                    "does not match an interpreted filter"
+                )
+            unmatched.pop(match_index)
+        if unmatched:
+            _fail(
+                "the plan omitted interpreted filters: "
+                + ", ".join(item.concept for item in unmatched)
+            )
     if understanding.limit is None and plan.limit is not None:
         _fail(
             f"the plan sets limit {plan.limit} but the interpretation has none"
         )
+
+
+def filter_matches_interpretation(
+    planned: PlanFilter, interpreted
+) -> bool:
+    planned_operator = planned.operator
+    interpreted_operator = interpreted.operator
+
+    def norm(value: str | None) -> str:
+        return (value or "").strip().casefold()
+
+    if planned_operator != interpreted_operator:
+        # A single-value IN is semantically equivalent to equals.
+        if (
+            interpreted_operator == "equals"
+            and planned_operator == "in"
+            and len(planned.values) == 1
+        ):
+            pass
+        elif planned_operator == "equals" and interpreted_operator == "between":
+            lower, upper = norm(interpreted.value), norm(interpreted.value_to)
+            year_match = re.fullmatch(r"((?:19|20)\d{2})-01-01", lower)
+            upper_match = re.fullmatch(r"((?:19|20)\d{2})-12-31", upper)
+            if not (
+                year_match
+                and upper_match
+                and year_match.group(1) == upper_match.group(1)
+                and norm(planned.value) == year_match.group(1)
+            ):
+                return False
+            return True
+        else:
+            return False
+
+    if planned_operator in _NULL_OPERATORS:
+        return True
+    if planned_operator == "between":
+        if norm(planned.value) == norm(interpreted.value) and norm(planned.value_to) == norm(interpreted.value_to):
+            return True
+        return False
+
+    planned_values = planned.values if planned.values else [planned.value]
+    interpreted_values = interpreted.values if interpreted.values else [interpreted.value]
+    return sorted(norm(value) for value in planned_values) == sorted(
+        norm(value) for value in interpreted_values
+    )
+
+
+def _join_pairs_between(
+    plan: QueryPlan, source: str, target: str
+) -> set[tuple[str, str]]:
+    pairs: set[tuple[str, str]] = set()
+    for join in plan.joins:
+        if join.from_table.lower() == source.lower() and join.to_table.lower() == target.lower():
+            pairs.update((p.from_column.lower(), p.to_column.lower()) for p in join.pairs)
+        elif join.from_table.lower() == target.lower() and join.to_table.lower() == source.lower():
+            pairs.update((p.to_column.lower(), p.from_column.lower()) for p in join.pairs)
+    return pairs
+
+
+def _check_semantic_scope(
+    plan: QueryPlan,
+    understanding: UnderstandOutput,
+    catalog: SchemaCatalog,
+) -> None:
+    """Reject known location/grain/classification substitutions in plans."""
+    table_names = {name.lower() for name in plan.tables}
+    pci = "tblcadb_pci"
+    personal = "tblcadb_personal"
+    district = "district"
+    state = "state"
+
+    if plan.location_type == "fir_registration_location":
+        for item in plan.filters:
+            if item.table.lower() == personal and item.column.lower().startswith(
+                ("present", "permanent")
+            ):
+                _fail(
+                    "FIR-registration geography cannot use a person's present or "
+                    "permanent address fields"
+                )
+        if district in table_names:
+            required = {
+                ("fir_state", "state_code"),
+                ("fir_district", "district_code"),
+            }
+            if pci not in table_names or not required <= _join_pairs_between(
+                plan, "tblCADB_PCI", "District"
+            ):
+                _fail(
+                    "FIR district must join through both FIR_State and FIR_District "
+                    "to the composite District key"
+                )
+        direct_district_filter = any(
+            item.table.lower() == pci and item.column.lower() == "fir_district"
+            for item in plan.filters
+        )
+        if direct_district_filter and district not in table_names and not any(
+            item.table.lower() == pci and item.column.lower() == "fir_state"
+            for item in plan.filters
+        ):
+            _fail("a numeric FIR_District filter requires its FIR_State scope")
+        if state in table_names:
+            if pci not in table_names or ("fir_state", "state_code") not in _join_pairs_between(
+                plan, "tblCADB_PCI", "State"
+            ):
+                _fail("FIR state filters must join through tblCADB_PCI.FIR_State")
+
+    if plan.location_type in {"present_residence", "permanent_residence"}:
+        state_column, district_column = (
+            ("presentstatecode", "presentdistrictcode")
+            if plan.location_type == "present_residence"
+            else ("permanentstatecode", "permanentdistrictcode")
+        )
+        direct_district_filter = any(
+            item.table.lower() == personal and item.column.lower() == district_column
+            for item in plan.filters
+        )
+        if direct_district_filter and "district" not in table_names and not any(
+            item.table.lower() == personal and item.column.lower() == state_column
+            for item in plan.filters
+        ):
+            _fail("a district code filter requires its matching address-state scope")
+        if "district" in table_names:
+            expected = {
+                (state_column, "state_code"),
+                (district_column, "district_code"),
+            }
+            if personal not in table_names or not expected <= _join_pairs_between(
+                plan, "tblCADB_Personal", "District"
+            ):
+                _fail("residential district must join through the matching state and district codes")
+
+    if plan.location_type == "crime_occurrence_location":
+        if any(
+            item.column.lower() in {"fir_district", "presentdistrictcode", "permanentdistrictcode"}
+            for item in plan.filters
+        ):
+            _fail(
+                "crime-occurrence geography is not the same as FIR or person-address "
+                "geography; this schema has no verified occurrence-district field"
+            )
+
+    if plan.date_type == "fir_registration_date":
+        if pci not in table_names:
+            _fail("FIR-registration date filters require tblCADB_PCI")
+        for item in plan.filters:
+            table = catalog.get_table(item.table)
+            column = table.get_column(item.column) if table else None
+            if column is None:
+                continue
+            name = column.name.lower()
+            base_type = column.data_type.split("(")[0].strip().lower()
+            is_temporal = base_type in {"date", "datetime", "datetime2", "smalldatetime"} or "year" in name
+            if is_temporal and not (
+                item.table.lower() == pci and name in {"fir_date", "fir_year"}
+            ):
+                _fail("FIR-registration time must use tblCADB_PCI.FIR_Date or FIR_Year")
+    elif plan.date_type == "arrest_date":
+        if any(
+            item.table.lower() != pci or item.column.lower() != "arrestdate"
+            for item in plan.filters
+            if "date" in item.column.lower() or "year" in item.column.lower()
+        ):
+            _fail("arrest-date filters must use tblCADB_PCI.ArrestDate")
+    elif plan.date_type == "crime_occurrence_date":
+        _fail(
+            "no verified crime-occurrence date field is available for PCI records; "
+            "clarify whether FIR registration date is intended"
+        )
+
+    crime_concepts = {"crime type", "crime category", "offence type", "offense type"}
+    if crime_concepts.intersection(
+        {item.concept.strip().lower() for item in understanding.filters}
+    ) and pci in table_names:
+        if "occurrencemajor" in table_names:
+            _fail(
+                "OccurrenceMajor describes occurrence-location categories, not crime types"
+            )
+        child = "tblcadb_pci_majorminorhead"
+        major = "crimemajor"
+        if child not in table_names or major not in table_names:
+            _fail(
+                "case-level crime-type filters require tblCADB_PCI_MajorMinorHead "
+                "and CrimeMajor"
+            )
+        case_pairs = {("pid", "pid"), ("pci_sno", "sno")}
+        if not case_pairs <= _join_pairs_between(plan, "tblCADB_PCI_MajorMinorHead", "tblCADB_PCI"):
+            _fail(
+                "crime classifications must join to their specific PCI row using "
+                "PID and PCI_SNo/SNo"
+            )
+        if ("majorcode", "majorcode") not in _join_pairs_between(
+            plan, "tblCADB_PCI_MajorMinorHead", "CrimeMajor"
+        ):
+            _fail("case crime major code must join through its case-level classification row")
+
+    if plan.result_granularity == "unique_person" and plan.aggregation is not None:
+        if plan.aggregation.function == "count":
+            distinct_pid = any(
+                column.column.lower() == "pid"
+                and column.table.lower() in table_names
+                for column in plan.distinct_on
+            )
+            if not distinct_pid:
+                _fail(
+                    "a unique-person count must declare PID in distinct_on to avoid "
+                    "one-to-many join fanout"
+                )
+    if plan.result_granularity == "fir" and plan.aggregation is not None:
+        if plan.aggregation.function == "count":
+            fir_key = {("tblcadb_pci", "pid"), ("tblcadb_pci", "sno")}
+            distinct_key = {
+                (column.table.lower(), column.column.lower())
+                for column in plan.distinct_on
+            }
+            if not fir_key <= distinct_key:
+                _fail("an FIR count must preserve the composite (PID, SNo) case key")
 
 
 def validate_plan(
@@ -357,3 +687,4 @@ def validate_plan(
 
     if understanding is not None:
         _check_understanding(plan, understanding)
+        _check_semantic_scope(plan, understanding, catalog)

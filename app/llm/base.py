@@ -146,8 +146,14 @@ class BaseProvider(ABC):
         *,
         temperature: float = 0.0,
         max_tokens: int | None = None,
+        think: bool | None = None,
     ) -> LLMResponse:
-        """Return a plain-text completion."""
+        """Return a plain-text completion.
+
+        ``think`` is an optional per-call override for thinking models
+        (currently only honoured by the Ollama provider); other providers
+        ignore it.
+        """
 
     @abstractmethod
     def complete_structured(

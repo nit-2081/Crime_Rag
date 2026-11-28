@@ -63,6 +63,28 @@ out_of_scope. When in doubt, use new_question.
 all, for example no identifiable subject. Ask one short question. Most \
 questions are clear: default to false.
 12. Answer only with the JSON object.
+13. For location filters, identify location_type: use fir_registration_location
+when the user says registered/filed in; present_residence for living/current
+address; permanent_residence for permanent address; crime_occurrence_location
+only when they ask where the crime occurred. A bare place name that could mean
+FIR jurisdiction, occurrence location, or residence is ambiguous if it changes
+the result: set needs_clarification and ask which location they mean.
+14. Identify person_role only when the wording or database context establishes
+it. "People involved" alone does not mean accused; if accused/victim/complainant
+would produce different counts, ask a short clarification.
+The current tblCADB_Personal master is described as a criminal/accused person
+record; it is not a verified registry of every victim, complainant, and witness.
+15. Set result_granularity to unique_person for a count of people, fir for a
+count of FIR/cases, person_fir for person-to-FIR involvements, and record for
+other row counts. A person count is distinct PID; a case count is distinct
+(PID,SNo).
+16. Identify date_type: fir_registration_date for FIRs registered/filed, arrest_date
+for arrests, and crime_occurrence_date only when the user asks when the crime
+occurred. A year with no date meaning in context is ambiguous; ask whether it
+means FIR registration or crime occurrence. This schema has no verified
+crime-occurrence date column for PCI records.
+For FIR registration, use the FIR year for year-only questions and FIR date for
+an exact date/range. Never substitute arrest or dossier dates.
 
 Examples:
 - "how many accused are female" -> new_question, intent count, filter gender \
@@ -78,6 +100,8 @@ aggregate, filter act equals Arms Act, group_by [section], order_by count desc, 
 aggregation count of cases.
 - "how many cases are registered per police station" -> new_question, intent \
 aggregate, group_by [police station], no filters, aggregation count of cases.
+- "how many accused are in FIRs registered in Delhi" -> set \
+location_type=fir_registration_location; do not use present/permanent address.
 - "hello" -> out_of_scope.
 - "show me their names" after a question about accused -> follow_up, resolved \
 as "show the names of the accused", attributes [name].

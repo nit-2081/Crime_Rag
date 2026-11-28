@@ -20,8 +20,9 @@ from typing import Any
 from app.agents.context_classifier import understand
 from app.agents.query_planner import plan
 from app.agents.result_analyzer import analyze
+from app.agents.smalltalk import smalltalk_reply
 from app.graph.state import AgentError, AgentState
-from app.knowledge.knowledge_retriever import retrieve
+from app.knowledge.knowledge_retriever import augment_with_tables, retrieve
 from app.knowledge.yaml_loader import load_domain_terms
 from app.llm.base import (
     ProviderAuthError,
@@ -156,10 +157,23 @@ def understand_node(state: AgentState) -> NodeResult:
 
     # Match the Phase 4 priority: out_of_scope wins over a clarification flag.
     if understanding.query_type == "out_of_scope":
+        # Reply conversationally instead of returning a fixed sentence. If the
+        # provider fails, fall back to the safe canned message so the turn still
+        # completes with a sensible answer.
+        try:
+            answer = smalltalk_reply(
+                state["user_query"], state.get("history", [])
+            )
+        except Exception:  # noqa: BLE001 - small talk must never fail a turn
+            logger.exception(
+                "Small-talk reply failed for conversation %s; using fallback",
+                state.get("conversation_id"),
+            )
+            answer = ""
         return {
             **base,
             "status": "out_of_scope",
-            "answer": OUT_OF_SCOPE_MESSAGE,
+            "answer": answer or OUT_OF_SCOPE_MESSAGE,
         }
 
     if understanding.needs_clarification:
@@ -190,7 +204,17 @@ def plan_node(state: AgentState) -> NodeResult:
     understanding = UnderstandOutput.model_validate(state["understanding"])
     retrieval = RetrievalResult.model_validate(state["retrieval"])
     query_plan = plan(state["user_query"], understanding, retrieval)
-    return {"plan": query_plan.model_dump(mode="json")}
+    # Planning may add a catalog-resolved dimension/lookup table. Carry those
+    # additions forward so the graph's explicit validate_plan node validates
+    # against the same retrieval context the planner used.
+    available = {table.name.lower() for table in retrieval.tables}
+    added_tables = [name for name in query_plan.tables if name.lower() not in available]
+    if added_tables:
+        retrieval = augment_with_tables(retrieval, added_tables)
+    return {
+        "plan": query_plan.model_dump(mode="json"),
+        "retrieval": retrieval.model_dump(mode="json"),
+    }
 
 
 @_guarded
@@ -209,18 +233,17 @@ def validate_plan_node(state: AgentState) -> NodeResult:
 
 @_guarded
 def execute_node(state: AgentState) -> NodeResult:
-    """Build, validate and execute the plan read-only.
+    """Generate, validate and execute SQL for the plan read-only.
 
-    SQL statements and bound parameters are stripped before the result enters
-    state. They are not needed by the analyzer or the API and may contain user
-    filter values.
+    Parameter values are stripped from the result before it enters state. The
+    generated SQL is retained with placeholders only for optional UI display.
     """
     query_plan = QueryPlan.model_validate(state["plan"])
     result = execute_plan(query_plan)
     payload = result.model_dump(mode="json")
     payload.pop("statements", None)
     payload.pop("params", None)
-    return {"result": payload}
+    return {"generated_sql": result.statements, "result": payload}
 
 
 @_guarded

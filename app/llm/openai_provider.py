@@ -80,13 +80,25 @@ class OpenAICompatibleProvider(BaseProvider):
     ) -> LLMResponse:
         self.require_api_key()
         start = time.perf_counter()
-        response = self._post(
-            f"{self.base_url}/chat/completions",
-            json_body=self._payload(
-                messages, temperature, max_tokens, response_format
-            ),
-            headers=self.headers(),
-        )
+        url = f"{self.base_url}/chat/completions"
+        payload = self._payload(messages, temperature, max_tokens, response_format)
+        try:
+            response = self._post(url, json_body=payload, headers=self.headers())
+        except ProviderError as exc:
+            # Newer OpenAI models reject max_tokens and explicitly require
+            # max_completion_tokens. Retry only for that specific error.
+            error = str(exc).lower()
+            if (
+                max_tokens is None
+                or "max_tokens" not in error
+                or "max_completion_tokens" not in error
+                or "unsupported parameter" not in error
+            ):
+                raise
+            payload = dict(payload)
+            payload.pop("max_tokens", None)
+            payload["max_completion_tokens"] = max_tokens
+            response = self._post(url, json_body=payload, headers=self.headers())
         data = response.json()
 
         choices = data.get("choices") or []
@@ -114,6 +126,7 @@ class OpenAICompatibleProvider(BaseProvider):
         *,
         temperature: float = 0.0,
         max_tokens: int | None = None,
+        think: bool | None = None,  # noqa: ARG002 - honoured only by Ollama
     ) -> LLMResponse:
         return self._chat(
             messages,

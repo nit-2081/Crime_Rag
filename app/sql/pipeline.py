@@ -2,11 +2,12 @@
 
 One call, end to end:
 
-    build (deterministic) -> validate (deterministic) -> execute (read-only)
+    generate with LLM -> validate deterministically -> execute read-only
 
-The builder cannot be prompted into a different query: it renders exactly the
-validated plan. The validator is the safety gate before execution. Failures
-raise; nothing is substituted.
+The SQL agent receives a validated logical plan and produces parameterized
+T-SQL. The backend binds values from that plan, then the deterministic validator
+is a mandatory safety gate before execution. Invalid output fails; there is no
+deterministic-builder fallback.
 """
 
 from __future__ import annotations
@@ -15,10 +16,10 @@ import time
 
 from app.database.sql_executor import execute_statements
 from app.database.sql_validator import validate_statements
+from app.agents.sql_generator import generate_sql
 from app.knowledge.schema_catalog import SchemaCatalog, get_catalog
 from app.schemas.query_models import QueryPlan
 from app.schemas.sql_models import QueryResult
-from app.sql.builder import build_sql
 
 
 def execute_plan(
@@ -28,7 +29,7 @@ def execute_plan(
     started = time.perf_counter()
     catalog = catalog or get_catalog()
 
-    statements = build_sql(plan, catalog)
+    statements = generate_sql(plan, catalog)
     validate_statements(statements, plan, catalog)
     result = execute_statements(statements)
 

@@ -13,11 +13,12 @@ from __future__ import annotations
 
 import logging
 from functools import lru_cache
+from threading import RLock
 from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from app.config.llm_config import ActiveLLM, get_active_llm
+from app.config.llm_config import ActiveLLM, get_active_llm, get_llm_override
 from app.llm.base import (
     BaseProvider,
     LLMResponse,
@@ -106,6 +107,19 @@ class ProviderManager:
     def __init__(self, active: ActiveLLM | None = None) -> None:
         self.active = active or get_active_llm()
         self._provider = build_provider(self.active)
+        self._providers = {self.active: self._provider}
+        self._providers_lock = RLock()
+
+    def _provider_for_call(self) -> BaseProvider:
+        active = get_llm_override()
+        if active is None or active == self.active:
+            return self._provider
+        with self._providers_lock:
+            provider = self._providers.get(active)
+            if provider is None:
+                provider = build_provider(active)
+                self._providers[active] = provider
+            return provider
 
     @property
     def provider(self) -> BaseProvider:
@@ -132,9 +146,13 @@ class ProviderManager:
         agent: str = "generic",
         temperature: float = 0.0,
         max_tokens: int | None = None,
+        think: bool | None = None,
     ) -> LLMResponse:
-        response = self._provider.complete(
-            messages, temperature=temperature, max_tokens=max_tokens
+        response = self._provider_for_call().complete(
+            messages,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            think=think,
         )
         self._log(agent, response, "complete")
         return response
@@ -155,8 +173,9 @@ class ProviderManager:
         One repair attempt is made if the first response fails validation.
         """
         schema = inline_schema(output_model.model_json_schema())
+        provider = self._provider_for_call()
 
-        response = self._provider.complete_structured(
+        response = provider.complete_structured(
             messages, schema, temperature=temperature, max_tokens=max_tokens
         )
         self._log(agent, response, "structured")
@@ -176,7 +195,7 @@ class ProviderManager:
                 ),
             },
         ]
-        retry = self._provider.complete_structured(
+        retry = provider.complete_structured(
             repair_messages, schema, temperature=temperature, max_tokens=max_tokens
         )
         self._log(agent, retry, "structured-repair")

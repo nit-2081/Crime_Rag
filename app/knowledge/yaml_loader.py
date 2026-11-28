@@ -40,6 +40,7 @@ class TableMetadata:
     is_core: bool = False
     is_lookup: bool = False
     row_count: int | None = None
+    indexes: list[dict[str, Any]] = field(default_factory=list)
     columns: dict[str, ColumnMetadata] = field(default_factory=dict)
 
     def get_column(self, name: str) -> ColumnMetadata | None:
@@ -53,6 +54,7 @@ class TableMetadata:
 @dataclass
 class KnowledgeMetadata:
     tables: dict[str, TableMetadata] = field(default_factory=dict)
+    verified_composite_relationships: list[dict[str, Any]] = field(default_factory=list)
 
     def get_table(self, name: str) -> TableMetadata | None:
         lowered = name.lower()
@@ -71,7 +73,11 @@ def _read_yaml(path: Path) -> dict[str, Any]:
 
 def load_metadata(path: Path = DEFAULT_METADATA_PATH) -> KnowledgeMetadata:
     data = _read_yaml(path)
-    metadata = KnowledgeMetadata()
+    metadata = KnowledgeMetadata(
+        verified_composite_relationships=list(
+            data.get("verified_composite_relationships", []) or []
+        )
+    )
 
     tables = data.get("tables", {}) or {}
     for table_name, table_data in tables.items():
@@ -95,6 +101,7 @@ def load_metadata(path: Path = DEFAULT_METADATA_PATH) -> KnowledgeMetadata:
             is_core=bool(table_data.get("is_core", False)),
             is_lookup=bool(table_data.get("is_lookup", False)),
             row_count=table_data.get("row_count"),
+            indexes=list(table_data.get("indexes", []) or []),
             columns=columns,
         )
     return metadata

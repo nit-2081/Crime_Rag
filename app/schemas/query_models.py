@@ -36,6 +36,21 @@ FilterOperator = Literal[
     "is_not_null",
 ]
 AggregateFunction = Literal["count", "sum", "avg", "min", "max"]
+LocationType = Literal[
+    "fir_registration_location",
+    "crime_occurrence_location",
+    "present_residence",
+    "permanent_residence",
+    "unspecified",
+]
+PersonRole = Literal["accused", "victim", "complainant", "witness", "unspecified"]
+DateType = Literal[
+    "fir_registration_date",
+    "crime_occurrence_date",
+    "arrest_date",
+    "unspecified",
+]
+ResultGranularity = Literal["unique_person", "fir", "person_fir", "record", "unspecified"]
 
 
 class RetrievalValidationError(RuntimeError):
@@ -195,6 +210,25 @@ class UnderstandOutput(BaseModel):
         ),
     )
     aggregation: RouterAggregation | None = None
+    location_type: LocationType | None = Field(
+        default=None,
+        description=(
+            "Semantic location requested: FIR registration, crime occurrence, "
+            "present residence, permanent residence, or unspecified."
+        ),
+    )
+    person_role: PersonRole | None = Field(
+        default=None,
+        description="Role of the people asked about; do not assume when ambiguous.",
+    )
+    date_type: DateType | None = Field(
+        default=None,
+        description="Whether dates refer to FIR registration, crime occurrence, or arrest.",
+    )
+    result_granularity: ResultGranularity | None = Field(
+        default=None,
+        description="Whether the result counts unique people, FIRs, person-FIR links, or records.",
+    )
     needs_clarification: bool = False
     clarification_question: str | None = None
     notes: str = ""
@@ -257,4 +291,8 @@ class QueryPlan(BaseModel):
         default=None,
         description="Table whose rows one output row represents, when relevant.",
     )
+    location_type: LocationType | None = None
+    person_role: PersonRole | None = None
+    date_type: DateType | None = None
+    result_granularity: ResultGranularity | None = None
     notes: str = ""
