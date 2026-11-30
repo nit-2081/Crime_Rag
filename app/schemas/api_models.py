@@ -1,36 +1,32 @@
-"""Pydantic models for the FastAPI request/response contract.
-
-These models define the frontend-facing API only. Agent-internal structured
-outputs belong in ``agent_models.py`` and ``query_models.py``.
-"""
+"""Pydantic models for the chat API."""
 
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-ResponseStatus = Literal["ok", "clarification", "out_of_scope", "error"]
+ResponseStatus = Literal["ok", "error"]
 
 
 class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, description="User message.")
     conversation_id: str | None = Field(
         default=None,
-        description=(
-            "Existing conversation identifier. Omit or leave empty to start "
-            "a new conversation."
-        ),
-    )
-    message: str = Field(
-        min_length=1,
-        description="Natural-language message from the user.",
+        description="Existing conversation id; omitted to start a new conversation.",
     )
     model_id: str | None = Field(
         default=None,
-        description="Optional configured model id returned by GET /api/models.",
+        description="Configured model id from GET /api/models.",
     )
-    include_sql: bool = Field(
-        default=False,
-        description="Include generated parameterized SQL in successful response data.",
+    history: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description="Prior turns as {role, content} dicts.",
     )
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    conversation_id: str
+    status: ResponseStatus = "ok"
 
 
 class LLMModelOption(BaseModel):
@@ -43,29 +39,6 @@ class LLMModelOption(BaseModel):
 class LLMModelsResponse(BaseModel):
     models: list[LLMModelOption]
     default_model_id: str
-
-
-class ChatResponse(BaseModel):
-    conversation_id: str = Field(
-        description="Conversation identifier to send back on the next turn.",
-    )
-    answer: str = Field(description="Natural-language answer for the user.")
-    status: ResponseStatus = "ok"
-    data: dict[str, Any] | None = Field(
-        default=None,
-        description="Optional structured result payload (rows, plan, SQL, etc.).",
-    )
-
-
-class ConversationMessage(BaseModel):
-    role: Literal["user", "assistant", "system"]
-    content: str
-
-
-class ConversationHistory(BaseModel):
-    conversation_id: str
-    messages: list[ConversationMessage] = Field(default_factory=list)
-    status: ResponseStatus = "ok"
 
 
 class HealthResponse(BaseModel):
