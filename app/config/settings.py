@@ -13,6 +13,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 
+def _resolve(value: str) -> Path:
+    """Anchor a configured path at the project root when it is relative."""
+    path = Path(value)
+    return path if path.is_absolute() else BASE_DIR / path
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
@@ -38,7 +44,7 @@ class Settings(BaseSettings):
     # ---- Ollama ----
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = ""
-    embedding_model: str = ""
+    embedding_model: str = "nomic-embed-text"
 
     # ---- LLM provider routing: ollama | gemini | openrouter | openai ----
     # One provider serves every agent; nothing is mixed.
@@ -65,10 +71,14 @@ class Settings(BaseSettings):
 
     # ---- ChromaDB ----
     chroma_persist_directory: str = "./chroma_db"
+    chroma_collection: str = "knowledge"
+
+    # ---- Simple RAG ----
+    rag_enabled: bool = True
+    rag_top_k: int = 4
+    knowledge_base_dir: str = "./knowledge_base/documents"
 
     # ---- Conversation persistence ----
-    # Reserved for a non-SQLite checkpoint backend. Phase 7 uses the explicit
-    # GRAPH_CHECKPOINT_* settings below so the SQLite path is unambiguous.
     checkpoint_database_url: str = ""
     conversation_db_path: str = "./data/conversations.db"
 
@@ -105,6 +115,16 @@ class Settings(BaseSettings):
         if not path.is_absolute():
             path = BASE_DIR / path
         return path
+
+    @property
+    def chroma_path_resolved(self) -> Path:
+        """ChromaDB directory, relative paths anchored at the project root."""
+        return _resolve(self.chroma_persist_directory)
+
+    @property
+    def knowledge_base_path_resolved(self) -> Path:
+        """Knowledge base directory, relative paths anchored at the project root."""
+        return _resolve(self.knowledge_base_dir)
 
 
 @lru_cache
