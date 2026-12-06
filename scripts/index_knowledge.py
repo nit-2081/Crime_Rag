@@ -1,4 +1,4 @@
-"""Index the Markdown knowledge base into ChromaDB.
+"""Index the knowledge base into ChromaDB.
 
 Run after documents change:
 
@@ -10,6 +10,7 @@ This is a full rebuild. The rebuild is isolated in
 
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
 
@@ -22,6 +23,10 @@ from app.knowledge.vector_store import rebuild_collection  # noqa: E402
 
 
 def main() -> int:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(levelname)s %(name)s: %(message)s",
+    )
     documents = load_documents()
     print(f"Loaded {len(documents)} document(s)")
 

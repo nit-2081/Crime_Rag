@@ -78,6 +78,7 @@ class Settings(BaseSettings):
     rag_top_k: int = 4
     knowledge_base_dir: str = "./knowledge_base/documents"
     knowledge_base_schema_dir: str = "./knowledge_base/schema"
+    knowledge_base_master_data_dir: str = "./knowledge_base/master_data"
 
     # ---- Conversation persistence ----
     checkpoint_database_url: str = ""
@@ -131,6 +132,11 @@ class Settings(BaseSettings):
     def knowledge_base_schema_path_resolved(self) -> Path:
         """Schema directory (DBML), relative paths anchored at the project root."""
         return _resolve(self.knowledge_base_schema_dir)
+
+    @property
+    def knowledge_base_master_data_path_resolved(self) -> Path:
+        """Master-data directory (SQL), relative paths anchored at the project root."""
+        return _resolve(self.knowledge_base_master_data_dir)
 
 
 @lru_cache

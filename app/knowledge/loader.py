@@ -1,7 +1,8 @@
 """Load knowledge base documents for retrieval.
 
-Markdown documents come from ``knowledge_base/documents`` and the DBML schema
-from ``knowledge_base/schema``.
+Markdown documents come from ``knowledge_base/documents``, the DBML schema from
+``knowledge_base/schema`` and master-data SQL files from
+``knowledge_base/master_data``.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ def _read(directory: Path, pattern: str) -> list[dict[str, str]]:
 
 
 def load_documents() -> list[dict[str, str]]:
-    """Return ``[{source, text}]`` for Markdown docs and the DBML schema."""
+    """Return ``[{source, text}]`` for Markdown docs, DBML and master data."""
     settings = get_settings()
     directory = settings.knowledge_base_path_resolved
     if not directory.is_dir():
@@ -31,4 +32,7 @@ def load_documents() -> list[dict[str, str]]:
 
     documents = _read(directory, "*.md")
     documents.extend(_read(settings.knowledge_base_schema_path_resolved, "*.dbml"))
+    documents.extend(
+        _read(settings.knowledge_base_master_data_path_resolved, "*.sql")
+    )
     return documents

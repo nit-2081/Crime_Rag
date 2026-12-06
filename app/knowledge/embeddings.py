@@ -7,6 +7,7 @@ import httpx
 from app.config.settings import get_settings
 
 DEFAULT_EMBEDDING_MODEL = "nomic-embed-text"
+_MAX_BATCH_SIZE = 64
 
 
 class EmbeddingError(RuntimeError):
@@ -20,10 +21,17 @@ def _settings() -> tuple[str, str, int]:
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
-    """Embed a batch of texts; returns one vector per input in order."""
+    """Embed texts in batches; returns one vector per input in order."""
     if not texts:
         return []
 
+    vectors: list[list[float]] = []
+    for start in range(0, len(texts), _MAX_BATCH_SIZE):
+        vectors.extend(_embed_batch(texts[start:start + _MAX_BATCH_SIZE]))
+    return vectors
+
+
+def _embed_batch(texts: list[str]) -> list[list[float]]:
     base_url, model, timeout = _settings()
     try:
         response = httpx.post(
