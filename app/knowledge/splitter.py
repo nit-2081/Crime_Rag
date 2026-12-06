@@ -7,6 +7,8 @@ import re
 _MAX_CHARS = 900
 _OVERLAP_CHARS = 120
 _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
+_DBML_TABLE = re.compile(r"^Table\s+([A-Za-z0-9_.]+)\s*\{")
+_REFS_PER_CHUNK = 25
 
 
 def _sections(text: str) -> list[tuple[str, str]]:
@@ -60,10 +62,67 @@ def _split_body(body: str) -> list[str]:
     return chunks
 
 
+def _split_dbml(document: dict[str, str]) -> list[dict[str, str]]:
+    """One chunk per ``Table`` block, plus chunks of ``Ref`` lines."""
+    chunks: list[dict[str, str]] = []
+    table_lines: list[str] = []
+    table_name = ""
+    refs: list[str] = []
+
+    def flush_table() -> None:
+        if table_name and table_lines:
+            header = (
+                f"Table {table_name} (dbo) - column definitions, data types "
+                f"and primary key."
+            )
+            chunks.append(
+                {
+                    "source": document["source"],
+                    "heading": table_name,
+                    "text": header + "\n" + "\n".join(table_lines).strip(),
+                }
+            )
+
+    for line in document["text"].splitlines():
+        start = _DBML_TABLE.match(line.strip())
+        if start:
+            flush_table()
+            table_name = start.group(1).replace("dbo.", "")
+            table_lines = [line.strip()]
+            continue
+        if table_name:
+            table_lines.append(line)
+            if line.strip() == "}":
+                flush_table()
+                table_name = ""
+                table_lines = []
+            continue
+        if line.strip().startswith("Ref "):
+            refs.append(line.strip())
+
+    for index in range(0, len(refs), _REFS_PER_CHUNK):
+        part = refs[index:index + _REFS_PER_CHUNK]
+        header = (
+            "Database relationships between tables (documented; the schema "
+            "declares no foreign-key constraints):"
+        )
+        chunks.append(
+            {
+                "source": document["source"],
+                "heading": f"Relationships {index + 1}-{index + len(part)}",
+                "text": header + "\n" + "\n".join(part),
+            }
+        )
+    return chunks
+
+
 def split_documents(documents: list[dict[str, str]]) -> list[dict[str, str]]:
     """Return chunk dicts with ``source``, ``heading`` and ``text``."""
     chunks: list[dict[str, str]] = []
     for document in documents:
+        if document["source"].lower().endswith(".dbml"):
+            chunks.extend(_split_dbml(document))
+            continue
         for heading, body in _sections(document["text"]):
             for part in _split_body(body):
                 chunks.append(

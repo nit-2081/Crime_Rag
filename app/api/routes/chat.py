@@ -38,6 +38,8 @@ SYSTEM_PROMPT = (
 
 _RAG_INSTRUCTIONS = (
     "\n\nAnswer using the retrieved knowledge below when it is relevant. "
+    "When schema or relationship information is retrieved, use it to choose "
+    "tables and join columns, and respect any exclusions it states. "
     "If the knowledge does not contain the answer, say that you could not "
     "find it in the knowledge base instead of guessing."
 )

@@ -1,0 +1,5985 @@
+USE [DB_ICDS_CrimeKundli]
+GO
+/****** Object:  Table [dbo].[AccussedDisposal]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AccussedDisposal](
+	[AccussedDisposalCode] [smallint] NOT NULL,
+	[AccussedDisposalName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AccussedDisposalCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[AcquittalReason]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AcquittalReason](
+	[AcquittalReasonCode] [smallint] NOT NULL,
+	[AcquittalReasonName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AcquittalReasonCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Act_Extra_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Act_Extra_Log](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](50) NULL,
+	[Afpis_PIN] [nvarchar](50) NULL,
+	[RecordType] [nvarchar](10) NULL,
+	[DossierNo] [bigint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CYear] [int] NULL,
+	[SNo] [int] NULL,
+	[CaseType] [nvarchar](100) NULL,
+	[FIR_No] [nvarchar](100) NULL,
+	[FIR_Date] [datetime] NULL,
+	[FIR_Year] [int] NULL,
+	[FullFirNo] [nvarchar](200) NULL,
+	[FIR_District] [nvarchar](200) NULL,
+	[FIR_PS] [nvarchar](200) NULL,
+	[DistrictPS] [nvarchar](500) NULL,
+	[Act_Sections] [nvarchar](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ActDetails]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ActDetails](
+	[Act_ID] [int] NOT NULL,
+	[Act_Code] [nvarchar](4) NULL,
+	[Act_Details] [nvarchar](max) NOT NULL,
+	[Status] [nvarchar](1) NOT NULL,
+	[ShortForm] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Act_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ActDetails_NCRB]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ActDetails_NCRB](
+	[Act_ID] [int] NOT NULL,
+	[Act_Details] [nvarchar](max) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Act_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[AddressType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AddressType](
+	[AddressTypeCode] [smallint] NOT NULL,
+	[AddressTypeName] [nvarchar](15) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AddressTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[AppealBy]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[AppealBy](
+	[AppealByCode] [smallint] NOT NULL,
+	[AppealByName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AppealByCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Association]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Association](
+	[AssociationCode] [int] NOT NULL,
+	[AssociationName] [nvarchar](40) NOT NULL,
+ CONSTRAINT [PK_Association] PRIMARY KEY CLUSTERED 
+(
+	[AssociationCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[BCCategory]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BCCategory](
+	[BCCategoryCode] [smallint] NOT NULL,
+	[BCCategoryName] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BCCategoryCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[BCStatus]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BCStatus](
+	[BCStatusCode] [smallint] NOT NULL,
+	[BCStatusName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BCStatusCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Beard]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Beard](
+	[BeardCode] [smallint] NOT NULL,
+	[BeardName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BeardCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[BodyPart]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BodyPart](
+	[BodyPartCode] [smallint] NOT NULL,
+	[BodyPartName] [nvarchar](35) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BodyPartCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Built]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Built](
+	[BuiltCode] [smallint] NOT NULL,
+	[BuiltName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BuiltCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CadbRecordStatus]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CadbRecordStatus](
+	[StatusCode] [smallint] NOT NULL,
+	[StatusName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[StatusCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Case]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Case](
+	[CaseCode] [smallint] NOT NULL,
+	[CaseName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CaseCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CaseDisposal]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CaseDisposal](
+	[CaseDisposalCode] [smallint] NOT NULL,
+	[CaseDisposalName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CaseDisposalCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CaseNoType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CaseNoType](
+	[CaseNoTypeCode] [smallint] NOT NULL,
+	[CaseNoTypeName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CaseNoTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CaseType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CaseType](
+	[CaseTypeCode] [smallint] NOT NULL,
+	[CaseTypeName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CaseTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Caste]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Caste](
+	[CasteCode] [smallint] NOT NULL,
+	[CasteName] [nvarchar](80) NOT NULL,
+	[CasteCode_Dossier] [smallint] NOT NULL,
+	[CasteCode_Cctns] [smallint] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CasteCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Caste_CCTNS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Caste_CCTNS](
+	[CasteCode] [smallint] NOT NULL,
+	[CasteName] [nvarchar](80) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CasteCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Caste_Dossier]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Caste_Dossier](
+	[CasteCode] [smallint] NOT NULL,
+	[CasteName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CasteCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CasteTribe]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CasteTribe](
+	[CasteCode] [smallint] NOT NULL,
+	[CasteName] [nvarchar](100) NOT NULL,
+	[CCNTS_CasteCode] [smallint] NOT NULL,
+	[CCNTS_CasteName] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CasteCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CharacterAssumed]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CharacterAssumed](
+	[CharacterAssumedCode] [smallint] NOT NULL,
+	[CharacterAssumedName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CharacterAssumedCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Chin]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Chin](
+	[ChinCode] [smallint] NOT NULL,
+	[ChinName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ChinCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Color]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Color](
+	[ColorCode] [smallint] NOT NULL,
+	[ColorName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ColorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Complexion]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Complexion](
+	[ComplexionCode] [smallint] NOT NULL,
+	[ComplexionName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ComplexionCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Conveyance]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Conveyance](
+	[ConveyanceCode] [smallint] NOT NULL,
+	[ConveyanceName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ConveyanceCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Court]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Court](
+	[Court_Code] [smallint] NOT NULL,
+	[Court_Name] [nvarchar](120) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Court_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CrimeMajor]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CrimeMajor](
+	[MajorCode] [smallint] NOT NULL,
+	[MajorDetail] [nvarchar](100) NOT NULL,
+	[DossierRequired] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CrimeMethod]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CrimeMethod](
+	[MajorCode] [smallint] NOT NULL,
+	[MethodCode] [smallint] NOT NULL,
+	[MethodDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC,
+	[MethodCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CrimeMinor]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CrimeMinor](
+	[MajorCode] [smallint] NOT NULL,
+	[MinorCode] [smallint] NOT NULL,
+	[MinorDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC,
+	[MinorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CrimeMotive]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CrimeMotive](
+	[MotiveCode] [smallint] NOT NULL,
+	[MotiveDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MotiveCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CrimeSpecialFeature]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CrimeSpecialFeature](
+	[SFeatureCode] [smallint] NOT NULL,
+	[SFeatureDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SFeatureCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CriminalType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CriminalType](
+	[CriminalTypeCode] [smallint] NOT NULL,
+	[CriminalTypeName] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CriminalTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[CRIS_Query]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[CRIS_Query](
+	[ID] [nvarchar](30) NULL,
+	[Device_Code] [int] NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Address] [nvarchar](250) NULL,
+	[FIndex] [smallint] NULL,
+	[type] [smallint] NULL,
+	[finger] [varbinary](max) NULL,
+	[face] [varbinary](max) NULL,
+	[Status] [varchar](1) NOT NULL,
+	[TIN] [nvarchar](35) NULL,
+	[TimeTaken] [nvarchar](20) NULL,
+	[Score] [varchar](5) NULL,
+	[UserName] [nvarchar](50) NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[dedup]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[dedup](
+	[DPID] [bigint] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[DeDup_Type]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DeDup_Type](
+	[DeDup_Code] [smallint] NOT NULL,
+	[DeDup_Name] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[DeDup_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Deformity]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Deformity](
+	[DeformityCode] [smallint] NOT NULL,
+	[DeformityName] [nvarchar](40) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[DeformityCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[DisposalNature]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DisposalNature](
+	[DisposalNatureCode] [smallint] NOT NULL,
+	[DisposalNatureName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[DisposalNatureCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[District]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[District](
+	[State_Code] [smallint] NOT NULL,
+	[District_Code] [smallint] NOT NULL,
+	[District_Name] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[State_Code] ASC,
+	[District_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[District_Data_Scrb]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[District_Data_Scrb](
+	[CRNo] [nvarchar](255) NULL,
+	[FIR_No_CDS] [nvarchar](255) NULL,
+	[FIR_Year_CDS] [nvarchar](255) NULL,
+	[District_Name_CDS] [nvarchar](255) NULL,
+	[PS_Name_CDS] [nvarchar](255) NULL,
+	[FullName_CDS] [nvarchar](255) NULL,
+	[Parentage_CDS] [nvarchar](255) NULL,
+	[Application Name] [nvarchar](255) NULL,
+	[Status] [nvarchar](255) NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[District_PS_AFIS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[District_PS_AFIS](
+	[ids] [numeric](18, 0) NOT NULL,
+	[DP_Code] [nvarchar](50) NULL,
+	[password] [nvarchar](50) NULL,
+	[PS_Name] [nvarchar](50) NULL,
+	[ps_address] [nvarchar](50) NULL,
+	[District_Name] [nvarchar](50) NULL,
+	[State_Code] [nvarchar](10) NULL,
+	[CDate Time] [datetime] NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[DossierApproveRejectRemark]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[DossierApproveRejectRemark](
+	[Remark_Code] [smallint] NOT NULL,
+	[Remark_Name] [nvarchar](30) NOT NULL,
+	[Remark_Status] [varchar](1) NOT NULL,
+	[SequenceTag] [smallint] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Remark_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Dress]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Dress](
+	[DressCode] [smallint] NOT NULL,
+	[DressName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[DressCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Education]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Education](
+	[EducationCode] [smallint] NOT NULL,
+	[EducationName] [nvarchar](40) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[EducationCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[EntryExit]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[EntryExit](
+	[EntryCode] [smallint] NOT NULL,
+	[EntryName] [nvarchar](60) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[EntryCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Eye]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Eye](
+	[EyeCode] [smallint] NOT NULL,
+	[EyeName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[EyeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Face]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Face](
+	[FaceCode] [smallint] NOT NULL,
+	[FaceName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[FaceCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[FingerReason]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[FingerReason](
+	[FReason_ID] [int] NOT NULL,
+	[FReason_Name] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[FReason_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ForeHead]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ForeHead](
+	[ForeHeadCode] [smallint] NOT NULL,
+	[ForeHeadName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ForeHeadCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[GangName_Wrong]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[GangName_Wrong](
+	[GangName] [nvarchar](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Gender]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Gender](
+	[GenderCode] [smallint] NOT NULL,
+	[GenderName] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[GenderCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Habit]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Habit](
+	[HabitCode] [smallint] NOT NULL,
+	[HabitName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[HabitCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Hair]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Hair](
+	[HairCode] [smallint] NOT NULL,
+	[HairName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[HairCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[InputType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[InputType](
+	[InputType_Code] [smallint] NOT NULL,
+	[InputType_Name] [nvarchar](50) NULL,
+	[InputOnlyFile] [varchar](1) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[InputType_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Jail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Jail](
+	[Jail_Code] [smallint] NOT NULL,
+	[Jail_Name] [nvarchar](50) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Jail_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Language]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Language](
+	[LanguageCode] [smallint] NOT NULL,
+	[LanguageName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[LanguageCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[LanguageDialect]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[LanguageDialect](
+	[LanguageDialectCode] [smallint] NOT NULL,
+	[LanguageDialectName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[LanguageDialectCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[LatentType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[LatentType](
+	[LatentTypeCode] [smallint] NOT NULL,
+	[LatentTypeName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[LatentTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[MaritalStatus]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[MaritalStatus](
+	[MaritalCode] [smallint] NOT NULL,
+	[MaritalName] [nvarchar](15) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MaritalCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[MatcherType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[MatcherType](
+	[MatcherTypeCode] [smallint] NOT NULL,
+	[MatcherTypeName] [nvarchar](20) NOT NULL,
+	[TemplateTableName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MatcherTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Moustaches]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Moustaches](
+	[MoustachesCode] [smallint] NOT NULL,
+	[MoustachesName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MoustachesCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Mouth]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Mouth](
+	[MouthCode] [smallint] NOT NULL,
+	[MouthName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MouthCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Nationality]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Nationality](
+	[Nation_ID] [smallint] NOT NULL,
+	[Nation_Name] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Nation_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Nose]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Nose](
+	[NoseCode] [smallint] NOT NULL,
+	[NoseName] [nvarchar](40) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[NoseCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Occupation]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Occupation](
+	[OccupationCode] [smallint] NOT NULL,
+	[OccupationName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[OccupationCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OccurrenceMajor]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OccurrenceMajor](
+	[MajorCode] [smallint] NOT NULL,
+	[MajorDetail] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OccurrenceMinor]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OccurrenceMinor](
+	[MajorCode] [smallint] NOT NULL,
+	[MinorCode] [smallint] NOT NULL,
+	[MinorDetail] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC,
+	[MinorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Offence]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Offence](
+	[Offence_Code] [int] NOT NULL,
+	[Code] [nvarchar](20) NULL,
+	[Offence_Name] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Offence_Code] ASC,
+	[Offence_Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OffenceWiseSearch]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OffenceWiseSearch](
+	[Section_Code] [int] NOT NULL,
+	[Section_Name] [nvarchar](50) NULL,
+	[Section_Detail_BNS] [nvarchar](max) NULL,
+	[Section_Detail_Other] [nvarchar](max) NULL,
+	[Section_Srch] [nvarchar](max) NULL,
+	[Section_Exclude] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Section_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OffenceWiseSearch_2026]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OffenceWiseSearch_2026](
+	[Section_Code] [int] NOT NULL,
+	[Section_Name] [nvarchar](50) NULL,
+	[Section_Detail_BNS] [nvarchar](max) NULL,
+	[Section_Detail_IPC-ACT] [nvarchar](max) NULL,
+	[Section_Match_BNS] [nvarchar](max) NULL,
+	[Section_Match_IPC-ACT] [nvarchar](max) NULL,
+	[Section_Srch_All] [nvarchar](max) NULL,
+	[Section_Srch_Exclude] [nvarchar](max) NULL,
+	[Section_Like] [nvarchar](max) NULL,
+	[IsActive] [varchar](1) NULL,
+	[CrimeHead_Priority] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Section_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Pahar]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Pahar](
+	[PaharCode] [smallint] NOT NULL,
+	[PaharDetail] [nvarchar](100) NOT NULL,
+	[PaharDetail_Hindi] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PaharCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Posting]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Posting](
+	[PostingCode] [smallint] NOT NULL,
+	[PostingName] [nvarchar](80) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PostingCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PropertyMajor]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PropertyMajor](
+	[MajorCode] [int] NOT NULL,
+	[MajorDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PropertyMinor]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PropertyMinor](
+	[MajorCode] [int] NOT NULL,
+	[MinorCode] [int] NOT NULL,
+	[MinorDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MajorCode] ASC,
+	[MinorCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PS](
+	[State_Code] [smallint] NOT NULL,
+	[District_Code] [smallint] NOT NULL,
+	[PS_Code] [smallint] NOT NULL,
+	[PS_Name] [nvarchar](100) NOT NULL,
+	[IsActive] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[State_Code] ASC,
+	[District_Code] ASC,
+	[PS_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PS_ConvictMapping]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PS_ConvictMapping](
+	[AFIS_PS_Name] [nvarchar](100) NOT NULL,
+	[CK_PS_Name] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AFIS_PS_Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PS_Edit]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PS_Edit](
+	[PS_Name] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PS_Name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Punishment]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Punishment](
+	[PunishmentCode] [smallint] NOT NULL,
+	[PunishmentName] [nvarchar](50) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PunishmentCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Query]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Query](
+	[CR_NO] [bigint] NOT NULL,
+	[PIN] [date] NOT NULL,
+	[Status] [date] NOT NULL,
+	[Remark] [date] NULL,
+	[Remark_Merge] [date] NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Rank]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Rank](
+	[Rank_Code] [smallint] NOT NULL,
+	[Rank_Tag] [nvarchar](30) NULL,
+	[Rank_Name] [nvarchar](100) NOT NULL,
+	[Rank_Status] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Rank_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RecordType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RecordType](
+	[RecordTypeCode] [smallint] NOT NULL,
+	[RecordType] [nvarchar](2) NOT NULL,
+	[RecordTypeName] [nvarchar](20) NOT NULL,
+	[IsTenPrint] [varchar](1) NOT NULL,
+	[IsLatent] [varchar](1) NOT NULL,
+	[OrderCode] [smallint] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RecordTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RecordType_NCRB]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RecordType_NCRB](
+	[NCRB_RecordTypeCode] [smallint] NOT NULL,
+	[NCRB_RecordTypeName] [nvarchar](20) NOT NULL,
+	[CK_RecordType] [nvarchar](2) NOT NULL,
+	[IsActive] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[NCRB_RecordTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Relation]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Relation](
+	[RelationCode] [smallint] NOT NULL,
+	[RelationName] [nvarchar](40) NOT NULL,
+	[RelationSeqNo] [smallint] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RelationCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Religion]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Religion](
+	[ReligionCode] [smallint] NOT NULL,
+	[ReligionName] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReligionCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[RQT]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[RQT](
+	[State_Code] [smallint] NOT NULL,
+	[District_Code] [smallint] NOT NULL,
+	[PS_Code] [smallint] NOT NULL,
+	[PS_Name] [nvarchar](100) NOT NULL,
+	[IP_Address] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[State_Code] ASC,
+	[District_Code] ASC,
+	[PS_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SectionDetails]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SectionDetails](
+	[Section_ID] [int] NOT NULL,
+	[ACT_ID] [int] NOT NULL,
+	[Section] [nvarchar](20) NOT NULL,
+	[Section_Details] [nvarchar](max) NULL,
+	[Section_Code] [nvarchar](25) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[Section_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SpecialNote]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SpecialNote](
+	[SpecialNoteCode] [smallint] NOT NULL,
+	[SpecialNoteName] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SpecialNoteCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[SpecialUnits]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[SpecialUnits](
+	[SU_Code] [smallint] NOT NULL,
+	[SU_Name] [nvarchar](100) NOT NULL,
+	[SU_Status] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SU_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Speech]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Speech](
+	[SpeechCode] [smallint] NOT NULL,
+	[SpeechName] [nvarchar](30) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SpeechCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[State]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[State](
+	[State_Code] [smallint] NOT NULL,
+	[State_Name] [nvarchar](100) NULL,
+	[Icon] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[State_Code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[StatusAccused]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[StatusAccused](
+	[StatusCode] [smallint] NOT NULL,
+	[StatusName] [nvarchar](60) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[StatusCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[StatusCase]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[StatusCase](
+	[StatusCode] [smallint] NOT NULL,
+	[StatusName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[StatusCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAbsconderDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAbsconderDetail](
+	[PID] [bigint] NOT NULL,
+	[Letter_Received] [nvarchar](100) NULL,
+	[Letter_No] [nvarchar](30) NULL,
+	[Letter_Date] [datetime] NULL,
+	[Absconding_Date] [datetime] NULL,
+	[Ab_State] [smallint] NULL,
+	[Ab_District] [smallint] NULL,
+	[Ab_PS] [smallint] NULL,
+	[CaseType_A] [nvarchar](7) NULL,
+	[fir_no_A] [nvarchar](60) NULL,
+	[arr_state_code_A] [smallint] NULL,
+	[arr_district_code_A] [smallint] NULL,
+	[arr_ps_code_A] [smallint] NULL,
+	[arr_ioname_A] [nvarchar](50) NULL,
+	[arr_iorank_A] [smallint] NULL,
+	[arr_iobelt_a] [nvarchar](15) NULL,
+	[pcn_no_A] [nvarchar](20) NULL,
+	[fir_date_A] [datetime] NULL,
+	[date_of_arrest_A] [datetime] NULL,
+ CONSTRAINT [tblabsconderdetail_pkey] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAddNodeToDeDupMatcher]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAddNodeToDeDupMatcher](
+	[PID] [bigint] NOT NULL,
+	[BiometricType] [smallint] NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Remark] [nvarchar](150) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[BiometricType] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_CaseDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_CaseDetail](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[SNo] [int] NOT NULL,
+	[CaseNoType] [int] NULL,
+	[FirNo] [nvarchar](100) NULL,
+	[FirDateYear] [nvarchar](50) NULL,
+	[FirDate] [datetime] NULL,
+	[FirYear] [nvarchar](4) NULL,
+	[ArrestDateYear] [nvarchar](50) NULL,
+	[ArrestDate] [datetime] NULL,
+	[PS_Name] [nvarchar](80) NULL,
+	[Other_PS_Name] [nvarchar](80) NULL,
+	[UnderSection] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[PIN] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_ConvictionDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_ConvictionDetail](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[SNo] [int] NOT NULL,
+	[ConvictedName] [nvarchar](200) NULL,
+	[CaseNoType] [int] NULL,
+	[FirNo] [nvarchar](100) NULL,
+	[FirDateYear] [nvarchar](50) NULL,
+	[FirDate] [datetime] NULL,
+	[FirYear] [nvarchar](4) NULL,
+	[ConvictDateYear] [nvarchar](50) NULL,
+	[ConvictDate] [datetime] NULL,
+	[ConvictYear] [nvarchar](4) NULL,
+	[PS_Name] [nvarchar](80) NULL,
+	[Other_PS_Name] [nvarchar](80) NULL,
+	[UnderSection] [nvarchar](max) NULL,
+	[CourtStatement] [nvarchar](max) NULL,
+	[CourtStatement_CMC] [nvarchar](max) NULL,
+	[IO_Detail] [varchar](100) NULL,
+	[Jail_AdminNo] [nvarchar](20) NULL,
+	[Jail_Name] [nvarchar](100) NULL,
+	[Jail_District] [nvarchar](80) NULL,
+	[JudgeDesig] [nvarchar](80) NULL,
+	[CourtName] [nvarchar](80) NULL,
+	[JudgeName] [nvarchar](80) NULL,
+	[PF_No] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[PIN] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_Demographic]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_Demographic](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[FullName] [nvarchar](100) NULL,
+	[Alias1] [nvarchar](100) NULL,
+	[Alias2] [nvarchar](100) NULL,
+	[Parentage] [nvarchar](100) NULL,
+	[ParentageAlias1] [nvarchar](100) NULL,
+	[ParentageAlias2] [nvarchar](100) NULL,
+	[Address1] [nvarchar](max) NULL,
+	[Address2] [nvarchar](max) NULL,
+	[GenderCode] [int] NULL,
+	[BuiltCode] [int] NULL,
+	[AgeAsOn] [datetime] NULL,
+	[Age] [int] NULL,
+	[Height_Feet] [nvarchar](4) NULL,
+	[Height_Inch] [nvarchar](4) NULL,
+	[Height_CM] [nvarchar](6) NULL,
+	[NationCode] [int] NULL,
+	[IDMark] [nvarchar](100) NULL,
+	[Deformitry] [nvarchar](100) NULL,
+	[CriminalTypeCode] [int] NULL,
+	[Identified] [varchar](1) NULL,
+	[IO_Name] [nvarchar](200) NULL,
+	[IO_Rank] [nvarchar](100) NULL,
+	[IO_DistrictCode] [int] NULL,
+	[IO_PSCode] [int] NULL,
+	[IO_PSName] [nvarchar](150) NULL,
+	[SpecialNote] [varchar](1) NULL,
+	[SN_TypeCode] [int] NULL,
+	[SN_DistrictCode] [int] NULL,
+	[SN_PSCode] [int] NULL,
+	[SN_Details] [nvarchar](max) NULL,
+	[TakenBy_Name] [nvarchar](200) NULL,
+	[TakenBy_Rank] [nvarchar](100) NULL,
+	[TakenBy_DistrictCode] [int] NULL,
+	[TakenBy_PSCode] [int] NULL,
+	[AddressUsed_Afpis] [varchar](1) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_Demographic_Latent]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_Demographic_Latent](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[TypeOfPrint] [varchar](50) NULL,
+	[StateCode] [smallint] NULL,
+	[DistrictCode] [smallint] NULL,
+	[PSCode] [smallint] NULL,
+	[Other_StateName] [varchar](50) NULL,
+	[Other_DistrictName] [varchar](100) NULL,
+	[Other_PSName] [varchar](100) NULL,
+	[CaseNoType] [smallint] NULL,
+	[CaseNo] [nvarchar](100) NULL,
+	[UnderSection] [nvarchar](100) NULL,
+	[FIR_Date] [nvarchar](30) NULL,
+	[FPB_FileNo] [varchar](150) NULL,
+	[LPDevelopedBy] [varchar](200) NULL,
+	[InspectionDate] [datetime] NULL,
+	[ExpretName] [varchar](100) NULL,
+	[Soc_Ref_No] [varchar](100) NULL,
+	[Specialnote] [varchar](500) NULL,
+	[Nomenclature] [varchar](200) NULL,
+	[CreatedBy_AFPIS] [smallint] NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_Demographic_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_Demographic_Log](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[FullName] [nvarchar](100) NULL,
+	[Alias1] [nvarchar](100) NULL,
+	[Alias2] [nvarchar](100) NULL,
+	[Parentage] [nvarchar](100) NULL,
+	[ParentageAlias1] [nvarchar](100) NULL,
+	[ParentageAlias2] [nvarchar](100) NULL,
+	[Address1] [nvarchar](max) NULL,
+	[Address2] [nvarchar](max) NULL,
+	[GenderCode] [int] NULL,
+	[BuiltCode] [int] NULL,
+	[AgeAsOn] [datetime] NULL,
+	[Age] [int] NULL,
+	[Height_Feet] [nvarchar](4) NULL,
+	[Height_Inch] [nvarchar](4) NULL,
+	[Height_CM] [nvarchar](6) NULL,
+	[NationCode] [int] NULL,
+	[IDMark] [nvarchar](100) NULL,
+	[Deformitry] [nvarchar](100) NULL,
+	[CriminalTypeCode] [int] NULL,
+	[Identified] [varchar](1) NULL,
+	[IO_Name] [nvarchar](200) NULL,
+	[IO_Rank] [nvarchar](100) NULL,
+	[IO_DistrictCode] [int] NULL,
+	[IO_PSCode] [int] NULL,
+	[IO_PSName] [nvarchar](150) NULL,
+	[SpecialNote] [varchar](1) NULL,
+	[SN_TypeCode] [int] NULL,
+	[SN_DistrictCode] [int] NULL,
+	[SN_PSCode] [int] NULL,
+	[SN_Details] [nvarchar](max) NULL,
+	[TakenBy_Name] [nvarchar](200) NULL,
+	[TakenBy_Rank] [nvarchar](100) NULL,
+	[TakenBy_DistrictCode] [int] NULL,
+	[TakenBy_PSCode] [int] NULL,
+	[AddressUsed_Afpis] [varchar](1) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_Fingerprint]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_Fingerprint](
+	[PID] [int] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[Rolled0] [varbinary](max) NULL,
+	[Rolled1] [varbinary](max) NULL,
+	[Rolled2] [varbinary](max) NULL,
+	[Rolled3] [varbinary](max) NULL,
+	[Rolled4] [varbinary](max) NULL,
+	[Rolled5] [varbinary](max) NULL,
+	[Rolled6] [varbinary](max) NULL,
+	[Rolled7] [varbinary](max) NULL,
+	[Rolled8] [varbinary](max) NULL,
+	[Rolled9] [varbinary](max) NULL,
+	[Plain0] [varbinary](max) NULL,
+	[Plain5] [varbinary](max) NULL,
+	[Slap0] [varbinary](max) NULL,
+	[Slap1] [varbinary](max) NULL,
+	[Palm0] [varbinary](max) NULL,
+	[Palm1] [varbinary](max) NULL,
+	[Palm2] [varbinary](max) NULL,
+	[Palm3] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_LatentDemographic]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_LatentDemographic](
+	[int_Id] [bigint] NULL,
+	[PIN] [varchar](200) NOT NULL,
+	[Districtname] [varchar](100) NULL,
+	[Psname] [varchar](100) NULL,
+	[Soc_Ref_No] [varchar](100) NULL,
+	[dtcase_fir] [varchar](20) NULL,
+	[FPBFileNo] [varchar](700) NULL,
+	[LPDevelopedBy] [varchar](200) NULL,
+	[InspectionDate] [datetime] NULL,
+	[Section] [nchar](50) NULL,
+	[expretname] [varchar](100) NULL,
+	[Specialnote] [varchar](500) NULL,
+	[UserCode] [int] NULL,
+	[Created_Date] [datetime] NULL,
+	[CaseNo] [varchar](100) NULL,
+	[Nomenclature] [varchar](200) NULL,
+	[CaseName] [varchar](50) NULL,
+	[TypeofPrint] [varchar](50) NULL,
+	[State] [varchar](50) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFIS_PINRecord]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFIS_PINRecord](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[TIN] [nvarchar](50) NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[Mode] [nvarchar](30) NULL,
+	[SType] [nvarchar](5) NULL,
+	[Photo] [varbinary](max) NULL,
+	[PrimaryCode] [nvarchar](10) NULL,
+	[SecondaryCode] [nvarchar](10) NULL,
+	[UserCode] [int] NULL,
+	[UserID] [nvarchar](50) NULL,
+	[UserName] [nvarchar](50) NULL,
+	[CDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblAFPIS_Verifier]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblAFPIS_Verifier](
+	[SPIN] [nvarchar](18) NULL,
+	[DPIN] [nvarchar](18) NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_AccussedDisposal]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_AccussedDisposal](
+	[PID] [bigint] NOT NULL,
+	[ArrestPID] [int] NOT NULL,
+	[CourtCaseNo] [nvarchar](20) NULL,
+	[RCN] [nvarchar](20) NULL,
+	[NCN] [nvarchar](20) NULL,
+	[PunishmentCodes] [nvarchar](150) NULL,
+	[DisposalType] [smallint] NULL,
+	[PunishYears] [smallint] NULL,
+	[PunishMonths] [smallint] NULL,
+	[PunishDays] [smallint] NULL,
+	[FineAmount] [nvarchar](15) NULL,
+	[BondYears] [smallint] NULL,
+	[BondMonths] [smallint] NULL,
+	[BondDays] [smallint] NULL,
+	[BondAmount] [nvarchar](15) NULL,
+	[ActCodes] [nvarchar](max) NULL,
+	[ActNames] [nvarchar](max) NULL,
+	[UnderSections] [nvarchar](max) NULL,
+	[IsCompensation] [nvarchar](1) NULL,
+	[CompTo] [smallint] NULL,
+	[CompBy] [nvarchar](50) NULL,
+	[CompOrderNo] [nvarchar](20) NULL,
+	[CompAmount] [nvarchar](15) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_AccussedDisposal_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_AccussedDisposal_Log](
+	[PID] [int] NOT NULL,
+	[ArrestPID] [int] NOT NULL,
+	[CourtCaseNo] [nvarchar](20) NULL,
+	[RCN] [nvarchar](20) NULL,
+	[NCN] [nvarchar](20) NULL,
+	[PunishmentCodes] [nvarchar](150) NULL,
+	[DisposalType] [smallint] NULL,
+	[PunishYears] [smallint] NULL,
+	[PunishMonths] [smallint] NULL,
+	[PunishDays] [smallint] NULL,
+	[FineAmount] [nvarchar](15) NULL,
+	[BondYears] [smallint] NULL,
+	[BondMonths] [smallint] NULL,
+	[BondDays] [smallint] NULL,
+	[BondAmount] [nvarchar](15) NULL,
+	[ActCodes] [nvarchar](max) NULL,
+	[ActNames] [nvarchar](max) NULL,
+	[UnderSections] [nvarchar](max) NULL,
+	[IsCompensation] [nvarchar](1) NULL,
+	[CompTo] [smallint] NULL,
+	[CompBy] [nvarchar](50) NULL,
+	[CompOrderNo] [nvarchar](20) NULL,
+	[CompAmount] [nvarchar](15) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Associate]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Associate](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[PrisonID] [nvarchar](50) NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[AssociateCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](30) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Associate_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Associate_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[PrisonID] [nvarchar](50) NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[AssociateCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](30) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CloseRelative]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CloseRelative](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CloseRelative_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CloseRelative_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CourtDisposal]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CourtDisposal](
+	[PID] [bigint] NOT NULL,
+	[SNo] [int] NOT NULL,
+	[ConvictedName] [nvarchar](100) NULL,
+	[CourtCaseNo] [nvarchar](20) NULL,
+	[CourtType] [smallint] NULL,
+	[CourtDistrict] [nvarchar](100) NULL,
+	[CourtName] [nvarchar](50) NULL,
+	[ChargeSheetNo] [nvarchar](20) NULL,
+	[ChargeSheetDate] [date] NULL,
+	[FramingDate] [date] NULL,
+	[JudgeName] [nvarchar](50) NULL,
+	[JudgeDesignation] [nvarchar](100) NULL,
+	[JudgementDate] [date] NULL,
+	[JudgementYear] [varchar](4) NULL,
+	[JailDistrict] [nvarchar](100) NULL,
+	[JailName] [nvarchar](100) NULL,
+	[JailAdmNo] [nvarchar](50) NULL,
+	[DisposalNature] [smallint] NULL,
+	[CaseType] [smallint] NULL,
+	[AcquittalReason] [smallint] NULL,
+	[AppealPreferred] [nvarchar](1) NULL,
+	[AppealBy] [smallint] NULL,
+	[AppealPeriod] [nvarchar](50) NULL,
+	[CaseDisposalType] [smallint] NULL,
+	[ProsecutorName] [nvarchar](50) NULL,
+	[RelevantDocument] [nvarchar](1) NULL,
+	[RelevantDocumentPath] [nvarchar](150) NULL,
+	[RelevantDocumentFile] [varbinary](max) NULL,
+	[RelevantDocumentDesc] [smallint] NULL,
+	[CourtForm] [nvarchar](1) NULL,
+	[CourtFormPath] [nvarchar](150) NULL,
+	[CourtFormFile] [varbinary](max) NULL,
+	[CourtFormDesc] [smallint] NULL,
+	[Stricture] [nvarchar](250) NULL,
+	[Remark] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CourtDisposal_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CourtDisposal_Log](
+	[PID] [bigint] NOT NULL,
+	[SNo] [int] NOT NULL,
+	[ConvictedName] [nvarchar](100) NULL,
+	[CourtCaseNo] [nvarchar](20) NULL,
+	[CourtType] [smallint] NULL,
+	[CourtDistrict] [nvarchar](100) NULL,
+	[CourtName] [nvarchar](50) NULL,
+	[ChargeSheetNo] [nvarchar](20) NULL,
+	[ChargeSheetDate] [date] NULL,
+	[FramingDate] [date] NULL,
+	[JudgeName] [nvarchar](50) NULL,
+	[JudgeDesignation] [nvarchar](100) NULL,
+	[JudgementDate] [date] NULL,
+	[JudgementYear] [varchar](4) NULL,
+	[JailDistrict] [nvarchar](100) NULL,
+	[JailName] [nvarchar](100) NULL,
+	[JailAdmNo] [nvarchar](50) NULL,
+	[DisposalNature] [smallint] NULL,
+	[CaseType] [smallint] NULL,
+	[AcquittalReason] [smallint] NULL,
+	[AppealPreferred] [nvarchar](1) NULL,
+	[AppealBy] [smallint] NULL,
+	[AppealPeriod] [nvarchar](50) NULL,
+	[CaseDisposalType] [smallint] NULL,
+	[ProsecutorName] [nvarchar](50) NULL,
+	[RelevantDocument] [nvarchar](1) NULL,
+	[RelevantDocumentPath] [nvarchar](150) NULL,
+	[RelevantDocumentFile] [varbinary](max) NULL,
+	[RelevantDocumentDesc] [smallint] NULL,
+	[CourtForm] [nvarchar](1) NULL,
+	[CourtFormPath] [nvarchar](150) NULL,
+	[CourtFormFile] [varbinary](max) NULL,
+	[CourtFormDesc] [smallint] NULL,
+	[Stricture] [nvarchar](250) NULL,
+	[Remark] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CourtDisposal_Old]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CourtDisposal_Old](
+	[PID] [bigint] NOT NULL,
+	[SNo] [int] NOT NULL,
+	[CourtCaseNo] [nvarchar](20) NULL,
+	[CourtType] [smallint] NULL,
+	[CourtName] [nvarchar](50) NULL,
+	[ChargeSheetNo] [nvarchar](20) NULL,
+	[ChargeSheetDate] [date] NULL,
+	[FramingDate] [date] NULL,
+	[JudgeName] [nvarchar](50) NULL,
+	[JudgeDesignation] [nvarchar](100) NULL,
+	[JudgementDate] [date] NULL,
+	[JudgementYear] [varchar](4) NULL,
+	[DisposalNature] [smallint] NULL,
+	[CaseType] [smallint] NULL,
+	[AcquittalReason] [smallint] NULL,
+	[AppealPreferred] [nvarchar](1) NULL,
+	[AppealBy] [smallint] NULL,
+	[AppealPeriod] [nvarchar](50) NULL,
+	[CaseDisposalType] [smallint] NULL,
+	[ProsecutorName] [nvarchar](50) NULL,
+	[RelevantDocument] [nvarchar](1) NULL,
+	[RelevantDocumentPath] [nvarchar](150) NULL,
+	[RelevantDocumentFile] [varbinary](max) NULL,
+	[RelevantDocumentDesc] [smallint] NULL,
+	[CourtForm] [nvarchar](1) NULL,
+	[CourtFormPath] [nvarchar](150) NULL,
+	[CourtFormFile] [varbinary](max) NULL,
+	[CourtFormDesc] [smallint] NULL,
+	[Stricture] [nvarchar](250) NULL,
+	[Remark] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CriminalHistory]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CriminalHistory](
+	[PID] [bigint] NOT NULL,
+	[InterogationDate] [date] NULL,
+	[OfficerName] [nvarchar](200) NULL,
+	[OfficerRankCode] [smallint] NULL,
+	[OfficerPISNo] [nvarchar](50) NULL,
+	[OfficerStateCode] [smallint] NULL,
+	[OfficerDistrictCode] [smallint] NULL,
+	[OfficerPSCode] [smallint] NULL,
+	[OfficerPSName] [nvarchar](150) NULL,
+	[Document] [nvarchar](max) NULL,
+	[DocumentFile] [varbinary](max) NULL,
+	[GangName] [nvarchar](100) NULL,
+	[GangDetails] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_CriminalHistory_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_CriminalHistory_Log](
+	[PID] [int] NOT NULL,
+	[InterogationDate] [date] NULL,
+	[OfficerName] [nvarchar](200) NULL,
+	[OfficerRankCode] [smallint] NULL,
+	[OfficerPISNo] [nvarchar](50) NULL,
+	[OfficerStateCode] [smallint] NULL,
+	[OfficerDistrictCode] [smallint] NULL,
+	[OfficerPSCode] [smallint] NULL,
+	[OfficerPSName] [nvarchar](150) NULL,
+	[Document] [nvarchar](max) NULL,
+	[DocumentFile] [varbinary](max) NULL,
+	[GangName] [nvarchar](100) NULL,
+	[GangDetails] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_DossierRecordStatus]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_DossierRecordStatus](
+	[PID] [bigint] NOT NULL,
+	[Personal] [nvarchar](1) NOT NULL,
+	[Physical] [nvarchar](1) NOT NULL,
+	[PriviousCaseInvolvement] [nvarchar](1) NOT NULL,
+	[ModusOperandi] [nvarchar](1) NOT NULL,
+	[CriminalHistory] [nvarchar](1) NOT NULL,
+	[Family] [nvarchar](1) NOT NULL,
+	[CloseRelative] [nvarchar](1) NOT NULL,
+	[Friend] [nvarchar](1) NOT NULL,
+	[Associate] [nvarchar](1) NOT NULL,
+	[LawyerDetails] [nvarchar](1) NOT NULL,
+	[TracingAccused] [nvarchar](1) NOT NULL,
+	[StolenProperty] [nvarchar](1) NOT NULL,
+	[Sureties] [nvarchar](1) NOT NULL,
+	[ExternmentDetail] [nvarchar](1) NOT NULL,
+	[WrittenOral] [nvarchar](1) NOT NULL,
+	[Surveillance] [nvarchar](1) NOT NULL,
+	[PreventiveAction] [nvarchar](1) NOT NULL,
+	[PresentLivelihood] [nvarchar](1) NOT NULL,
+	[Document] [nvarchar](1) NOT NULL,
+	[CourtDisposal] [nvarchar](1) NULL,
+	[AccussedDisposal] [nvarchar](1) NULL,
+	[Mugshot] [nvarchar](1) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_ExternmentDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_ExternmentDetail](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[Section] [nvarchar](150) NULL,
+	[FromDate] [date] NULL,
+	[ToDate] [date] NULL,
+	[Remark] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_ExternmentDetail_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_ExternmentDetail_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[Section] [nvarchar](150) NULL,
+	[FromDate] [date] NULL,
+	[ToDate] [date] NULL,
+	[Remark] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Family]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Family](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](30) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Family_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Family_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[Aadhar] [nvarchar](12) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](30) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Friend]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Friend](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[VisitorID] [nvarchar](max) NULL,
+	[Address] [nvarchar](255) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](30) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Friend_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Friend_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[VisitorID] [nvarchar](max) NULL,
+	[Address] [nvarchar](255) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](30) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_LatentDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_LatentDetail](
+	[PID] [bigint] NOT NULL,
+	[LatentTypeCode] [smallint] NOT NULL,
+	[CaseNoType] [smallint] NULL,
+	[CaseNo] [nvarchar](100) NULL,
+	[FPB_FileNo] [varchar](150) NULL,
+	[CaseDate] [datetime] NULL,
+	[SOC_RefNo] [nvarchar](100) NULL,
+	[SOC] [nvarchar](max) NULL,
+	[UnderSection] [nvarchar](250) NULL,
+	[Name_Of_Article] [nvarchar](50) NULL,
+	[Type_Of_Surface] [nvarchar](50) NULL,
+	[CP_Marking] [nvarchar](50) NULL,
+	[ColorType] [nvarchar](50) NULL,
+	[Developed_By] [nvarchar](150) NULL,
+	[InspectionDate] [datetime] NULL,
+	[Nomenclature] [varchar](100) NULL,
+	[ExpretName] [varchar](150) NULL,
+	[Specialnote] [nvarchar](max) NULL,
+	[StateCode] [int] NULL,
+	[DistrictCode] [int] NULL,
+	[PSCode] [int] NULL,
+	[StateName] [varchar](50) NULL,
+	[DistrictName] [varchar](100) NULL,
+	[PSName] [varchar](100) NULL,
+	[Afpis_PIN] [nvarchar](18) NULL,
+	[Remark] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_LatentDetail_Old]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_LatentDetail_Old](
+	[PID] [bigint] NOT NULL,
+	[Other_StateName] [varchar](50) NULL,
+	[Other_DistrictName] [varchar](100) NULL,
+	[Other_PSName] [varchar](100) NULL,
+	[CaseNo] [nvarchar](100) NULL,
+	[FPB_FileNo] [varchar](150) NULL,
+	[Developed_By] [nvarchar](150) NULL,
+	[SOC_RefNo] [varchar](100) NULL,
+	[SOC] [nvarchar](500) NULL,
+	[Name_Of_Article] [nvarchar](50) NULL,
+	[Type_Of_Surface] [nvarchar](50) NULL,
+	[LatentType] [nvarchar](50) NULL,
+	[CP_Marking] [nvarchar](50) NULL,
+	[ColorType] [nvarchar](50) NULL,
+	[InspectionDate] [datetime] NULL,
+	[ExpretName] [varchar](100) NULL,
+	[Specialnote] [varchar](500) NULL,
+	[Nomenclature] [varchar](200) NULL,
+	[Remark] [nvarchar](max) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_LawyerDetails]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_LawyerDetails](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[FromDate] [date] NULL,
+	[ToDate] [date] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_LawyerDetails_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_LawyerDetails_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[ContactDetails] [nvarchar](35) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[FromDate] [date] NULL,
+	[ToDate] [date] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_ModusOperandi]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_ModusOperandi](
+	[PID] [bigint] NOT NULL,
+	[CrimeMajorCodes] [nvarchar](100) NULL,
+	[CrimeMinorCodes] [nvarchar](100) NULL,
+	[CrimeMethodCodes] [nvarchar](100) NULL,
+	[CrimeSpecialFeatureCodes] [nvarchar](max) NULL,
+	[CrimeMotiveCodes] [nvarchar](max) NULL,
+	[ActualEntryCode] [smallint] NULL,
+	[ActualRetreatCode] [smallint] NULL,
+	[TimeOfCrimeCode] [smallint] NULL,
+	[TypeOfImplement] [nvarchar](max) NULL,
+	[PropertyMajorCode] [smallint] NULL,
+	[PropertyMinorCode] [smallint] NULL,
+	[PlaceMajorCode] [smallint] NULL,
+	[PlaceMinorCode] [smallint] NULL,
+	[UtteranceCode] [smallint] NULL,
+	[MOSkillsCode] [smallint] NULL,
+	[TaleMarks] [nvarchar](255) NULL,
+	[Weakness] [nvarchar](255) NULL,
+	[DialectUsedCodes] [nvarchar](255) NULL,
+	[ConveyanceCodes] [nvarchar](255) NULL,
+	[SmokingInfo] [nvarchar](255) NULL,
+	[AdvocateInfo] [nvarchar](255) NULL,
+	[WeakPoint] [nvarchar](255) NULL,
+	[OverInterogation] [nvarchar](255) NULL,
+	[VisitedAddress] [nvarchar](255) NULL,
+	[Habit] [nvarchar](255) NULL,
+	[AreaOfOperation] [nvarchar](255) NULL,
+	[Remark] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_ModusOperandi_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_ModusOperandi_Log](
+	[PID] [int] NOT NULL,
+	[CrimeMajorCodes] [nvarchar](100) NULL,
+	[CrimeMinorCodes] [nvarchar](100) NULL,
+	[CrimeMethodCodes] [nvarchar](100) NULL,
+	[CrimeSpecialFeatureCodes] [nvarchar](max) NULL,
+	[CrimeMotiveCodes] [nvarchar](max) NULL,
+	[ActualEntryCode] [smallint] NULL,
+	[ActualRetreatCode] [smallint] NULL,
+	[TimeOfCrimeCode] [smallint] NULL,
+	[TypeOfImplement] [nvarchar](max) NULL,
+	[PropertyMajorCode] [smallint] NULL,
+	[PropertyMinorCode] [smallint] NULL,
+	[PlaceMajorCode] [smallint] NULL,
+	[PlaceMinorCode] [smallint] NULL,
+	[UtteranceCode] [smallint] NULL,
+	[MOSkillsCode] [smallint] NULL,
+	[TaleMarks] [nvarchar](255) NULL,
+	[Weakness] [nvarchar](255) NULL,
+	[DialectUsedCodes] [nvarchar](255) NULL,
+	[ConveyanceCodes] [nvarchar](255) NULL,
+	[SmokingInfo] [nvarchar](255) NULL,
+	[AdvocateInfo] [nvarchar](255) NULL,
+	[WeakPoint] [nvarchar](255) NULL,
+	[OverInterogation] [nvarchar](255) NULL,
+	[VisitedAddress] [nvarchar](255) NULL,
+	[Habit] [nvarchar](255) NULL,
+	[AreaOfOperation] [nvarchar](255) NULL,
+	[Remark] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_MugshotTattooDeformity]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_MugshotTattooDeformity](
+	[PID] [bigint] NOT NULL,
+	[Mugshot0] [varbinary](max) NULL,
+	[Mugshot1] [varbinary](max) NULL,
+	[Mugshot2] [varbinary](max) NULL,
+	[Tattoo0] [varbinary](max) NULL,
+	[Tattoo1] [varbinary](max) NULL,
+	[Tattoo2] [varbinary](max) NULL,
+	[Deformity0] [varbinary](max) NULL,
+	[Deformity1] [varbinary](max) NULL,
+	[Deformity2] [varbinary](max) NULL,
+	[BTattoo0] [smallint] NULL,
+	[BTattoo1] [smallint] NULL,
+	[BTattoo2] [smallint] NULL,
+	[BTattoo0_Other] [nvarchar](50) NULL,
+	[BTattoo1_Other] [nvarchar](50) NULL,
+	[BTattoo2_Other] [nvarchar](50) NULL,
+	[BDeformity0] [smallint] NULL,
+	[BDeformity1] [smallint] NULL,
+	[BDeformity2] [smallint] NULL,
+	[BDeformity0_Other] [nvarchar](50) NULL,
+	[BDeformity1_Other] [nvarchar](50) NULL,
+	[BDeformity2_Other] [nvarchar](50) NULL,
+	[Remark] [varchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[CaseNoType] [smallint] NULL,
+	[FIR_No] [nvarchar](100) NULL,
+	[FIR_Date] [date] NULL,
+	[FIR_Year] [smallint] NULL,
+	[FIR_State] [smallint] NULL,
+	[FIR_District] [smallint] NULL,
+	[FIR_PS] [smallint] NULL,
+	[PCN] [nvarchar](20) NULL,
+	[CrimeFromTime] [nvarchar](5) NULL,
+	[CrimeToTime] [nvarchar](5) NULL,
+	[TimeOfCrimeCode_Pahar] [smallint] NULL,
+	[ArrestDate] [date] NULL,
+	[ArrestTime] [nvarchar](5) NULL,
+	[OccurrenceMajorCode] [smallint] NULL,
+	[OccurrenceMinorCode] [smallint] NULL,
+	[StatusCaseCode] [smallint] NULL,
+	[StatusAccusedCode] [smallint] NULL,
+	[StatusDate] [date] NULL,
+	[CrimeSpecialFeatureCodes] [nvarchar](max) NULL,
+	[CrimeMotiveCodes] [nvarchar](max) NULL,
+	[Remark] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+	[Other_PS] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI_ActSection]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI_ActSection](
+	[PID] [bigint] NOT NULL,
+	[PCI_SNo] [smallint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[SectionID] [int] NOT NULL,
+	[ActName] [nvarchar](100) NULL,
+	[UnderSection] [nvarchar](255) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[PCI_SNo] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI_ActSection_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI_ActSection_Log](
+	[PID] [bigint] NOT NULL,
+	[PCI_SNo] [smallint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[SectionID] [int] NOT NULL,
+	[ActName] [nvarchar](100) NULL,
+	[UnderSection] [nvarchar](255) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI_CourtDocument]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI_CourtDocument](
+	[PID] [bigint] NOT NULL,
+	[PCI_SNo] [smallint] NOT NULL,
+	[Doc_SNo] [smallint] NOT NULL,
+	[Doc_Name] [nvarchar](50) NOT NULL,
+	[Doc_Remark] [nvarchar](250) NULL,
+	[Doc_Byte] [varbinary](max) NULL,
+	[Doc_DateTime] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[PCI_SNo] ASC,
+	[Doc_SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI_Log](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[CaseNoType] [smallint] NULL,
+	[FIR_No] [nvarchar](100) NULL,
+	[FIR_Date] [date] NULL,
+	[FIR_Year] [smallint] NULL,
+	[FIR_State] [smallint] NULL,
+	[FIR_District] [smallint] NULL,
+	[FIR_PS] [smallint] NULL,
+	[PCN] [nvarchar](20) NULL,
+	[CrimeFromTime] [nvarchar](5) NULL,
+	[CrimeToTime] [nvarchar](5) NULL,
+	[TimeOfCrimeCode_Pahar] [smallint] NULL,
+	[ArrestDate] [date] NULL,
+	[ArrestTime] [nvarchar](5) NULL,
+	[OccurrenceMajorCode] [smallint] NULL,
+	[OccurrenceMinorCode] [smallint] NULL,
+	[StatusCaseCode] [smallint] NULL,
+	[StatusAccusedCode] [smallint] NULL,
+	[StatusDate] [date] NULL,
+	[CrimeSpecialFeatureCodes] [nvarchar](max) NULL,
+	[CrimeMotiveCodes] [nvarchar](max) NULL,
+	[Remark] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+	[Other_PS] [nvarchar](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI_MajorMinorHead]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI_MajorMinorHead](
+	[PID] [bigint] NOT NULL,
+	[PCI_SNo] [smallint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[MajorCode] [smallint] NOT NULL,
+	[MinorCode] [smallint] NULL,
+	[MethodCode] [smallint] NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[PCI_SNo] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PCI_MajorMinorHead_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PCI_MajorMinorHead_Log](
+	[PID] [bigint] NOT NULL,
+	[PCI_SNo] [smallint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[MajorCode] [smallint] NOT NULL,
+	[MinorCode] [smallint] NULL,
+	[MethodCode] [smallint] NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Personal]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Personal](
+	[PID] [bigint] NOT NULL,
+	[FirstName] [nvarchar](50) NULL,
+	[MiddleName] [nvarchar](50) NULL,
+	[LastName] [nvarchar](50) NULL,
+	[FullName] [nvarchar](150) NULL,
+	[Alias1] [nvarchar](50) NULL,
+	[Alias2] [nvarchar](50) NULL,
+	[ParentageTypeCode] [smallint] NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[ParentageAlias1] [nvarchar](50) NULL,
+	[ParentageAlias2] [nvarchar](50) NULL,
+	[BirthDate] [date] NULL,
+	[Age] [smallint] NULL,
+	[BirthYear] [nvarchar](4) NULL,
+	[NationalityCode] [smallint] NULL,
+	[ReligionCode] [smallint] NULL,
+	[CasteCode] [smallint] NULL,
+	[EducationCode] [smallint] NULL,
+	[OccupationCode] [smallint] NULL,
+	[MaritalStatusCode] [smallint] NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](40) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[PrisonerNo] [nvarchar](30) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](50) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[PresentAddressType] [smallint] NULL,
+	[PresentAddress] [nvarchar](255) NULL,
+	[PresentVillage] [nvarchar](200) NULL,
+	[PresentCountryCode] [smallint] NULL,
+	[PresentStateCode] [smallint] NULL,
+	[PresentDistrictCode] [smallint] NULL,
+	[PresentPSCode] [smallint] NULL,
+	[PresentPINcode] [nvarchar](6) NULL,
+	[Same_PresentPermanent] [varchar](1) NOT NULL,
+	[PermanentAddressType] [smallint] NULL,
+	[PermanentAddress] [nvarchar](255) NULL,
+	[PermanentVillage] [nvarchar](200) NULL,
+	[PermanentCountryCode] [smallint] NULL,
+	[PermanentStateCode] [smallint] NULL,
+	[PermanentDistrictCode] [smallint] NULL,
+	[PermanentPSCode] [smallint] NULL,
+	[PermanentPINCode] [nvarchar](6) NULL,
+	[IsBC] [varchar](1) NOT NULL,
+	[BC_StateCode] [smallint] NULL,
+	[BC_DistrictCode] [smallint] NULL,
+	[BC_PSCode] [smallint] NULL,
+	[BC_DeclaredDate] [date] NULL,
+	[BC_CategoryCode] [smallint] NULL,
+	[HistorySheetNo] [nvarchar](10) NULL,
+	[BC_StatusCode] [smallint] NULL,
+	[OtherPIN] [nvarchar](35) NULL,
+	[CriminalTypeCode] [smallint] NULL,
+	[IsIdentified] [varchar](1) NOT NULL,
+	[DossierDate] [date] NULL,
+	[DossierNo] [nvarchar](25) NULL,
+	[DossierStateCode] [smallint] NULL,
+	[DossierDistrictCode] [smallint] NULL,
+	[DossierPSCode] [smallint] NULL,
+	[TakenName] [nvarchar](200) NULL,
+	[TakenRankCode] [bigint] NULL,
+	[TakenPIS] [nvarchar](20) NULL,
+	[TakenStateCode] [smallint] NULL,
+	[TakenDistrictCode] [smallint] NULL,
+	[TakenPSCode] [smallint] NULL,
+	[HenryCode] [nvarchar](20) NULL,
+	[Barcode] [nvarchar](30) NULL,
+	[PersonalFileNo] [varchar](20) NULL,
+	[Remark] [varchar](250) NULL,
+	[Code_FullName] [nvarchar](max) NULL,
+	[Code_Alias] [nvarchar](max) NULL,
+	[Code_Parentage] [nvarchar](max) NULL,
+	[Code_ParentageAlias] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+	[TakenPostingCode] [smallint] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Personal_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Personal_Log](
+	[PID] [bigint] NOT NULL,
+	[FirstName] [nvarchar](50) NULL,
+	[MiddleName] [nvarchar](50) NULL,
+	[LastName] [nvarchar](50) NULL,
+	[FullName] [nvarchar](150) NULL,
+	[Alias1] [nvarchar](50) NULL,
+	[Alias2] [nvarchar](50) NULL,
+	[ParentageTypeCode] [smallint] NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[ParentageAlias1] [nvarchar](50) NULL,
+	[ParentageAlias2] [nvarchar](50) NULL,
+	[BirthDate] [date] NULL,
+	[Age] [smallint] NULL,
+	[BirthYear] [nvarchar](4) NULL,
+	[NationalityCode] [smallint] NULL,
+	[ReligionCode] [smallint] NULL,
+	[CasteCode] [smallint] NULL,
+	[EducationCode] [smallint] NULL,
+	[OccupationCode] [smallint] NULL,
+	[MaritalStatusCode] [smallint] NULL,
+	[Aadhar] [nvarchar](30) NULL,
+	[VoterID] [nvarchar](30) NULL,
+	[DrivingLicence] [nvarchar](30) NULL,
+	[Passport] [nvarchar](40) NULL,
+	[InsurencePolicy] [nvarchar](30) NULL,
+	[PAN] [nvarchar](30) NULL,
+	[OtherIDProof] [nvarchar](50) NULL,
+	[BankName] [nvarchar](50) NULL,
+	[BankAccount] [nvarchar](30) NULL,
+	[PrisonerNo] [nvarchar](30) NULL,
+	[MobileNo] [nvarchar](15) NULL,
+	[IMEINo] [nvarchar](50) NULL,
+	[ContactDetails] [nvarchar](50) NULL,
+	[EMail] [nvarchar](80) NULL,
+	[Facebook] [nvarchar](80) NULL,
+	[SocialMediaID] [nvarchar](50) NULL,
+	[PresentAddressType] [smallint] NULL,
+	[PresentAddress] [nvarchar](255) NULL,
+	[PresentVillage] [nvarchar](200) NULL,
+	[PresentCountryCode] [smallint] NULL,
+	[PresentStateCode] [smallint] NULL,
+	[PresentDistrictCode] [smallint] NULL,
+	[PresentPSCode] [smallint] NULL,
+	[PresentPINcode] [nvarchar](6) NULL,
+	[Same_PresentPermanent] [varchar](1) NOT NULL,
+	[PermanentAddressType] [smallint] NULL,
+	[PermanentAddress] [nvarchar](255) NULL,
+	[PermanentVillage] [nvarchar](200) NULL,
+	[PermanentCountryCode] [smallint] NULL,
+	[PermanentStateCode] [smallint] NULL,
+	[PermanentDistrictCode] [smallint] NULL,
+	[PermanentPSCode] [smallint] NULL,
+	[PermanentPINCode] [nvarchar](6) NULL,
+	[IsBC] [varchar](1) NOT NULL,
+	[BC_StateCode] [smallint] NULL,
+	[BC_DistrictCode] [smallint] NULL,
+	[BC_PSCode] [smallint] NULL,
+	[BC_DeclaredDate] [date] NULL,
+	[BC_CategoryCode] [smallint] NULL,
+	[HistorySheetNo] [nvarchar](10) NULL,
+	[BC_StatusCode] [smallint] NULL,
+	[OtherPIN] [nvarchar](35) NULL,
+	[CriminalTypeCode] [smallint] NULL,
+	[IsIdentified] [varchar](1) NOT NULL,
+	[DossierDate] [date] NULL,
+	[DossierNo] [nvarchar](25) NULL,
+	[DossierStateCode] [smallint] NULL,
+	[DossierDistrictCode] [smallint] NULL,
+	[DossierPSCode] [smallint] NULL,
+	[TakenName] [nvarchar](200) NULL,
+	[TakenRankCode] [bigint] NULL,
+	[TakenPIS] [nvarchar](20) NULL,
+	[TakenStateCode] [smallint] NULL,
+	[TakenDistrictCode] [smallint] NULL,
+	[TakenPSCode] [smallint] NULL,
+	[HenryCode] [nvarchar](20) NULL,
+	[Barcode] [nvarchar](30) NULL,
+	[PersonalFileNo] [varchar](20) NULL,
+	[Remark] [varchar](250) NULL,
+	[Code_FullName] [nvarchar](max) NULL,
+	[Code_Alias] [nvarchar](max) NULL,
+	[Code_Parentage] [nvarchar](max) NULL,
+	[Code_ParentageAlias] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+	[TakenPostingCode] [smallint] NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Physical]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Physical](
+	[PID] [bigint] NOT NULL,
+	[GenderCode] [smallint] NULL,
+	[HeightInCM] [smallint] NULL,
+	[ComplexionCode] [smallint] NULL,
+	[BuiltCode] [smallint] NULL,
+	[EyeTypeCodes] [nvarchar](100) NULL,
+	[MouthTypeCodes] [nvarchar](100) NULL,
+	[FaceTypeCodes] [nvarchar](100) NULL,
+	[ChinTypeCodes] [nvarchar](100) NULL,
+	[SpeechCodes] [nvarchar](100) NULL,
+	[LangSpokenCodes] [nvarchar](250) NULL,
+	[HabitTypeCodes] [nvarchar](100) NULL,
+	[MushStyleCodes] [nvarchar](100) NULL,
+	[MushColorCodes] [nvarchar](100) NULL,
+	[BearedStyleCodes] [nvarchar](100) NULL,
+	[BearedColorCodes] [nvarchar](100) NULL,
+	[HairTypeCodes] [nvarchar](100) NULL,
+	[NoseTypeCodes] [nvarchar](100) NULL,
+	[TeethTypeCodes] [nvarchar](100) NULL,
+	[ForeHeadTypeCodes] [nvarchar](100) NULL,
+	[DeformityCodes] [nvarchar](250) NULL,
+	[BurnMarksCodes] [nvarchar](250) NULL,
+	[LeucodermaCodes] [nvarchar](250) NULL,
+	[MoleCodes] [nvarchar](250) NULL,
+	[ScarCodes] [nvarchar](250) NULL,
+	[TattooCodes] [nvarchar](250) NULL,
+	[Remark] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Physical_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Physical_Log](
+	[PID] [bigint] NOT NULL,
+	[GenderCode] [smallint] NULL,
+	[HeightInCM] [smallint] NULL,
+	[ComplexionCode] [smallint] NULL,
+	[BuiltCode] [smallint] NULL,
+	[EyeTypeCodes] [nvarchar](100) NULL,
+	[MouthTypeCodes] [nvarchar](100) NULL,
+	[FaceTypeCodes] [nvarchar](100) NULL,
+	[ChinTypeCodes] [nvarchar](100) NULL,
+	[SpeechCodes] [nvarchar](100) NULL,
+	[LangSpokenCodes] [nvarchar](250) NULL,
+	[HabitTypeCodes] [nvarchar](100) NULL,
+	[MushStyleCodes] [nvarchar](100) NULL,
+	[MushColorCodes] [nvarchar](100) NULL,
+	[BearedStyleCodes] [nvarchar](100) NULL,
+	[BearedColorCodes] [nvarchar](100) NULL,
+	[HairTypeCodes] [nvarchar](100) NULL,
+	[NoseTypeCodes] [nvarchar](100) NULL,
+	[TeethTypeCodes] [nvarchar](100) NULL,
+	[ForeHeadTypeCodes] [nvarchar](100) NULL,
+	[DeformityCodes] [nvarchar](250) NULL,
+	[BurnMarksCodes] [nvarchar](250) NULL,
+	[LeucodermaCodes] [nvarchar](250) NULL,
+	[MoleCodes] [nvarchar](250) NULL,
+	[ScarCodes] [nvarchar](250) NULL,
+	[TattooCodes] [nvarchar](250) NULL,
+	[Remark] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PresentLivelihood]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PresentLivelihood](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[CkeckingDate] [datetime] NULL,
+	[WorkPlace] [nvarchar](50) NULL,
+	[IncomeSource] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PresentLivelihood_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PresentLivelihood_Log](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[CkeckingDate] [datetime] NULL,
+	[WorkPlace] [nvarchar](50) NULL,
+	[IncomeSource] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PreventiveAction]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PreventiveAction](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[ActionDate] [datetime] NULL,
+	[ActionTaken] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_PreventiveAction_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_PreventiveAction_Log](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[ActionDate] [datetime] NULL,
+	[ActionTaken] [nvarchar](250) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_StolenPropertyReceiver]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_StolenPropertyReceiver](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_StolenPropertyReceiver_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_StolenPropertyReceiver_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_SupportingDocument]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_SupportingDocument](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[DocumentType] [nvarchar](15) NULL,
+	[DocumentName] [nvarchar](50) NULL,
+	[PageCount] [smallint] NULL,
+	[FilePath] [nvarchar](100) NULL,
+	[Remark] [varchar](250) NULL,
+	[FileByte] [varbinary](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_SupportingDocument_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_SupportingDocument_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[DocumentType] [nvarchar](15) NULL,
+	[DocumentName] [nvarchar](50) NULL,
+	[PageCount] [smallint] NULL,
+	[FilePath] [nvarchar](100) NULL,
+	[Remark] [varchar](250) NULL,
+	[FileByte] [varbinary](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Surities]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Surities](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Surities_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Surities_Log](
+	[PID] [int] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[FullName] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[RelationCode] [smallint] NULL,
+	[Address] [nvarchar](255) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Surveillance]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Surveillance](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[InvolvementCode] [smallint] NOT NULL,
+	[Involvement] [nvarchar](max) NOT NULL,
+	[BriefDate] [datetime] NULL,
+	[Brief] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC,
+	[InvolvementCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_Surveillance_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_Surveillance_Log](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[InvolvementCode] [smallint] NOT NULL,
+	[Involvement] [nvarchar](max) NOT NULL,
+	[BriefDate] [datetime] NULL,
+	[Brief] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_UDB]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_UDB](
+	[PID] [bigint] NOT NULL,
+	[Dead_Record_Date] [datetime] NOT NULL,
+	[Dead_Declaraion_Date] [datetime] NULL,
+	[Death_Place] [nvarchar](150) NULL,
+	[Death_Detail] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NOT NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_WrittenOral]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_WrittenOral](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[InvolvementCode] [smallint] NOT NULL,
+	[Involvement] [nvarchar](max) NOT NULL,
+	[Name] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[Address] [nvarchar](255) NULL,
+	[BriefDate] [datetime] NULL,
+	[Brief] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC,
+	[InvolvementCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCADB_WrittenOral_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCADB_WrittenOral_Log](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[InvolvementCode] [smallint] NOT NULL,
+	[Involvement] [nvarchar](max) NOT NULL,
+	[Name] [nvarchar](50) NULL,
+	[Parentage] [nvarchar](50) NULL,
+	[Address] [nvarchar](255) NULL,
+	[BriefDate] [datetime] NULL,
+	[Brief] [nvarchar](max) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[UpdateRemark] [nvarchar](250) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdateIP] [nvarchar](15) NULL,
+	[UpdatedColumns] [varbinary](max) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCCTNS_Form3_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCCTNS_Form3_Log](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](45) NOT NULL,
+	[FIR_RegNo] [nvarchar](20) NOT NULL,
+	[Accused_SNo] [nvarchar](30) NOT NULL,
+	[Arrest_SurrNo] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblCCTNS_Form6_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblCCTNS_Form6_Log](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[ArrestPID] [bigint] NULL,
+	[FIR_RegNo] [nvarchar](20) NOT NULL,
+	[Accused_SNo] [nvarchar](30) NULL,
+	[CourtDisposal_SNo] [nvarchar](20) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblDe_Duplicate]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblDe_Duplicate](
+	[PID] [bigint] NOT NULL,
+	[M_PID] [bigint] NOT NULL,
+	[M_PIN] [nvarchar](45) NOT NULL,
+	[M_Type] [nvarchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[M_PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblDemographic]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblDemographic](
+	[PID] [bigint] NOT NULL,
+	[FirstName] [nvarchar](50) NULL,
+	[MiddleName] [nvarchar](50) NULL,
+	[LastName] [nvarchar](50) NULL,
+	[Alias] [nvarchar](50) NULL,
+	[FatherName] [nvarchar](50) NULL,
+	[FatherAlias] [nvarchar](50) NULL,
+	[Gender] [smallint] NULL,
+	[Age] [smallint] NULL,
+	[DOB] [date] NULL,
+	[YOB] [smallint] NULL,
+	[Habits] [nvarchar](25) NULL,
+	[Pre_Address] [nvarchar](max) NULL,
+	[Pre_Village_City] [nvarchar](max) NULL,
+	[Pre_State] [smallint] NULL,
+	[Pre_Distt] [smallint] NULL,
+	[Pre_PS] [smallint] NULL,
+	[Pre_Pincode] [nvarchar](10) NULL,
+	[Per_Address] [nvarchar](max) NULL,
+	[Per_Village_City] [nvarchar](max) NULL,
+	[Per_State] [smallint] NULL,
+	[Per_Distt] [smallint] NULL,
+	[Per_PS] [smallint] NULL,
+	[Per_Pincode] [nvarchar](10) NULL,
+	[Nationality] [smallint] NULL,
+	[ContactNo] [nvarchar](30) NULL,
+	[EMailID] [nvarchar](50) NULL,
+	[FacebookID] [nvarchar](25) NULL,
+	[Category] [nvarchar](2) NULL,
+	[Religion] [smallint] NULL,
+	[Caste] [smallint] NULL,
+	[Occupation] [smallint] NULL,
+	[Education] [smallint] NULL,
+	[DriningLicence] [nvarchar](30) NULL,
+	[InsurancePolicy] [nvarchar](30) NULL,
+	[PassportNo] [nvarchar](10) NULL,
+	[AadharNo] [nvarchar](16) NULL,
+	[VoterID] [nvarchar](15) NULL,
+	[PAN] [nvarchar](15) NULL,
+	[BankAccountNo] [nvarchar](25) NULL,
+	[PrisonID] [nvarchar](50) NULL,
+	[PersonalFileNo] [nvarchar](20) NULL,
+	[Remarks] [nvarchar](max) NULL,
+	[SpecialFeature] [nvarchar](max) NULL,
+	[BC_Declared] [varchar](1) NULL,
+	[BC_Status] [smallint] NULL,
+	[HistorySheetNo] [varchar](20) NULL,
+	[DossierNo] [varchar](30) NULL,
+	[DossierState] [smallint] NULL,
+	[DossierDistrict] [smallint] NULL,
+	[DossierPS] [smallint] NULL,
+	[DossierDate] [date] NULL,
+	[Criminal_Type] [nvarchar](20) NULL,
+	[TakenBy] [nvarchar](50) NULL,
+	[Taken_State] [smallint] NULL,
+	[Taken_Distt] [smallint] NULL,
+	[Taken_PS] [smallint] NULL,
+	[Taken_Rank] [smallint] NULL,
+	[Taken_Belt] [nvarchar](10) NULL,
+	[Identified] [nvarchar](1) NULL,
+	[HenryCode] [nvarchar](20) NULL,
+	[Barcode] [nvarchar](30) NULL,
+	[Code_FullName] [nvarchar](80) NULL,
+	[Code_Alias] [nvarchar](40) NULL,
+	[Code_FatherName] [nvarchar](40) NULL,
+	[Code_FatherAlias] [nvarchar](40) NULL,
+ CONSTRAINT [PK__tblDemog__C577552071D9CFA9] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblDeporteeDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblDeporteeDetail](
+	[PID] [bigint] NOT NULL,
+	[Cancel_Deport_Date] [datetime] NULL,
+	[DE_From_Country] [smallint] NULL,
+	[DE_To_Country] [smallint] NULL,
+	[DE_Order] [nvarchar](max) NULL,
+ CONSTRAINT [PK__tblDepor__C5775520B67C872A] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_Face]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_Face](
+	[PID] [bigint] NOT NULL,
+	[FFace0] [varbinary](max) NULL,
+	[FFace1] [varbinary](max) NULL,
+	[FFace2] [varbinary](max) NULL,
+	[FFace3] [varbinary](max) NULL,
+	[FFace4] [varbinary](max) NULL,
+	[FFace5] [varbinary](max) NULL,
+	[FFace6] [varbinary](max) NULL,
+	[FFace7] [varbinary](max) NULL,
+	[FFace8] [varbinary](max) NULL,
+	[FFace9] [varbinary](max) NULL,
+	[FFace10] [varbinary](max) NULL,
+	[FFace11] [varbinary](max) NULL,
+	[FFace12] [varbinary](max) NULL,
+	[FFace13] [varbinary](max) NULL,
+	[FFace14] [varbinary](max) NULL,
+	[FFace15] [varbinary](max) NULL,
+	[FFace16] [varbinary](max) NULL,
+	[FFace17] [varbinary](max) NULL,
+	[FFace18] [varbinary](max) NULL,
+	[FFace19] [varbinary](max) NULL,
+	[FFace20] [varbinary](max) NULL,
+	[FFace21] [varbinary](max) NULL,
+	[FFace22] [varbinary](max) NULL,
+	[FFace23] [varbinary](max) NULL,
+	[FFace24] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C577552082589519] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_FootFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_FootFinger](
+	[PID] [bigint] NOT NULL,
+	[FFinger0] [varbinary](max) NULL,
+	[FFinger1] [varbinary](max) NULL,
+	[FFinger2] [varbinary](max) NULL,
+	[FFinger3] [varbinary](max) NULL,
+	[FFinger4] [varbinary](max) NULL,
+	[FFinger5] [varbinary](max) NULL,
+	[FFinger6] [varbinary](max) NULL,
+	[FFinger7] [varbinary](max) NULL,
+	[FFinger8] [varbinary](max) NULL,
+	[FFinger9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C57755200F00633E] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_FootPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_FootPalm](
+	[PID] [bigint] NOT NULL,
+	[FPalm0] [varbinary](max) NULL,
+	[FPalm1] [varbinary](max) NULL,
+	[FPalm2] [varbinary](max) NULL,
+	[FPalm3] [varbinary](max) NULL,
+	[FPalm4] [varbinary](max) NULL,
+	[FPalm5] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C577552060DD324E] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_IRIS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_IRIS](
+	[PID] [bigint] NOT NULL,
+	[FEyeBoth] [varbinary](max) NULL,
+	[FEyeRight] [varbinary](max) NULL,
+	[FEyeLeft] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C57755202B9B82DE] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_Latent]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_Latent](
+	[PID] [bigint] NOT NULL,
+	[FLatent0] [varbinary](max) NULL,
+	[FLatent1] [varbinary](max) NULL,
+	[FLatent2] [varbinary](max) NULL,
+	[FLatent3] [varbinary](max) NULL,
+	[FLatent4] [varbinary](max) NULL,
+	[FLatent5] [varbinary](max) NULL,
+	[FLatent6] [varbinary](max) NULL,
+	[FLatent7] [varbinary](max) NULL,
+	[FLatent8] [varbinary](max) NULL,
+	[FLatent9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C577552022B7E19A] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_LatentFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_LatentFinger](
+	[PID] [bigint] NOT NULL,
+	[FLatentFinger0] [varbinary](max) NULL,
+	[FLatentFinger1] [varbinary](max) NULL,
+	[FLatentFinger2] [varbinary](max) NULL,
+	[FLatentFinger3] [varbinary](max) NULL,
+	[FLatentFinger4] [varbinary](max) NULL,
+	[FLatentFinger5] [varbinary](max) NULL,
+	[FLatentFinger6] [varbinary](max) NULL,
+	[FLatentFinger7] [varbinary](max) NULL,
+	[FLatentFinger8] [varbinary](max) NULL,
+	[FLatentFinger9] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_LatentPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_LatentPalm](
+	[PID] [bigint] NOT NULL,
+	[FLatentPalm0] [varbinary](max) NULL,
+	[FLatentPalm1] [varbinary](max) NULL,
+	[FLatentPalm2] [varbinary](max) NULL,
+	[FLatentPalm3] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_Palm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_Palm](
+	[PID] [bigint] NOT NULL,
+	[FPalm0] [varbinary](max) NULL,
+	[FPalm1] [varbinary](max) NULL,
+	[FPalm2] [varbinary](max) NULL,
+	[FPalm3] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C57755201E5581CE] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_Plain]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_Plain](
+	[PID] [bigint] NOT NULL,
+	[FPlain0] [varbinary](max) NULL,
+	[FPlain1] [varbinary](max) NULL,
+	[FPlain2] [varbinary](max) NULL,
+	[FPlain3] [varbinary](max) NULL,
+	[FPlain4] [varbinary](max) NULL,
+	[FPlain5] [varbinary](max) NULL,
+	[FPlain6] [varbinary](max) NULL,
+	[FPlain7] [varbinary](max) NULL,
+	[FPlain8] [varbinary](max) NULL,
+	[FPlain9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C57755206998614E] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_Rolled]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_Rolled](
+	[PID] [bigint] NOT NULL,
+	[FRolled0] [varbinary](max) NULL,
+	[FRolled1] [varbinary](max) NULL,
+	[FRolled2] [varbinary](max) NULL,
+	[FRolled3] [varbinary](max) NULL,
+	[FRolled4] [varbinary](max) NULL,
+	[FRolled5] [varbinary](max) NULL,
+	[FRolled6] [varbinary](max) NULL,
+	[FRolled7] [varbinary](max) NULL,
+	[FRolled8] [varbinary](max) NULL,
+	[FRolled9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblFeatu__C5775520EAFA1018] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblFeature_Voice]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblFeature_Voice](
+	[PID] [bigint] NOT NULL,
+	[FVoice0] [varbinary](max) NULL,
+	[FVoice1] [varbinary](max) NULL,
+	[FVoice2] [varbinary](max) NULL,
+	[FVoice3] [varbinary](max) NULL,
+	[FVoice4] [varbinary](max) NULL,
+	[FVoice5] [varbinary](max) NULL,
+	[FVoice6] [varbinary](max) NULL,
+	[FVoice7] [varbinary](max) NULL,
+	[FVoice8] [varbinary](max) NULL,
+	[FVoice9] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblfileupload]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblfileupload](
+	[SNo] [int] NOT NULL,
+	[file] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblICDS_MatcherStatus]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblICDS_MatcherStatus](
+	[PID] [bigint] IDENTITY(1,1) NOT NULL,
+	[RolledStatus] [nvarchar](1) NOT NULL,
+	[RolledDateTime] [datetime] NULL,
+	[PlainStatus] [nvarchar](1) NOT NULL,
+	[PlainDateTime] [datetime] NULL,
+	[PalmStatus] [nvarchar](1) NOT NULL,
+	[PalmDateTime] [datetime] NULL,
+	[LatentStatus] [nvarchar](1) NOT NULL,
+	[LatentDateTime] [datetime] NULL,
+	[FaceStatus] [nvarchar](1) NOT NULL,
+	[FaceDateTime] [datetime] NULL,
+	[IRISStatus] [nvarchar](1) NOT NULL,
+	[IRISDateTime] [datetime] NULL,
+	[VoiceStatus] [nvarchar](1) NOT NULL,
+	[VoiceDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblICDSRecord]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblICDSRecord](
+	[PID] [bigint] IDENTITY(1,1) NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[TIN] [nvarchar](40) NOT NULL,
+	[OtherPIN] [nvarchar](40) NULL,
+	[File_Name] [nvarchar](50) NULL,
+	[File_PIN] [nvarchar](40) NULL,
+	[SearchPriority] [int] NOT NULL,
+	[Status] [nvarchar](1) NOT NULL,
+	[TransferStatus] [nvarchar](1) NOT NULL,
+	[TransferDatetime] [datetime] NULL,
+	[User_Code] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL,
+	[IPAddress] [nvarchar](15) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC,
+	[TIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblIncompleteRecords]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblIncompleteRecords](
+	[TID] [int] IDENTITY(1,1) NOT NULL,
+	[TIN] [nvarchar](35) NOT NULL,
+	[FullName] [nvarchar](50) NOT NULL,
+	[FatherName] [nvarchar](50) NULL,
+	[RecordType] [nvarchar](2) NOT NULL,
+	[File_Name] [nvarchar](50) NULL,
+	[File_PIN] [nvarchar](50) NULL,
+	[FPImages] [varbinary](max) NOT NULL,
+	[Slaps] [varbinary](max) NULL,
+	[Mugshot] [varbinary](max) NULL,
+	[NTemplate] [varbinary](max) NULL,
+	[Reason] [varbinary](max) NULL,
+	[WebFinger] [varbinary](max) NULL,
+	[Demographic] [varbinary](max) NULL,
+	[Arrest] [varbinary](max) NULL,
+	[Conviction] [varbinary](max) NULL,
+	[Absconder] [varbinary](max) NULL,
+	[Deportee] [varbinary](max) NULL,
+	[Proclaimed] [varbinary](max) NULL,
+	[UDB] [varbinary](max) NULL,
+	[Sections] [varbinary](max) NULL,
+	[User_Code] [smallint] NOT NULL,
+	[CdateTime] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[TIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblInterAfis]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblInterAfis](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](20) NOT NULL,
+	[TCN] [nvarchar](20) NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Remark] [nvarchar](255) NULL,
+	[CDateTime] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblLatentDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblLatentDetail](
+	[PID] [bigint] NOT NULL,
+	[FIR_No] [nvarchar](60) NOT NULL,
+	[FIR_Date] [datetime] NULL,
+	[State] [smallint] NULL,
+	[District] [smallint] NULL,
+	[PS] [smallint] NULL,
+	[Developed_By] [nvarchar](30) NULL,
+	[SOC] [nvarchar](500) NULL,
+	[Remarks] [nvarchar](max) NULL,
+	[Name_Of_Article] [nvarchar](50) NULL,
+	[Type_Of_Surface] [nvarchar](50) NULL,
+	[latent_type] [nvarchar](50) NULL,
+	[cp_marking] [nvarchar](50) NULL,
+	[color_type] [nvarchar](50) NULL,
+ CONSTRAINT [PK__tblLaten__C5775520FCEAE0C3] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblMakerChecker]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblMakerChecker](
+	[PID] [bigint] NOT NULL,
+	[MakerID] [int] NULL,
+	[CheckerID] [int] NULL,
+	[RemarkCode] [int] NULL,
+	[RemarkStatement] [nvarchar](max) NULL,
+	[Status] [nvarchar](1) NOT NULL,
+	[CheckDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblMakerChecker_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblMakerChecker_Log](
+	[PID] [bigint] NOT NULL,
+	[MakerID] [int] NULL,
+	[CheckerID] [int] NULL,
+	[RemarkCode] [int] NULL,
+	[RemarkStatement] [nvarchar](max) NULL,
+	[Status] [nvarchar](1) NOT NULL,
+	[CheckDateTime] [datetime] NULL,
+	[LogDateTime] [datetime] NOT NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblMatched_CIN_ByExpert]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblMatched_CIN_ByExpert](
+	[PID] [bigint] NOT NULL,
+	[CIN] [nvarchar](25) NULL,
+	[CreateBy] [smallint] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[CDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblMatchingQueue]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblMatchingQueue](
+	[PID] [bigint] NOT NULL,
+	[Rolled] [varchar](1) NOT NULL,
+	[Plain] [varchar](1) NOT NULL,
+	[Palm] [varchar](1) NOT NULL,
+	[Toe] [varchar](1) NOT NULL,
+	[Foot] [varchar](1) NOT NULL,
+	[Face] [varchar](1) NOT NULL,
+	[Iris] [varchar](1) NOT NULL,
+	[Voice] [varchar](1) NOT NULL,
+	[Latent_Rolled] [varchar](1) NOT NULL,
+	[Latent_Plain] [varchar](1) NOT NULL,
+	[Latent_Palm] [varchar](1) NOT NULL,
+	[CDateTime] [datetime] NOT NULL,
+	[PriorityDatetime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblMaxResult]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblMaxResult](
+	[TenPrint_TenPrint] [smallint] NOT NULL,
+	[TenPrint_LatentFinger] [smallint] NOT NULL,
+	[TenPrint_LatentPalm] [smallint] NOT NULL,
+	[LatentFinger_TenPrint] [smallint] NOT NULL,
+	[LatentFinger_LatentFinger] [smallint] NOT NULL,
+	[LatentPalm_TenPrint] [smallint] NOT NULL,
+	[LatentPalm_LatentPalm] [smallint] NOT NULL,
+	[ToePrint_ToePrint] [smallint] NOT NULL,
+	[FootPrint_FootPrint] [smallint] NOT NULL,
+	[Face] [smallint] NOT NULL,
+	[Iris] [smallint] NOT NULL,
+	[Voice] [smallint] NOT NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblName_LatentFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblName_LatentFinger](
+	[PID] [bigint] NOT NULL,
+	[NLatentFinger0] [nvarchar](10) NULL,
+	[NLatentFinger1] [nvarchar](10) NULL,
+	[NLatentFinger2] [nvarchar](10) NULL,
+	[NLatentFinger3] [nvarchar](10) NULL,
+	[NLatentFinger4] [nvarchar](10) NULL,
+	[NLatentFinger5] [nvarchar](10) NULL,
+	[NLatentFinger6] [nvarchar](10) NULL,
+	[NLatentFinger7] [nvarchar](10) NULL,
+	[NLatentFinger8] [nvarchar](10) NULL,
+	[NLatentFinger9] [nvarchar](10) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblName_LatentPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblName_LatentPalm](
+	[PID] [bigint] NOT NULL,
+	[NLatentPalm0] [nvarchar](10) NULL,
+	[NLatentPalm1] [nvarchar](10) NULL,
+	[NLatentPalm2] [nvarchar](10) NULL,
+	[NLatentPalm3] [nvarchar](10) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblNCRB_NIST]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblNCRB_NIST](
+	[PID] [bigint] NOT NULL,
+	[NISTFile] [varbinary](max) NOT NULL,
+	[CDateTime] [smalldatetime] NOT NULL,
+	[NIST_Status] [nvarchar](1) NOT NULL,
+	[NCRB_Status] [nvarchar](1) NOT NULL,
+	[TDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPersonalFileLog]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPersonalFileLog](
+	[PID] [bigint] NOT NULL,
+	[PersonalFileNo] [varchar](20) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL,
+	[CreateIP] [nvarchar](15) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPINRecord]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPINRecord](
+	[PID] [bigint] IDENTITY(1,1) NOT NULL,
+	[PIN] [nvarchar](45) NOT NULL,
+	[TIN] [nvarchar](45) NOT NULL,
+	[CIN] [nvarchar](25) NULL,
+	[RecordType] [nvarchar](2) NULL,
+	[IsOtherStateSlip] [varchar](1) NOT NULL,
+	[OtherStateCode] [smallint] NULL,
+	[OtherDistrictCode] [smallint] NULL,
+	[OtherPSCode] [smallint] NULL,
+	[Status] [nvarchar](1) NOT NULL,
+	[WWStatus] [nvarchar](1) NOT NULL,
+	[PPFNo] [bigint] NULL,
+	[BatchTIN] [nvarchar](35) NULL,
+	[File_Name] [nvarchar](50) NULL,
+	[File_PIN] [nvarchar](50) NULL,
+	[DossierStatus] [nvarchar](1) NOT NULL,
+	[Reject_Remark] [nvarchar](255) NULL,
+	[DeDupStatus] [varchar](1) NOT NULL,
+	[DossierRequired] [varchar](1) NOT NULL,
+	[User_Code] [smallint] NULL,
+	[CDateTime] [datetime] NULL,
+	[CreateIP] [nvarchar](15) NULL,
+	[TransferStatus] [nvarchar](1) NOT NULL,
+	[TransferDatetime] [datetime] NULL,
+	[Matcher_No] [int] NULL,
+	[DossierNo] [bigint] NULL,
+	[Afpis_PIN] [nvarchar](18) NULL,
+	[Afpis_User_Code] [smallint] NULL,
+	[StateCode_FromTIN]  AS (CONVERT([int],substring(replace([TIN],'-',''),(3),(2)))) PERSISTED,
+	[DistrictCode_FromTIN]  AS (CONVERT([int],substring(replace([TIN],'-',''),(5),(3)))) PERSISTED,
+	[PsCode_FromTIN]  AS (CONVERT([int],substring(replace([TIN],'-',''),(8),(3)))) PERSISTED,
+	[PriorityDatetime] [datetime] NULL,
+	[New_StateCode] [smallint] NULL,
+	[New_DistrictCode] [smallint] NULL,
+	[New_PsCode] [smallint] NULL,
+	[PID_IsEven]  AS ([PID]%(2)),
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPINRecord_UpdatePID]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPINRecord_UpdatePID](
+	[PID_Old] [bigint] NOT NULL,
+	[PID_New] [bigint] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Face]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Face](
+	[PID] [bigint] NOT NULL,
+	[Face0] [varbinary](max) NULL,
+	[Face1] [varbinary](max) NULL,
+	[Face2] [varbinary](max) NULL,
+	[Face3] [varbinary](max) NULL,
+	[Face4] [varbinary](max) NULL,
+	[Face5] [varbinary](max) NULL,
+	[Face6] [varbinary](max) NULL,
+	[Face7] [varbinary](max) NULL,
+	[Face8] [varbinary](max) NULL,
+	[Face9] [varbinary](max) NULL,
+	[Face10] [varbinary](max) NULL,
+	[Face11] [varbinary](max) NULL,
+	[Face12] [varbinary](max) NULL,
+	[Face13] [varbinary](max) NULL,
+	[Face14] [varbinary](max) NULL,
+	[Face15] [varbinary](max) NULL,
+	[Face16] [varbinary](max) NULL,
+	[Face17] [varbinary](max) NULL,
+	[Face18] [varbinary](max) NULL,
+	[Face19] [varbinary](max) NULL,
+	[Face20] [varbinary](max) NULL,
+	[Face21] [varbinary](max) NULL,
+	[Face22] [varbinary](max) NULL,
+	[Face23] [varbinary](max) NULL,
+	[Face24] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C5775520DF15064A] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_FootFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_FootFinger](
+	[PID] [bigint] NOT NULL,
+	[Finger0] [varbinary](max) NULL,
+	[Finger1] [varbinary](max) NULL,
+	[Finger2] [varbinary](max) NULL,
+	[Finger3] [varbinary](max) NULL,
+	[Finger4] [varbinary](max) NULL,
+	[Finger5] [varbinary](max) NULL,
+	[Finger6] [varbinary](max) NULL,
+	[Finger7] [varbinary](max) NULL,
+	[Finger8] [varbinary](max) NULL,
+	[Finger9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C5775520CF427553] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_FootPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_FootPalm](
+	[PID] [bigint] NOT NULL,
+	[Palm0] [varbinary](max) NULL,
+	[Palm1] [varbinary](max) NULL,
+	[Palm2] [varbinary](max) NULL,
+	[Palm3] [varbinary](max) NULL,
+	[Palm4] [varbinary](max) NULL,
+	[Palm5] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C57755203979EF30] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_IRIS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_IRIS](
+	[PID] [bigint] NOT NULL,
+	[EyeBoth] [varbinary](max) NULL,
+	[EyeRight] [varbinary](max) NULL,
+	[EyeLeft] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C57755200439A637] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_LatentFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_LatentFinger](
+	[PID] [bigint] NOT NULL,
+	[LatentFinger0] [varbinary](max) NULL,
+	[LatentFinger1] [varbinary](max) NULL,
+	[LatentFinger2] [varbinary](max) NULL,
+	[LatentFinger3] [varbinary](max) NULL,
+	[LatentFinger4] [varbinary](max) NULL,
+	[LatentFinger5] [varbinary](max) NULL,
+	[LatentFinger6] [varbinary](max) NULL,
+	[LatentFinger7] [varbinary](max) NULL,
+	[LatentFinger8] [varbinary](max) NULL,
+	[LatentFinger9] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_LatentPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_LatentPalm](
+	[PID] [bigint] NOT NULL,
+	[LatentPalm0] [varbinary](max) NULL,
+	[LatentPalm1] [varbinary](max) NULL,
+	[LatentPalm2] [varbinary](max) NULL,
+	[LatentPalm3] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Palm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Palm](
+	[PID] [bigint] NOT NULL,
+	[Palm0] [varbinary](max) NULL,
+	[Palm1] [varbinary](max) NULL,
+	[Palm2] [varbinary](max) NULL,
+	[Palm3] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C57755204ECFB048] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Photo]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Photo](
+	[PID] [bigint] NOT NULL,
+	[Photo0] [varbinary](max) NULL,
+	[Photo1] [varbinary](max) NULL,
+	[Photo2] [varbinary](max) NULL,
+	[Tattoo0] [varbinary](max) NULL,
+	[Tattoo1] [varbinary](max) NULL,
+	[Tattoo2] [varbinary](max) NULL,
+	[Deformiry] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C57755207C153357] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Plain]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Plain](
+	[PID] [bigint] NOT NULL,
+	[Plain0] [varbinary](max) NULL,
+	[Plain1] [varbinary](max) NULL,
+	[Plain2] [varbinary](max) NULL,
+	[Plain3] [varbinary](max) NULL,
+	[Plain4] [varbinary](max) NULL,
+	[Plain5] [varbinary](max) NULL,
+	[Plain6] [varbinary](max) NULL,
+	[Plain7] [varbinary](max) NULL,
+	[Plain8] [varbinary](max) NULL,
+	[Plain9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C5775520251A3860] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Rolled]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Rolled](
+	[PID] [bigint] NOT NULL,
+	[Rolled0] [varbinary](max) NULL,
+	[Rolled1] [varbinary](max) NULL,
+	[Rolled2] [varbinary](max) NULL,
+	[Rolled3] [varbinary](max) NULL,
+	[Rolled4] [varbinary](max) NULL,
+	[Rolled5] [varbinary](max) NULL,
+	[Rolled6] [varbinary](max) NULL,
+	[Rolled7] [varbinary](max) NULL,
+	[Rolled8] [varbinary](max) NULL,
+	[Rolled9] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C57755209E6B1671] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Slap]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Slap](
+	[PID] [bigint] NOT NULL,
+	[Slap0] [varbinary](max) NULL,
+	[Slap1] [varbinary](max) NULL,
+	[Slap2] [varbinary](max) NULL,
+ CONSTRAINT [PK__tblPrint__C577552097166F77] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Update]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Update](
+	[PID] [bigint] NOT NULL,
+	[User_Code] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_UpdateLog]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_UpdateLog](
+	[PID] [bigint] NOT NULL,
+	[User_Code] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_Voice]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_Voice](
+	[PID] [bigint] NOT NULL,
+	[Voice0] [varbinary](max) NULL,
+	[Voice1] [varbinary](max) NULL,
+	[Voice2] [varbinary](max) NULL,
+	[Voice3] [varbinary](max) NULL,
+	[Voice4] [varbinary](max) NULL,
+	[Voice5] [varbinary](max) NULL,
+	[Voice6] [varbinary](max) NULL,
+	[Voice7] [varbinary](max) NULL,
+	[Voice8] [varbinary](max) NULL,
+	[Voice9] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_VoiceByte]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_VoiceByte](
+	[PID] [bigint] NOT NULL,
+	[SNo] [smallint] NOT NULL,
+	[Voice] [varbinary](max) NOT NULL,
+	[FVoice] [varbinary](max) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC,
+	[SNo] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblPrints_WrittingDocument]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblPrints_WrittingDocument](
+	[PID] [bigint] NOT NULL,
+	[Document0] [varbinary](max) NULL,
+	[Signature0] [varbinary](max) NULL,
+	[Document1] [varbinary](max) NULL,
+	[Signature1] [varbinary](max) NULL,
+	[Document2] [varbinary](max) NULL,
+	[Signature2] [varbinary](max) NULL,
+	[Document3] [varbinary](max) NULL,
+	[Signature3] [varbinary](max) NULL,
+	[Document4] [varbinary](max) NULL,
+	[Signature4] [varbinary](max) NULL,
+	[Document5] [varbinary](max) NULL,
+	[Signature5] [varbinary](max) NULL,
+	[Document6] [varbinary](max) NULL,
+	[Signature6] [varbinary](max) NULL,
+	[Document7] [varbinary](max) NULL,
+	[Signature7] [varbinary](max) NULL,
+	[Document8] [varbinary](max) NULL,
+	[Signature8] [varbinary](max) NULL,
+	[Document9] [varbinary](max) NULL,
+	[Signature9] [varbinary](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblProclaimedDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblProclaimedDetail](
+	[PID] [bigint] NOT NULL,
+	[Ext_Issue_By] [nvarchar](100) NULL,
+	[Ext_No] [nvarchar](30) NULL,
+	[Ext_Date] [datetime] NOT NULL,
+	[Ext_Year] [smallint] NULL,
+	[Ext_Month] [smallint] NULL,
+	[Ext_Day] [smallint] NULL,
+	[Ext_Area] [nvarchar](max) NULL,
+ CONSTRAINT [PK__tblProcl__C577552036E6453F] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_Finger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_Finger](
+	[PID] [bigint] NOT NULL,
+	[Reason0] [smallint] NULL,
+	[Reason1] [smallint] NULL,
+	[Reason2] [smallint] NULL,
+	[Reason3] [smallint] NULL,
+	[Reason4] [smallint] NULL,
+	[Reason5] [smallint] NULL,
+	[Reason6] [smallint] NULL,
+	[Reason7] [smallint] NULL,
+	[Reason8] [smallint] NULL,
+	[Reason9] [smallint] NULL,
+ CONSTRAINT [PK__tblReaso__C577552030F5DFEF] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_FootFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_FootFinger](
+	[PID] [bigint] NOT NULL,
+	[Reason0] [smallint] NULL,
+	[Reason1] [smallint] NULL,
+	[Reason2] [smallint] NULL,
+	[Reason3] [smallint] NULL,
+	[Reason4] [smallint] NULL,
+	[Reason5] [smallint] NULL,
+	[Reason6] [smallint] NULL,
+	[Reason7] [smallint] NULL,
+	[Reason8] [smallint] NULL,
+	[Reason9] [smallint] NULL,
+ CONSTRAINT [PK__tblReaso__C57755209EB8B521] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_FootPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_FootPalm](
+	[PID] [bigint] NOT NULL,
+	[Reason0] [smallint] NULL,
+	[Reason1] [smallint] NULL,
+	[Reason2] [smallint] NULL,
+	[Reason3] [smallint] NULL,
+	[Reason4] [smallint] NULL,
+	[Reason5] [smallint] NULL,
+ CONSTRAINT [PK__tblReaso__C577552090350F20] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_IRIS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_IRIS](
+	[PID] [bigint] NOT NULL,
+	[ReasonEyeRight] [smallint] NULL,
+	[ReasonEyeLeft] [smallint] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_Palm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_Palm](
+	[PID] [bigint] NOT NULL,
+	[Reason0] [smallint] NULL,
+	[Reason1] [smallint] NULL,
+	[Reason2] [smallint] NULL,
+	[Reason3] [smallint] NULL,
+ CONSTRAINT [PK__tblReaso__C5775520995C07EF] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_Plain]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_Plain](
+	[PID] [bigint] NOT NULL,
+	[Reason0] [smallint] NULL,
+	[Reason1] [smallint] NULL,
+	[Reason2] [smallint] NULL,
+	[Reason3] [smallint] NULL,
+	[Reason4] [smallint] NULL,
+	[Reason5] [smallint] NULL,
+	[Reason6] [smallint] NULL,
+	[Reason7] [smallint] NULL,
+	[Reason8] [smallint] NULL,
+	[Reason9] [smallint] NULL,
+ CONSTRAINT [PK__tblReaso__C577552029E0BEAD] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReason_Rolled]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReason_Rolled](
+	[PID] [bigint] NOT NULL,
+	[Reason0] [smallint] NULL,
+	[Reason1] [smallint] NULL,
+	[Reason2] [smallint] NULL,
+	[Reason3] [smallint] NULL,
+	[Reason4] [smallint] NULL,
+	[Reason5] [smallint] NULL,
+	[Reason6] [smallint] NULL,
+	[Reason7] [smallint] NULL,
+	[Reason8] [smallint] NULL,
+	[Reason9] [smallint] NULL,
+ CONSTRAINT [PK__tblReaso__C5775520B0C1543B] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblReceivedNIST]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblReceivedNIST](
+	[VPIN] [nvarchar](50) NOT NULL,
+	[VPCN] [nvarchar](50) NOT NULL,
+	[VenderName] [nvarchar](150) NULL,
+	[NISTFile] [varbinary](max) NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblRQT_Details]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblRQT_Details](
+	[State_Code] [smallint] NOT NULL,
+	[Distt_Code] [smallint] NOT NULL,
+	[PS_code] [smallint] NOT NULL,
+	[IBIOS_Key] [nvarchar](50) NULL,
+	[Finger_Client] [nvarchar](50) NULL,
+	[Finger_Matcher] [nvarchar](50) NULL,
+	[Face_Client] [nvarchar](50) NULL,
+	[Face_Matcher] [nvarchar](50) NULL,
+	[Iris_Client] [nvarchar](50) NULL,
+	[Iris_Matcher] [nvarchar](50) NULL,
+	[Palm_Client] [nvarchar](50) NULL,
+	[Palm_Matcher] [nvarchar](50) NULL,
+	[Voice_Client] [nvarchar](50) NULL,
+	[Voice_Matcher] [nvarchar](50) NULL,
+	[IP_Address] [nvarchar](20) NULL,
+	[MACID] [nvarchar](50) NULL,
+	[Serial_No] [nvarchar](50) NULL,
+	[CDateTime] [smalldatetime] NOT NULL,
+ CONSTRAINT [PK_tblRQT_Details] PRIMARY KEY CLUSTERED 
+(
+	[State_Code] ASC,
+	[Distt_Code] ASC,
+	[PS_code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblSaved_Report]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblSaved_Report](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[SPID] [int] NOT NULL,
+	[MPID] [int] NULL,
+	[Report] [varbinary](max) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[CDateTime] [datetime] NOT NULL,
+ CONSTRAINT [PK_tblSaved_Report] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblSaved_Report_Result]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblSaved_Report_Result](
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[PID] [int] NOT NULL,
+	[Report] [varbinary](max) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[CDateTime] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_AddToDeDuplicate]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_AddToDeDuplicate](
+	[PID] [bigint] NOT NULL,
+	[Plain_Status] [varchar](1) NOT NULL,
+	[Rollled_Status] [varchar](1) NOT NULL,
+	[Face_Status] [varchar](1) NOT NULL,
+	[Iris_Status] [varchar](1) NOT NULL,
+	[ApprovedDatetime] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_Face]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_Face](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C577552010CAE2B6] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_FootFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_FootFinger](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C57755207433604E] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_FootPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_FootPalm](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520BF4464B4] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_IRIS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_IRIS](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C57755207F47E044] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_LatentFinger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_LatentFinger](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520EB46DC6B] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_LatentPalm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_LatentPalm](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520E27A847C] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_Palm]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_Palm](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520A591A4DD] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_Plain]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_Plain](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C57755206157CEA1] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_Rolled]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_Rolled](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](20) NULL,
+ CONSTRAINT [PK__tblTempl__C577552059373C06] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplate_Voice]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplate_Voice](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520D11C4BDC] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplateFull]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplateFull](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [nvarchar](1) NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](20) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520732F478A] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplateFull_Foot]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplateFull_Foot](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520BC1E16CA] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTemplateFull_IrisVoice]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTemplateFull_IrisVoice](
+	[PID] [bigint] NOT NULL,
+	[Template] [varbinary](max) NOT NULL,
+	[Status] [varchar](1) NOT NULL,
+	[Match_Time] [nvarchar](15) NULL,
+	[Match_Datetime] [datetime] NULL,
+	[hash_name] [varbinary](32) NULL,
+ CONSTRAINT [PK__tblTempl__C5775520FA8C8F6F] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblTracedPINDetails]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblTracedPINDetails](
+	[UID] [int] NOT NULL,
+	[PID] [bigint] NOT NULL,
+	[Status] [nvarchar](1) NULL,
+	[cdatetime] [datetime] NULL,
+ CONSTRAINT [PK_tblTracedPINDetails] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUndeadbodyDetail]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUndeadbodyDetail](
+	[PID] [bigint] NOT NULL,
+	[Dead_Record_Date] [datetime] NOT NULL,
+	[Dead_Declaraion_Date] [datetime] NULL,
+	[Death_Place] [nvarchar](max) NULL,
+	[FIR_No_UN] [nvarchar](10) NULL,
+	[State_Code_UN] [smallint] NULL,
+	[District_Code_UN] [smallint] NULL,
+	[PS_Code_UN] [smallint] NULL,
+ CONSTRAINT [PK__tblUndea__C5775520DD1B9FB8] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUpdate_Images_Log]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUpdate_Images_Log](
+	[PID] [bigint] NOT NULL,
+	[User_Code] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUpdateCIN_MatchByExpert]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUpdateCIN_MatchByExpert](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](45) NOT NULL,
+	[CIN_Old] [nvarchar](25) NOT NULL,
+	[CIN_New] [nvarchar](25) NULL,
+	[Expert_ID] [smallint] NOT NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUserDetails]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUserDetails](
+	[UserCode] [bigint] NOT NULL,
+	[UserID] [nvarchar](30) NOT NULL,
+	[UserPassword] [nvarchar](100) NOT NULL,
+	[FullName] [nvarchar](80) NULL,
+	[PIS] [varchar](10) NULL,
+	[BeltNo] [varchar](10) NULL,
+	[PresentPosting] [smallint] NULL,
+	[Gender_Code] [smallint] NULL,
+	[SU_Code] [smallint] NULL,
+	[Rank_Code] [smallint] NULL,
+	[EMail] [nvarchar](50) NULL,
+	[Mobile] [varchar](10) NULL,
+	[Contact] [nvarchar](25) NULL,
+	[State_Code] [smallint] NULL,
+	[District_Code] [smallint] NULL,
+	[PS_Code] [smallint] NULL,
+	[UserType] [smallint] NULL,
+	[Photo] [varbinary](max) NULL,
+	[Aporve_FullName] [nvarchar](100) NULL,
+	[Aporve_PIS] [varchar](10) NULL,
+	[Aporve_BeltNo] [varchar](10) NULL,
+	[Aporve_Rank_Code] [smallint] NULL,
+	[Aporve_EMail] [nvarchar](50) NULL,
+	[Aporve_Mobile] [varchar](10) NULL,
+	[Aporve_Contact] [nvarchar](25) NULL,
+	[IsActive] [varchar](1) NOT NULL,
+	[IsExpire] [varchar](1) NOT NULL,
+	[Expire_DateTime] [datetime] NULL,
+	[Remark] [nvarchar](150) NULL,
+	[AFPIS_User_Code] [numeric](18, 0) NULL,
+	[Dossier_USER_ID] [varchar](50) NULL,
+	[CreatedBy] [smallint] NULL,
+	[CDateTime] [datetime] NOT NULL,
+	[CreatedIP] [nvarchar](15) NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+	[UpdatedIP] [nvarchar](15) NULL,
+	[IsOldUser] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUserEvent_Logs]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUserEvent_Logs](
+	[LID] [bigint] IDENTITY(1,1) NOT NULL,
+	[UserCode] [bigint] NOT NULL,
+	[Event] [nvarchar](100) NOT NULL,
+	[CDateTime] [datetime] NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUserLogin_2FA]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUserLogin_2FA](
+	[UserCode] [bigint] NOT NULL,
+	[Finger] [varchar](1) NOT NULL,
+	[Face] [varchar](1) NOT NULL,
+	[Iris] [varchar](1) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUserLogin_Logs]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUserLogin_Logs](
+	[LID] [bigint] IDENTITY(1,1) NOT NULL,
+	[UserCode] [bigint] NOT NULL,
+	[LoginTime] [datetime] NOT NULL,
+	[LogoutTime] [datetime] NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblUserLogin_Role]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblUserLogin_Role](
+	[UserCode] [bigint] NOT NULL,
+	[Enroll_TenPrint] [varchar](1) NOT NULL,
+	[Enroll_LatentFinger] [varchar](1) NOT NULL,
+	[Enroll_LatentPalm] [varchar](1) NOT NULL,
+	[Enroll_User] [varchar](1) NOT NULL,
+	[Verify_TenPrint] [varchar](1) NOT NULL,
+	[Verify_LatentFinger] [varchar](1) NOT NULL,
+	[Verify_LatentPalm] [varchar](1) NOT NULL,
+	[Update_Demo_TenPrint] [varchar](1) NOT NULL,
+	[Update_Demo_LatentFinger] [varchar](1) NOT NULL,
+	[Update_Demo_LatentPalm] [varchar](1) NOT NULL,
+	[Update_Demo_PendingTP] [varchar](1) NOT NULL,
+	[Update_User] [varchar](1) NOT NULL,
+	[Reporting] [varchar](1) NOT NULL,
+	[Setting] [varchar](1) NOT NULL,
+	[UpdatedBy] [smallint] NULL,
+	[UDateTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVerifier]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVerifier](
+	[S_PID] [int] NOT NULL,
+	[S_Finger] [smallint] NULL,
+	[M_PID] [int] NULL,
+	[M_Finger] [smallint] NULL,
+	[Matching_Details] [varbinary](max) NULL,
+	[Score] [smallint] NULL,
+	[Status] [varchar](1) NULL,
+	[Verify_Code] [smallint] NULL,
+	[Verify_Cdatetime] [datetime] NULL,
+	[RQTTransfer_Status] [nvarchar](1) NULL,
+	[DisttTransfer_Status] [nvarchar](1) NULL,
+	[SCRBTransfer_Status] [nvarchar](1) NULL,
+	[MDateTime] [datetime] NULL,
+	[IsActive] [varchar](1) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVerifier_Old]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVerifier_Old](
+	[S_PID] [int] NOT NULL,
+	[S_Finger] [smallint] NULL,
+	[M_PID] [int] NULL,
+	[M_Finger] [smallint] NULL,
+	[Matching_Details] [varbinary](max) NULL,
+	[Score] [smallint] NULL,
+	[Status] [varchar](1) NULL,
+	[Verify_Code] [smallint] NULL,
+	[Verify_Cdatetime] [datetime] NULL,
+	[RQTTransfer_Status] [nvarchar](1) NULL,
+	[DisttTransfer_Status] [nvarchar](1) NULL,
+	[SCRBTransfer_Status] [nvarchar](1) NULL,
+	[MDateTime] [datetime] NULL,
+	[IsActive] [varchar](1) NULL
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVerifierFace]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVerifierFace](
+	[S_PID] [int] NOT NULL,
+	[S_Face] [smallint] NULL,
+	[M_PID] [int] NULL,
+	[M_Face] [smallint] NULL,
+	[Score] [smallint] NULL,
+	[Status] [nvarchar](1) NULL,
+	[Verify_Code] [smallint] NULL,
+	[Verify_Cdatetime] [datetime] NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVerifierIRIS]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVerifierIRIS](
+	[S_PID] [int] NOT NULL,
+	[S_IRIS] [smallint] NULL,
+	[M_PID] [int] NULL,
+	[M_IRIS] [smallint] NULL,
+	[Score] [smallint] NULL,
+	[Status] [nvarchar](1) NULL,
+	[Verify_Code] [smallint] NULL,
+	[Verify_Cdatetime] [datetime] NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVerifierVoice]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVerifierVoice](
+	[S_PID] [int] NOT NULL,
+	[S_Voice] [smallint] NULL,
+	[M_PID] [int] NULL,
+	[M_Voice] [smallint] NULL,
+	[Score] [smallint] NULL,
+	[Status] [nvarchar](1) NULL,
+	[Verify_Code] [smallint] NULL,
+	[Verify_Cdatetime] [datetime] NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVResult_District]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVResult_District](
+	[S_TIN] [nvarchar](35) NOT NULL,
+	[M_TIN] [nvarchar](35) NOT NULL,
+	[Status] [varchar](1) NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVResult_RQT]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVResult_RQT](
+	[S_TIN] [nvarchar](35) NOT NULL,
+	[M_TIN] [nvarchar](35) NOT NULL,
+	[Status] [varchar](1) NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblVResult_SCRB]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblVResult_SCRB](
+	[S_TIN] [nvarchar](35) NOT NULL,
+	[M_TIN] [nvarchar](35) NOT NULL,
+	[Status] [varchar](1) NOT NULL
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblWarp_Template]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblWarp_Template](
+	[PID] [bigint] NOT NULL,
+	[Template0] [varbinary](max) NULL,
+	[Template1] [varbinary](max) NULL,
+	[Template2] [varbinary](max) NULL,
+	[Template3] [varbinary](max) NULL,
+	[Template4] [varbinary](max) NULL,
+	[Template5] [varbinary](max) NULL,
+	[Template6] [varbinary](max) NULL,
+	[Template7] [varbinary](max) NULL,
+	[Template8] [varbinary](max) NULL,
+	[Template9] [varbinary](max) NULL,
+	[Template10] [varbinary](max) NULL,
+	[Template11] [varbinary](max) NULL,
+	[Template12] [varbinary](max) NULL,
+	[Template13] [varbinary](max) NULL,
+	[Template14] [varbinary](max) NULL,
+	[Template15] [varbinary](max) NULL,
+	[Template16] [varbinary](max) NULL,
+	[Template17] [varbinary](max) NULL,
+	[Template18] [varbinary](max) NULL,
+	[Template19] [varbinary](max) NULL,
+	[MStatus] [varchar](1) NULL,
+	[Result] [varchar](1) NULL,
+ CONSTRAINT [PK__tblWarp___C577552004D76366] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblWeb_Finger]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblWeb_Finger](
+	[PID] [bigint] NOT NULL,
+	[Web0] [smallint] NULL,
+	[Web1] [smallint] NULL,
+	[Web2] [smallint] NULL,
+	[Web3] [smallint] NULL,
+	[Web4] [smallint] NULL,
+	[Web5] [smallint] NULL,
+	[Web6] [smallint] NULL,
+	[Web7] [smallint] NULL,
+	[Web8] [smallint] NULL,
+	[Web9] [smallint] NULL,
+ CONSTRAINT [PK__tblWeb_F__C5775520EFCD7FE1] PRIMARY KEY CLUSTERED 
+(
+	[PID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[tblXpertEye_Enrollment]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tblXpertEye_Enrollment](
+	[PID] [bigint] NOT NULL,
+	[PIN] [nvarchar](45) NOT NULL,
+	[PIN_FRS] [nvarchar](45) NOT NULL,
+	[Status] [nvarchar](1) NOT NULL,
+	[Remarks] [nvarchar](max) NOT NULL,
+	[CDateTime] [datetime] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[PIN] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Teeth]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Teeth](
+	[TeethCode] [smallint] NOT NULL,
+	[TeethName] [nvarchar](30) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[TeethCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserType]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserType](
+	[UserTypeCode] [smallint] NOT NULL,
+	[UserTypeName] [nvarchar](30) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserTypeCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Utterance]    Script Date: 12-06-2026 16:10:57 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Utterance](
+	[UtteranceCode] [smallint] NOT NULL,
+	[UtteranceDetail] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UtteranceCode] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[ActDetails] ADD  DEFAULT ('Y') FOR [Status]
+GO
+ALTER TABLE [dbo].[CrimeMajor] ADD  DEFAULT ('N') FOR [DossierRequired]
+GO
+ALTER TABLE [dbo].[CRIS_Query] ADD  DEFAULT ('Q') FOR [Status]
+GO
+ALTER TABLE [dbo].[CRIS_Query] ADD  DEFAULT (sysdatetime()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[DossierApproveRejectRemark] ADD  DEFAULT ('Y') FOR [Remark_Status]
+GO
+ALTER TABLE [dbo].[PS] ADD  DEFAULT ('Y') FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Rank] ADD  DEFAULT ('Y') FOR [Rank_Status]
+GO
+ALTER TABLE [dbo].[RecordType] ADD  DEFAULT ((999)) FOR [OrderCode]
+GO
+ALTER TABLE [dbo].[RecordType_NCRB] ADD  DEFAULT ('Y') FOR [IsActive]
+GO
+ALTER TABLE [dbo].[SpecialUnits] ADD  DEFAULT ('Y') FOR [SU_Status]
+GO
+ALTER TABLE [dbo].[tblAddNodeToDeDupMatcher] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblAFIS_Demographic] ADD  DEFAULT ('N') FOR [Identified]
+GO
+ALTER TABLE [dbo].[tblAFIS_Demographic] ADD  DEFAULT ('N') FOR [SpecialNote]
+GO
+ALTER TABLE [dbo].[tblAFIS_Demographic] ADD  CONSTRAINT [DF_tblRecord_AddressUsed_Afpis]  DEFAULT ('Y') FOR [AddressUsed_Afpis]
+GO
+ALTER TABLE [dbo].[tblAFIS_Demographic_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_AccussedDisposal] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_AccussedDisposal] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Associate] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Associate] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Associate_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Associate_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CloseRelative] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CloseRelative] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CloseRelative_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CloseRelative_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal] ADD  DEFAULT ((1)) FOR [SNo]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal_Log] ADD  DEFAULT ((1)) FOR [SNo]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal_Old] ADD  DEFAULT ((1)) FOR [SNo]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal_Old] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CourtDisposal_Old] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CriminalHistory] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CriminalHistory] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CriminalHistory_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_CriminalHistory_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Personal]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Physical]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [PriviousCaseInvolvement]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [ModusOperandi]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [CriminalHistory]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Family]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [CloseRelative]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Friend]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Associate]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [LawyerDetails]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [TracingAccused]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [StolenProperty]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Sureties]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [ExternmentDetail]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [WrittenOral]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Surveillance]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [PreventiveAction]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [PresentLivelihood]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Document]
+GO
+ALTER TABLE [dbo].[tblCADB_DossierRecordStatus] ADD  DEFAULT ('P') FOR [Mugshot]
+GO
+ALTER TABLE [dbo].[tblCADB_ExternmentDetail] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ExternmentDetail] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ExternmentDetail_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ExternmentDetail_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Family] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Family] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Family_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Family_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Friend] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Friend] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Friend_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Friend_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_LawyerDetails] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_LawyerDetails] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_LawyerDetails_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_LawyerDetails_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ModusOperandi] ADD  DEFAULT (sysdatetime()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ModusOperandi] ADD  DEFAULT (sysdatetime()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ModusOperandi_Log] ADD  DEFAULT (sysdatetime()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_ModusOperandi_Log] ADD  DEFAULT (sysdatetime()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_MugshotTattooDeformity] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_MugshotTattooDeformity] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PCI] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PCI_CourtDocument] ADD  DEFAULT (getdate()) FOR [Doc_DateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PCI_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Personal] ADD  DEFAULT ('N') FOR [Same_PresentPermanent]
+GO
+ALTER TABLE [dbo].[tblCADB_Personal] ADD  DEFAULT ('N') FOR [IsBC]
+GO
+ALTER TABLE [dbo].[tblCADB_Personal] ADD  DEFAULT ('N') FOR [IsIdentified]
+GO
+ALTER TABLE [dbo].[tblCADB_Personal] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Personal] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Personal_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Physical] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Physical] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Physical_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Physical_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PresentLivelihood] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PresentLivelihood] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PresentLivelihood_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PresentLivelihood_Log] ADD  DEFAULT (getdate()) FOR [UpdateRemark]
+GO
+ALTER TABLE [dbo].[tblCADB_PreventiveAction] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PreventiveAction] ADD  DEFAULT (getdate()) FOR [UpdateRemark]
+GO
+ALTER TABLE [dbo].[tblCADB_PreventiveAction_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_PreventiveAction_Log] ADD  DEFAULT (getdate()) FOR [UpdateRemark]
+GO
+ALTER TABLE [dbo].[tblCADB_StolenPropertyReceiver] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_StolenPropertyReceiver] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_StolenPropertyReceiver_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_StolenPropertyReceiver_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_SupportingDocument] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_SupportingDocument] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_SupportingDocument_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_SupportingDocument_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surities] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surities] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surities_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surities_Log] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surveillance] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surveillance] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surveillance_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_Surveillance_Log] ADD  DEFAULT (getdate()) FOR [UpdateRemark]
+GO
+ALTER TABLE [dbo].[tblCADB_UDB] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_UDB] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_WrittenOral] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_WrittenOral] ADD  DEFAULT (getdate()) FOR [UDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_WrittenOral_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblCADB_WrittenOral_Log] ADD  DEFAULT (getdate()) FOR [UpdateRemark]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [RolledStatus]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [PlainStatus]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [PalmStatus]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [LatentStatus]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [FaceStatus]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [IRISStatus]
+GO
+ALTER TABLE [dbo].[tblICDS_MatcherStatus] ADD  DEFAULT ('N') FOR [VoiceStatus]
+GO
+ALTER TABLE [dbo].[tblICDSRecord] ADD  DEFAULT ((0)) FOR [SearchPriority]
+GO
+ALTER TABLE [dbo].[tblICDSRecord] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblICDSRecord] ADD  DEFAULT ('P') FOR [TransferStatus]
+GO
+ALTER TABLE [dbo].[tblICDSRecord] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblIncompleteRecords] ADD  DEFAULT (getdate()) FOR [CdateTime]
+GO
+ALTER TABLE [dbo].[tblInterAfis] ADD  DEFAULT ('Y') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblInterAfis] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblMakerChecker_Log] ADD  DEFAULT (getdate()) FOR [LogDateTime]
+GO
+ALTER TABLE [dbo].[tblMatched_CIN_ByExpert] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Rolled]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Plain]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Palm]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Toe]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Foot]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Face]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Iris]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Voice]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Latent_Rolled]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Latent_Plain]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT ('N') FOR [Latent_Palm]
+GO
+ALTER TABLE [dbo].[tblMatchingQueue] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblMaxResult] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblNCRB_NIST] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblNCRB_NIST] ADD  DEFAULT ('Y') FOR [NIST_Status]
+GO
+ALTER TABLE [dbo].[tblNCRB_NIST] ADD  DEFAULT ('P') FOR [NCRB_Status]
+GO
+ALTER TABLE [dbo].[tblPersonalFileLog] ADD  DEFAULT ('Y') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblPersonalFileLog] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('N') FOR [IsOtherStateSlip]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('P') FOR [WWStatus]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('P') FOR [DossierStatus]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('N') FOR [DeDupStatus]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('Y') FOR [DossierRequired]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT (sysdatetime()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblPINRecord] ADD  DEFAULT ('P') FOR [TransferStatus]
+GO
+ALTER TABLE [dbo].[tblPrints_Update] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblPrints_UpdateLog] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblRQT_Details] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblSaved_Report] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblSaved_Report_Result] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblTemplate_AddToDeDuplicate] ADD  DEFAULT ('N') FOR [Plain_Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_AddToDeDuplicate] ADD  DEFAULT ('N') FOR [Rollled_Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_AddToDeDuplicate] ADD  DEFAULT ('N') FOR [Face_Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_AddToDeDuplicate] ADD  DEFAULT ('N') FOR [Iris_Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_AddToDeDuplicate] ADD  DEFAULT (getdate()) FOR [ApprovedDatetime]
+GO
+ALTER TABLE [dbo].[tblTemplate_Face] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_FootFinger] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_FootPalm] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_IRIS] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_LatentFinger] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_LatentPalm] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_Palm] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_Plain] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_Rolled] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplate_Voice] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplateFull] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplateFull_Foot] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTemplateFull_IrisVoice] ADD  DEFAULT ('P') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTracedPINDetails] ADD  DEFAULT ('T') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblTracedPINDetails] ADD  DEFAULT (getdate()) FOR [cdatetime]
+GO
+ALTER TABLE [dbo].[tblUpdate_Images_Log] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblUpdateCIN_MatchByExpert] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblUserDetails] ADD  DEFAULT ('Y') FOR [IsActive]
+GO
+ALTER TABLE [dbo].[tblUserDetails] ADD  DEFAULT ('Y') FOR [IsExpire]
+GO
+ALTER TABLE [dbo].[tblUserDetails] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblUserDetails] ADD  DEFAULT ('N') FOR [IsOldUser]
+GO
+ALTER TABLE [dbo].[tblUserEvent_Logs] ADD  DEFAULT (sysdatetime()) FOR [CDateTime]
+GO
+ALTER TABLE [dbo].[tblUserLogin_2FA] ADD  DEFAULT ('N') FOR [Finger]
+GO
+ALTER TABLE [dbo].[tblUserLogin_2FA] ADD  DEFAULT ('N') FOR [Face]
+GO
+ALTER TABLE [dbo].[tblUserLogin_2FA] ADD  DEFAULT ('N') FOR [Iris]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Logs] ADD  DEFAULT (sysdatetime()) FOR [LoginTime]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Enroll_TenPrint]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Enroll_LatentFinger]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Enroll_LatentPalm]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Enroll_User]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Verify_TenPrint]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Verify_LatentFinger]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Verify_LatentPalm]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Update_Demo_TenPrint]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Update_Demo_LatentFinger]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Update_Demo_LatentPalm]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Update_Demo_PendingTP]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Update_User]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Reporting]
+GO
+ALTER TABLE [dbo].[tblUserLogin_Role] ADD  DEFAULT ('N') FOR [Setting]
+GO
+ALTER TABLE [dbo].[tblVerifier] ADD  DEFAULT ((0)) FOR [Score]
+GO
+ALTER TABLE [dbo].[tblVerifier] ADD  DEFAULT ('P') FOR [RQTTransfer_Status]
+GO
+ALTER TABLE [dbo].[tblVerifier] ADD  DEFAULT ('P') FOR [DisttTransfer_Status]
+GO
+ALTER TABLE [dbo].[tblVerifier] ADD  DEFAULT ('P') FOR [SCRBTransfer_Status]
+GO
+ALTER TABLE [dbo].[tblVerifier] ADD  DEFAULT (getdate()) FOR [MDateTime]
+GO
+ALTER TABLE [dbo].[tblVerifier] ADD  DEFAULT ('Y') FOR [IsActive]
+GO
+ALTER TABLE [dbo].[tblVerifier_Old] ADD  DEFAULT ((0)) FOR [Score]
+GO
+ALTER TABLE [dbo].[tblVerifier_Old] ADD  DEFAULT ('P') FOR [RQTTransfer_Status]
+GO
+ALTER TABLE [dbo].[tblVerifier_Old] ADD  DEFAULT ('P') FOR [DisttTransfer_Status]
+GO
+ALTER TABLE [dbo].[tblVerifier_Old] ADD  DEFAULT ('P') FOR [SCRBTransfer_Status]
+GO
+ALTER TABLE [dbo].[tblVerifier_Old] ADD  DEFAULT (getdate()) FOR [MDateTime]
+GO
+ALTER TABLE [dbo].[tblVerifier_Old] ADD  DEFAULT ('Y') FOR [IsActive]
+GO
+ALTER TABLE [dbo].[tblVerifierFace] ADD  DEFAULT ((0)) FOR [Score]
+GO
+ALTER TABLE [dbo].[tblVerifierFace] ADD  DEFAULT ('N') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblVerifierIRIS] ADD  DEFAULT ((0)) FOR [Score]
+GO
+ALTER TABLE [dbo].[tblVerifierIRIS] ADD  DEFAULT ('N') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblVerifierVoice] ADD  DEFAULT ((0)) FOR [Score]
+GO
+ALTER TABLE [dbo].[tblVerifierVoice] ADD  DEFAULT ('N') FOR [Status]
+GO
+ALTER TABLE [dbo].[tblWarp_Template] ADD  DEFAULT ('P') FOR [MStatus]
+GO
+ALTER TABLE [dbo].[tblXpertEye_Enrollment] ADD  DEFAULT (getdate()) FOR [CDateTime]
+GO
