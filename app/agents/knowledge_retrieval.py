@@ -238,13 +238,37 @@ def _is_sensitive_column(name: str) -> bool:
 
 
 def _mentions_table(heading: str, question_text: str) -> bool:
-    """True when the master-data table name is named in the question."""
+    """True when the master-data table name is named in the question.
+
+    Matching ignores case, underscores and spaces, and tolerates omitted
+    short abbreviations (for example ``district afis`` matches
+    ``District_PS_AFIS``).
+    """
     name = heading.strip().strip("`").casefold()
     if name.startswith("dbo."):
         name = name[4:]
     if not name:
         return False
-    return re.search(rf"(?<!\w){re.escape(name)}", question_text) is not None
+
+    heading_tokens = [token for token in re.split(r"[^0-9a-z]+", name) if token]
+    question_tokens = [
+        token
+        for token in re.split(r"[^0-9a-z]+", question_text.casefold())
+        if token
+    ]
+    if not heading_tokens or not question_tokens:
+        return False
+
+    def matches(token: str) -> bool:
+        return any(
+            word == token or word.startswith(token)
+            for word in question_tokens
+        )
+
+    significant = [token for token in heading_tokens if len(token) >= 3]
+    if significant:
+        return all(matches(token) for token in significant)
+    return any(matches(token) for token in heading_tokens)
 
 
 def _sanitize_text(text: str) -> str:
@@ -362,6 +386,8 @@ def _select_chunks(
     def add(chunk: RetrievedChunk) -> bool:
         nonlocal master_data_count
         if len(selected) >= limit:
+            return False
+        if _is_excluded_heading(chunk.heading):
             return False
         key = (chunk.source, chunk.heading, chunk.text)
         if key in selected_keys:
@@ -500,6 +526,24 @@ def retrieve_knowledge(
         needs_master_data=needs_master_data,
         question_text=question_text,
     )
+
+    if not chunks and fused:
+        expanded_k = max(candidate_k * 4, 64)
+        while not chunks and expanded_k <= 256:
+            try:
+                expanded_fused = _fuse_results(queries, expanded_k)
+            except RetrievalUnavailable as exc:
+                logger.warning("Knowledge retrieval fallback unavailable: %s", exc)
+                break
+            chunks = _select_chunks(
+                expanded_fused,
+                limit,
+                needs_relationship=needs_relationship,
+                needs_master_data=needs_master_data,
+                question_text=question_text,
+            )
+            expanded_k *= 2
+
     result = KnowledgeRetrievalResult(
         status="ok" if chunks else "empty",
         queries=queries,
